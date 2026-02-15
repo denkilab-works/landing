@@ -1,32 +1,50 @@
 "use client";
 
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
+import { HiArrowRight } from "react-icons/hi2";
 import {
-  HiArrowRight,
-  HiDevicePhoneMobile,
-  HiGlobeAmericas,
-} from "react-icons/hi2";
-import { HiBolt } from "react-icons/hi2";
+  SiFlutter,
+  SiReact,
+  SiGodotengine,
+  SiAngular,
+  SiRust,
+  SiPython,
+  SiGo,
+  SiNodedotjs,
+  SiDocker,
+  SiKubernetes,
+} from "react-icons/si";
 import { useTranslations } from "next-intl";
+import { HeroBackground } from "@/components/hero-background";
+
+const PARTNERS = ["Braintex"];
+
+const TECH_ICONS = [
+  { icon: SiFlutter, color: "#027DFD", label: "Flutter" },
+  { icon: SiReact, color: "#61DAFB", label: "React" },
+  { icon: SiGodotengine, color: "#478CBF", label: "Godot" },
+  { icon: SiAngular, color: "#DD0031", label: "Angular" },
+  { icon: SiRust, color: "#DEA584", label: "Rust" },
+  { icon: SiPython, color: "#3776AB", label: "Python" },
+  { icon: SiGo, color: "#00ADD8", label: "Go" },
+  { icon: SiNodedotjs, color: "#5FA04E", label: "Node.js" },
+  { icon: SiDocker, color: "#2496ED", label: "Docker" },
+  { icon: SiKubernetes, color: "#326CE5", label: "Kubernetes" },
+];
 
 export default function Hero() {
   const t = useTranslations();
+
   return (
     <section className="relative w-full py-24 md:py-32 lg:py-40 overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-background/80 z-0" />
-
-      {/* Animated background elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/3 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
-      </div>
+      <HeroBackground />
 
       <div className="container relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -58,73 +76,59 @@ export default function Hero() {
                 <Link href="#portfolio">{t("hero.viewOurWork")}</Link>
               </Button>
             </div>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          {/* Orbiting tech icons */}
+          <m.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.4 }}
             className="relative"
           >
             <div className="relative w-full aspect-square max-w-md mx-auto">
-              {/* Floating elements */}
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{
-                  repeat: Number.POSITIVE_INFINITY,
-                  duration: 4,
-                  ease: "easeInOut",
-                }}
-                className="absolute top-0 left-1/4 p-4 bg-secondary rounded-lg shadow-lg"
-              >
-                <HiDevicePhoneMobile className="h-8 w-8 text-primary" />
-                <p className="mt-2 text-sm font-medium">Flutter Apps</p>
-              </motion.div>
+              {/* Pulse rings */}
+              <div className="hero-logo-pulse" style={{ animationDelay: "0s" }} />
+              <div className="hero-logo-pulse" style={{ animationDelay: "1.5s" }} />
 
-              <motion.div
-                animate={{ y: [0, -15, 0] }}
-                transition={{
-                  repeat: Number.POSITIVE_INFINITY,
-                  duration: 5,
-                  ease: "easeInOut",
-                  delay: 0.5,
-                }}
-                className="absolute top-1/3 right-0 p-4 bg-secondary rounded-lg shadow-lg z-10"
-              >
-                <HiGlobeAmericas className="h-8 w-8 text-primary" />
-                <p className="mt-2 text-sm font-medium">React & Next.js</p>
-              </motion.div>
+              {/* Orbiting icons */}
+              {TECH_ICONS.map((tech, i) => {
+                const angle = (360 / TECH_ICONS.length) * i;
+                const Icon = tech.icon;
+                return (
+                  <div
+                    key={tech.label}
+                    className="orbit-icon"
+                    style={{
+                      "--orbit-start": `${angle}deg`,
+                      "--orbit-radius": "140px",
+                      "--orbit-duration": "30s",
+                    } as React.CSSProperties}
+                    title={tech.label}
+                  >
+                    <Icon className="size-5" style={{ color: tech.color }} />
+                  </div>
+                );
+              })}
 
-              <motion.div
-                animate={{ y: [0, -12, 0] }}
-                transition={{
-                  repeat: Number.POSITIVE_INFINITY,
-                  duration: 4.5,
-                  ease: "easeInOut",
-                  delay: 1,
-                }}
-                className="absolute bottom-0 left-0 p-4 bg-secondary rounded-lg shadow-lg"
-              >
-                <HiBolt className="h-8 w-8 text-primary" />
-                <p className="mt-2 text-sm font-medium">{t("hero.rapidDelivery")}</p>
-              </motion.div>
-
-              {/* Central element */}
+              {/* Central logo */}
               <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-primary/20 backdrop-blur-md rounded-full flex items-center justify-center">
                 <div className="w-36 h-36 bg-secondary rounded-full flex items-center justify-center gradient-border">
-                  <img
+                  <Image
                     src="/denkilab-logo.webp"
+                    width={112}
+                    height={112}
                     className="size-28"
-                    alt="Logo"
+                    alt="DenkiLab logo"
+                    priority
                   />
                 </div>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         </div>
 
-        {/* Clients */}
-        <motion.div
+        {/* Partners */}
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.8 }}
@@ -133,20 +137,14 @@ export default function Hero() {
           <p className="text-sm text-muted-foreground text-center mb-6">
             {t("partners.title")}
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 items-center justify-items-center opacity-70">
-            {[
-              "TechCorp",
-              "InnovateLabs",
-              "FutureSoft",
-              "DataSystems",
-              "CloudNine",
-            ].map((company, index) => (
-              <div key={index} className="text-lg font-heading font-semibold">
+          <div className="flex justify-center gap-8 opacity-70">
+            {PARTNERS.map((company) => (
+              <div key={company} className="text-lg font-heading font-semibold">
                 {company}
               </div>
             ))}
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

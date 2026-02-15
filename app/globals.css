@@ -37,12 +37,142 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   * {
     @apply border-border;
   }
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* ===== Hero Electric Grid Effect ===== */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, hsl(45 93% 47% / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(45 93% 47% / 0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-grid-mask {
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 70%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 70%);
+}
+
+@keyframes aurora-sweep {
+  0% { transform: translateX(-100%) translateY(20%) rotate(-35deg); }
+  100% { transform: translateX(100%) translateY(-20%) rotate(-35deg); }
+}
+
+.hero-aurora {
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    transparent 0deg,
+    hsl(45 93% 47% / 0.04) 60deg,
+    hsl(45 93% 47% / 0.08) 120deg,
+    transparent 180deg,
+    hsl(45 93% 47% / 0.04) 240deg,
+    hsl(45 93% 47% / 0.06) 300deg,
+    transparent 360deg
+  );
+  animation: aurora-sweep 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes grid-pulse {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.hero-grid-node {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: hsl(45 93% 47%);
+  box-shadow: 0 0 8px 2px hsl(45 93% 47% / 0.6), 0 0 20px 4px hsl(45 93% 47% / 0.3);
+  animation: grid-pulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes energy-line-h {
+  0% { transform: translateX(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(200%); opacity: 0; }
+}
+
+@keyframes energy-line-v {
+  0% { transform: translateY(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(200%); opacity: 0; }
+}
+
+.hero-energy-line-h {
+  position: absolute;
+  height: 1px;
+  width: 80px;
+  background: linear-gradient(to right, transparent, hsl(45 93% 47% / 0.8), transparent);
+  animation: energy-line-h 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero-energy-line-v {
+  position: absolute;
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, hsl(45 93% 47% / 0.8), transparent);
+  animation: energy-line-v 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes logo-pulse-ring {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.4; }
+  100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+}
+
+.hero-logo-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 192px;
+  height: 192px;
+  border-radius: 50%;
+  border: 1px solid hsl(45 93% 47% / 0.3);
+  transform: translate(-50%, -50%);
+  animation: logo-pulse-ring 3s ease-out infinite;
+  pointer-events: none;
+}
+
+/* ===== Orbiting Tech Icons ===== */
+@keyframes orbit {
+  from { transform: rotate(var(--orbit-start)) translateX(var(--orbit-radius)) rotate(calc(-1 * var(--orbit-start))); }
+  to { transform: rotate(calc(var(--orbit-start) + 360deg)) translateX(var(--orbit-radius)) rotate(calc(-1 * (var(--orbit-start) + 360deg))); }
+}
+
+.orbit-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: -20px;
+  margin-left: -20px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: hsl(240 10% 3.9% / 0.8);
+  border: 1px solid hsl(240 3.7% 15.9%);
+  border-radius: 50%;
+  backdrop-filter: blur(8px);
+  animation: orbit var(--orbit-duration) linear infinite;
 }
 
 .gradient-text {
@@ -64,17 +194,6 @@
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
-}
-
-.animate-on-scroll {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.animate-on-scroll.is-visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 
 /* Blog styling */

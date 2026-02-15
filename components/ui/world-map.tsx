@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion } from "motion/react";
+import { m } from "framer-motion";
 import DottedMap from "dotted-map";
 
 import { useTheme } from "next-themes";
@@ -71,7 +71,7 @@ export default function WorldMap({
           const endPoint = projectPoint(dot.end.lat, dot.end.lng);
           return (
             <g key={`path-group-${i}`}>
-              <motion.path
+              <m.path
                 d={createCurvedPath(startPoint, endPoint)}
                 fill="none"
                 stroke="url(#path-gradient)"
@@ -88,7 +88,7 @@ export default function WorldMap({
                   ease: "easeOut",
                 }}
                 key={`start-upper-${i}`}
-              ></motion.path>
+              ></m.path>
             </g>
           );
         })}

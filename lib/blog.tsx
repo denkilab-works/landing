@@ -3,6 +3,7 @@ import { compileMDX } from "next-mdx-remote/rsc"
 import fs from "fs"
 import path from "path"
 import matter from "gray-matter"
+import { defaultLocale } from "@/i18n/config"
 
 export type Post = {
   slug: string
@@ -20,99 +21,80 @@ export type Post = {
 
 const postsDirectory = path.join(process.cwd(), "posts")
 
-// Function to get all blog posts for a specific locale
-export async function getAllPosts(locale: string = "en"): Promise<Post[]> {
+function buildPost(
+  slug: string,
+  data: Record<string, unknown>,
+  compiledContent: React.ReactNode,
+  locale: string,
+): Post {
+  return {
+    slug,
+    title: (data.title as string) || "Untitled",
+    date: (data.date as string) || new Date().toISOString(),
+    category: (data.category as string) || "Uncategorized",
+    excerpt: (data.excerpt as string) || "",
+    image: data.image as string | undefined,
+    author: (data.author as string) || "Anonymous",
+    readingTime: (data.readingTime as number) || 5,
+    tags: (data.tags as string[]) || [],
+    content: compiledContent,
+    locale,
+  }
+}
+
+export async function getAllPosts(locale: string = defaultLocale): Promise<Post[]> {
   const localeDir = path.join(postsDirectory, locale)
 
-  // If locale directory doesn't exist, fallback to English
   if (!fs.existsSync(localeDir)) {
-    console.warn(`Locale directory for ${locale} not found, falling back to English`)
-    return getAllPosts("en")
+    if (locale !== defaultLocale) return getAllPosts(defaultLocale)
+    return []
   }
 
-  const files = fs.readdirSync(localeDir)
-  const mdxFiles = files.filter((file) => file.endsWith(".mdx"))
+  const mdxFiles = fs.readdirSync(localeDir).filter((f) => f.endsWith(".mdx"))
 
   const posts = await Promise.all(
     mdxFiles.map(async (file) => {
-      const filePath = path.join(localeDir, file)
-      const fileContent = fs.readFileSync(filePath, "utf8")
+      const fileContent = fs.readFileSync(path.join(localeDir, file), "utf8")
       const { data, content } = matter(fileContent)
-      const slug = file.replace(/\.mdx$/, "")
-
-      const { content: compiledContent } = await compileMDX({
+      const { content: compiled } = await compileMDX({
         source: content,
         options: { parseFrontmatter: true },
       })
-
-      return {
-        slug,
-        title: data.title || "Untitled",
-        date: data.date || new Date().toISOString(),
-        category: data.category || "Uncategorized",
-        excerpt: data.excerpt || "",
-        image: data.image,
-        author: data.author || "Anonymous",
-        readingTime: data.readingTime || 5,
-        tags: data.tags || [],
-        content: compiledContent,
-        locale,
-      }
-    })
+      return buildPost(file.replace(/\.mdx$/, ""), data, compiled, locale)
+    }),
   )
 
-  // Sort posts by date in descending order
   return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 }
 
-export async function getLatestPosts(locale: string = "en"): Promise<Post[]> {
+export async function getLatestPosts(locale: string = defaultLocale): Promise<Post[]> {
   const posts = await getAllPosts(locale)
   return posts.slice(0, 3)
 }
 
-// Function to get a single blog post by slug and locale
-export async function getPostBySlug(slug: string, locale: string = "en"): Promise<Post | null> {
+export async function getPostBySlug(slug: string, locale: string = defaultLocale): Promise<Post | null> {
   try {
-    const localeDir = path.join(postsDirectory, locale)
-    const filePath = path.join(localeDir, `${slug}.mdx`)
+    const filePath = path.join(postsDirectory, locale, `${slug}.mdx`)
 
-    // If post doesn't exist in requested locale, try English
-    if (!fs.existsSync(filePath) && locale !== "en") {
-      console.warn(`Post ${slug} not found in ${locale}, falling back to English`)
-      return getPostBySlug(slug, "en")
+    if (!fs.existsSync(filePath) && locale !== defaultLocale) {
+      return getPostBySlug(slug, defaultLocale)
     }
 
     const fileContent = fs.readFileSync(filePath, "utf8")
     const { data, content } = matter(fileContent)
-
-    const { content: compiledContent } = await compileMDX({
+    const { content: compiled } = await compileMDX({
       source: content,
       options: { parseFrontmatter: true },
     })
 
-    return {
-      slug,
-      title: data.title || "Untitled",
-      date: data.date || new Date().toISOString(),
-      category: data.category || "Uncategorized",
-      excerpt: data.excerpt || "",
-      image: data.image,
-      author: data.author || "Anonymous",
-      readingTime: data.readingTime || 5,
-      tags: data.tags || [],
-      content: compiledContent,
-      locale,
-    }
-  } catch (error) {
+    return buildPost(slug, data, compiled, locale)
+  } catch {
     return null
   }
 }
 
-// Function to get available locales for a post
-export async function getPostLocales(slug: string): Promise<string[]> {
-  const locales = fs.readdirSync(postsDirectory)
-  return locales.filter(locale => {
-    const filePath = path.join(postsDirectory, locale, `${slug}.mdx`)
-    return fs.existsSync(filePath)
+export function getPostLocales(slug: string): string[] {
+  return fs.readdirSync(postsDirectory).filter((locale) => {
+    return fs.existsSync(path.join(postsDirectory, locale, `${slug}.mdx`))
   })
 }

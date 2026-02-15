@@ -1,13 +1,12 @@
 "use client";
 
 import type React from "react";
-
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import {
   HiEnvelope,
   HiMapPin,
@@ -17,8 +16,27 @@ import {
 } from "react-icons/hi2";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
+import { GradientTitle } from "@/lib/utils";
 
 const WorldMap = dynamic(() => import("./ui/world-map"), { ssr: false });
+
+function Spinner() {
+  return (
+    <svg
+      className="animate-spin -ml-1 mr-2 h-4 w-4"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+    >
+      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+      <path
+        className="opacity-75"
+        fill="currentColor"
+        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+      />
+    </svg>
+  );
+}
 
 export default function Contact() {
   const t = useTranslations("contact");
@@ -30,10 +48,8 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-
-    // Simulate form submission
+    // TODO: Replace with actual form submission
     await new Promise((resolve) => setTimeout(resolve, 1500));
-
     setIsSubmitting(false);
     setIsSubmitted(true);
   };
@@ -42,33 +58,23 @@ export default function Contact() {
     <section id="contact" className="py-20 md:py-28 w-full">
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center text-center mb-12 md:mb-16">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5 }}
             className="space-y-4"
           >
             <h2 className="text-3xl md:text-4xl font-bold font-heading tracking-tight">
-              {(() => {
-                const title = t("title");
-                const words = title.split(" ");
-                const lastWord = words.pop();
-                return (
-                  <>
-                    {words.join(" ")}
-                    <span className="gradient-text">{lastWord}</span>
-                  </>
-                );
-              })()}
+              <GradientTitle text={t("title")} />
             </h2>
             <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
               {t("description")}
             </p>
-          </motion.div>
+          </m.div>
         </div>
 
         <div ref={ref} className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: -20 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6 }}
@@ -97,7 +103,13 @@ export default function Contact() {
                     <HiPhone className="h-6 w-6 text-primary shrink-0 mt-0.5" />
                     <div>
                       <p className="font-medium">{t("information.phone")}</p>
-                      <p className="text-muted-foreground">@handgull</p>
+                      <p className="text-muted-foreground">
+                        <a href="https://t.me/handgull" target="_blank" rel="noopener noreferrer" className="hover:underline">@handgull</a>
+                        {" · "}
+                        <a href="https://t.me/memory_realloc" target="_blank" rel="noopener noreferrer" className="hover:underline">@memory_realloc</a>
+                        {" · "}
+                        <a href="https://t.me/NeaMitika" target="_blank" rel="noopener noreferrer" className="hover:underline">@NeaMitika</a>
+                      </p>
                     </div>
                   </div>
 
@@ -124,9 +136,9 @@ export default function Contact() {
                 </div>
               </CardContent>
             </Card>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, x: 20 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -217,26 +229,7 @@ export default function Contact() {
                     >
                       {isSubmitting ? (
                         <span className="flex items-center">
-                          <svg
-                            className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
-                            xmlns="http://www.w3.org/2000/svg"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                          >
-                            <circle
-                              className="opacity-25"
-                              cx="12"
-                              cy="12"
-                              r="10"
-                              stroke="currentColor"
-                              strokeWidth="4"
-                            ></circle>
-                            <path
-                              className="opacity-75"
-                              fill="currentColor"
-                              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                            ></path>
-                          </svg>
+                          <Spinner />
                           Sending...
                         </span>
                       ) : (
@@ -250,7 +243,7 @@ export default function Contact() {
                 )}
               </CardContent>
             </Card>
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

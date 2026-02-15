@@ -14,23 +14,17 @@ import { Badge } from "@/components/ui/badge";
 import { HiCalendar, HiClock } from "react-icons/hi2";
 
 type BlogPageProps = {
-  params: {
-    locale: string;
-  };
+  params: Promise<{ locale: string }>;
 };
 
-export async function generateMetadata({
-  params,
-}: BlogPageProps): Promise<Metadata> {
-  return {
-    title: "Blog | DenkiLab",
-    description:
-      "Insights, tutorials, and news from the DenkiLab team on mobile and web development.",
-  };
-}
+export const metadata: Metadata = {
+  title: "Blog | DenkiLab",
+  description:
+    "Insights, tutorials, and news from the DenkiLab team on mobile and web development.",
+};
 
 export default async function BlogPage({ params }: BlogPageProps) {
-  const {locale} = await params;
+  const { locale } = await params;
   const posts = await getAllPosts(locale);
 
   return (
@@ -41,7 +35,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
         </h1>
         <p className="text-lg text-muted-foreground max-w-3xl">
           Insights, tutorials, and updates from our team of developers. We share
-          what we're learning and building.
+          what we&apos;re learning and building.
         </p>
       </div>
 
@@ -52,23 +46,23 @@ export default async function BlogPage({ params }: BlogPageProps) {
             className="overflow-hidden bg-card/50 backdrop-blur-sm border-border/50 hover:border-primary/50 transition-colors"
           >
             <Link href={`/${locale}/blog/${post.slug}`}>
-              <div className="relative h-48 w-full overflow-hidden">
-                <Image
-                  src={post.image || "/placeholder.svg?height=400&width=600"}
-                  alt={post.title}
-                  fill
-                  className="object-cover transition-transform duration-500 hover:scale-105"
-                />
-              </div>
-              <CardHeader>
-                <div className="flex items-center space-x-2 mb-2">
-                  <Badge
-                    variant="outline"
-                    className="bg-primary/10 text-primary"
-                  >
-                    {post.category}
-                  </Badge>
+              {post.image && (
+                <div className="relative h-48 w-full overflow-hidden">
+                  <Image
+                    src={post.image}
+                    alt={post.title}
+                    fill
+                    className="object-cover transition-transform duration-500 hover:scale-105"
+                  />
                 </div>
+              )}
+              <CardHeader>
+                <Badge
+                  variant="outline"
+                  className="w-fit bg-primary/10 text-primary mb-2"
+                >
+                  {post.category}
+                </Badge>
                 <CardTitle className="text-xl">{post.title}</CardTitle>
                 <CardDescription>{post.excerpt}</CardDescription>
               </CardHeader>
@@ -85,9 +79,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
                 </div>
               </CardContent>
               <CardFooter>
-                <div className="flex items-center space-x-2 text-sm">
-                  <span className="font-medium">Read more</span>
-                </div>
+                <span className="text-sm font-medium">Read more</span>
               </CardFooter>
             </Link>
           </Card>

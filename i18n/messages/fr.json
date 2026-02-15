@@ -3,8 +3,8 @@
     "title": "Nous Créons des",
     "digitalProducts": "Produits Numériques",
     "lightningSpeed": "à Vitesse Éclair",
-    "description": "Une petite équipe de développeurs passionnés créant des applications mobiles et web de pointe. Nous donnons vie à vos idées rapidement et efficacement.",
-    "chip": "Solutions Rapides & Innovantes",
+    "description": "Des apps mobiles aux backends cloud-native, nous transformons vos idées en logiciels prêts pour la production — rapidement.",
+    "chip": "Livrez Vite. Scalez Smart.",
     "cta": "Commencer",
     "viewOurWork": "Voir Nos Réalisations",
     "rapidDelivery": "Livraison Rapide"
@@ -17,69 +17,69 @@
     "cta": "Contactez-Nous"
   },
   "partners": {
-    "title": "Fait confiance par des entreprises innovantes"
+    "title": "La confiance d'entreprises innovantes"
   },
   "services": {
     "title": "Nos Services",
-    "description": "Nous offrons une gamme complète de services de développement logiciel pour aider votre entreprise à prospérer dans le paysage numérique.",
+    "description": "Développement de bout en bout — des frontends pixel-perfect aux backends solides. Tout ce qu'il faut pour lancer, croître et scaler.",
     "mobile": {
       "title": "Développement Mobile",
-      "description": "Applications Flutter rapides et élégantes pour iOS et Android avec des expériences utilisateur fluides et des performances natives."
+      "description": "Apps Flutter cross-platform pour iOS et Android — expérience native, codebase unique, mise sur le marché accélérée."
     },
     "web": {
       "title": "Développement Web",
-      "description": "Applications web modernes utilisant React, Next.js et Angular avec des designs responsifs et des performances optimisées."
+      "description": "Apps web performantes avec React, Next.js et Angular. Optimisées SEO, responsives et conçues pour convertir."
     },
     "uiux": {
       "title": "Design UI/UX",
-      "description": "Design centré sur l'utilisateur qui crée des expériences numériques intuitives, engageantes et accessibles."
+      "description": "Des interfaces que les gens aiment utiliser. Design basé sur la recherche qui booste l'engagement et réduit les frictions."
     },
     "backend": {
       "title": "Développement Backend",
-      "description": "Solutions backend puissantes utilisant Rust, Python, Go et Node.js pour des applications haute performance."
+      "description": "APIs et services robustes en Rust, Python, Go et Node.js — conçus pour la vitesse, la fiabilité et le passage à l'échelle."
     },
     "cloud": {
-      "title": "Services Cloud",
-      "description": "Configuration et gestion d'infrastructure cloud sur AWS, Azure et Google Cloud Platform."
+      "title": "Cloud Native",
+      "description": "Déploiements dockerisés, orchestration Kubernetes et architecture microservices pour des systèmes qui scalent à la demande."
     },
-    "database": {
-      "title": "Solutions de Base de Données",
-      "description": "Architecture de base de données évolutive avec des solutions SQL et NoSQL optimisées pour la performance."
+    "embedded": {
+      "title": "Systèmes Embarqués",
+      "description": "Firmware et logiciel embarqué en C pour microcontrôleurs, dispositifs IoT et systèmes temps réel."
     },
     "analytics": {
       "title": "Analytique & IA",
-      "description": "Solutions d'analyse de données et intégration d'IA pour stimuler l'intelligence d'affaires et l'automatisation."
+      "description": "Transformez les données brutes en insights actionnables. Intégrations IA sur mesure et tableaux de bord pour des décisions plus éclairées."
     },
-    "rapid": {
-      "title": "Développement Rapide",
-      "description": "Processus agiles et flux de travail efficaces qui livrent des produits de haute qualité en un temps record."
+    "gamedev": {
+      "title": "Indie Game Dev",
+      "description": "Jeux indé 2D et 3D développés avec Godot — du concept au prototype jusqu'au build prêt à publier."
     }
   },
   "about": {
     "title": "À Propos de",
-    "description1": "Nous sommes une petite équipe de développeurs passionnés qui font ce qu'ils aiment — créer des produits numériques exceptionnels avec rapidité et précision. Notre nom 'DenkiLab' combine le mot japonais pour électricité (Denki) avec 'Lab' pour représenter notre approche rapide et énergique du développement.",
-    "description2": "Être une équipe compacte nous permet de bouger rapidement, de communiquer efficacement et de livrer des résultats sans les contraintes des grandes agences. Nous sommes spécialisés dans Flutter pour le mobile, les frameworks web modernes et les solutions backend puissantes.",
+    "description1": "Nous sommes une petite équipe concentrée qui fait une chose vraiment bien — livrer d'excellents logiciels, vite. 'DenkiLab' combine le mot japonais pour électricité (Denki) avec 'Lab' car nous bougeons avec énergie et adorons expérimenter.",
+    "description2": "Pas de couches de management, pas de timelines gonflées. Vous parlez directement aux personnes qui écrivent le code. Nous sommes spécialisés en Flutter, frameworks web modernes et backends haute performance.",
     "benefits": {
-      "small": "Petite équipe agile de 3 développeurs",
-      "fast": "Délais de livraison rapides",
-      "quality": "Concentration sur la qualité du code",
-      "communication": "Communication directe avec les développeurs",
-      "delivery": "Approche de livraison continue",
-      "passion": "Passion pour les nouvelles technologies"
+      "small": "Équipe agile de 3 développeurs",
+      "fast": "Livraison rapide — des semaines, pas des mois",
+      "quality": "Code propre et maintenable",
+      "communication": "Accès direct à vos développeurs",
+      "delivery": "Livraison continue dès le premier jour",
+      "passion": "Toujours à l'affût des nouvelles technos"
     }
   },
   "portfolio": {
     "title": "Notre",
-    "description": "Explorez nos projets récents et découvrez comment nous avons aidé des entreprises à transformer leur présence numérique."
+    "description": "Projets réels, résultats concrets. Découvrez comment nous avons aidé des entreprises à construire et lancer des produits numériques."
   },
   "blog": {
     "title": "Notre",
-    "description": "Insights et tutoriels de notre équipe de développement. Nous partageons ce que nous apprenons et construisons.",
+    "description": "Leçons du terrain. Nous partageons ce que nous apprenons, construisons et cassons en chemin.",
     "cta": "Voir Tous les Articles"
   },
   "testimonials": {
     "title": "Témoignages Clients",
-    "description": "Ne vous fiez pas seulement à notre parole. Voici ce que nos clients disent de leur collaboration avec nous.",
+    "description": "Ne vous fiez pas seulement à notre parole — écoutez les équipes avec qui nous avons travaillé.",
     "testimonials": [
       {
         "content": "ByteForge a transformé notre entreprise avec une plateforme e-commerce personnalisée qui a augmenté nos ventes en ligne de 200% en seulement six mois.",
@@ -116,24 +116,24 @@
     ]
   },
   "cta": {
-    "title": "Prêt à transformer votre présence numérique ?",
-    "description": "Discutons de la façon dont notre expertise en développement logiciel peut aider votre entreprise à se développer. Planifiez une consultation gratuite dès aujourd'hui.",
+    "title": "Prêt à construire quelque chose de grand ?",
+    "description": "Parlez-nous de votre projet et obtenez une consultation gratuite. Sans engagement, sans blabla — juste un plan clair pour avancer.",
     "cta": "Contactez-Nous",
     "explore": "Explorer Nos Services"
   },
   "contact": {
     "title": "Contactez-Nous",
-    "description": "Vous avez un projet en tête ? Discutons de la façon dont nous pouvons vous aider à donner vie à vos idées.",
+    "description": "Une idée ? Un deadline ? Les deux ? Parlons-en et trouvons le chemin le plus rapide vers le lancement.",
     "information": {
       "title": "Informations de Contact",
-      "description": "Remplissez le formulaire ou contactez-nous directement en utilisant les informations ci-dessous.",
+      "description": "Contactez-nous directement — nous répondons généralement en quelques heures.",
       "email": "Email",
       "phone": "Telegram",
-      "office": "Notre position"
+      "office": "Où nous sommes"
     },
     "form": {
       "title": "Envoyez un Message",
-      "description": "Nous serions ravis d'avoir de vos nouvelles. Remplissez le formulaire ci-dessous.",
+      "description": "Dites-nous sur quoi vous travaillez. Plus de détails, mieux c'est.",
       "name": "Nom",
       "subject": "Sujet",
       "email": "Email",
@@ -141,18 +141,18 @@
       "submit": "Envoyer le Message",
       "placeholders": {
         "name": "Votre Nom",
-        "subject": "De quoi as-tu besoin?",
+        "subject": "De quoi avez-vous besoin ?",
         "email": "Votre Email",
-        "message": "Parle-nous de ton projet!"
+        "message": "Parlez-nous de votre projet !"
       },
-      "messageSent": "Message envoyé!",
-      "thankYou": "Merci de nous avoir contactés. Nous vous répondrons dans les plus brefs délais.",
+      "messageSent": "Message envoyé !",
+      "thankYou": "Merci de nous avoir contactés ! Nous vous répondrons dans les 24 heures.",
       "sendAnother": "Envoyer un autre message"
     }
   },
   "footer": {
     "title": "DenkiLab",
-    "description": "Nous construisons des applications web et mobiles de pointe en utilisant les dernières technologies.",
+    "description": "Développement logiciel rapide et fiable — des apps mobiles à l'infrastructure cloud.",
     "links": {
       "title": "Liens Rapides",
       "services": "Services",
@@ -160,7 +160,7 @@
       "contact": "Contact",
       "blog": "Blog"
     },
-    "copyright": "© 2025 DenkiLab. Tous droits réservés.",
+    "copyright": "Tous droits réservés.",
     "privacy": "Politique de Confidentialité",
     "terms": "Conditions d'Utilisation"
   }

@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { HiArrowRight } from "react-icons/hi2";
 import { useTranslations } from "next-intl";
 export default function CTA() {
@@ -14,7 +14,7 @@ export default function CTA() {
   return (
     <section className="py-20 w-full bg-secondary/20">
       <div ref={ref} className="container px-4 md:px-6">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
@@ -42,7 +42,7 @@ export default function CTA() {
               </Button>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

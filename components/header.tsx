@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { HiBars3, HiXMark } from "react-icons/hi2";
 import { cn } from "@/lib/utils";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
 
 export default function Header() {
@@ -38,7 +39,7 @@ export default function Header() {
               className="flex items-center space-x-2"
               onClick={closeMenu}
             >
-              <img src="/denkilab-logo.webp" className="size-8" alt="Logo" />
+              <Image src="/denkilab-logo.webp" width={32} height={32} className="size-8" alt="DenkiLab logo" />
               <span className="font-heading font-bold text-xl">DenkiLab</span>
             </Link>
           </div>
@@ -72,7 +73,7 @@ export default function Header() {
 
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
@@ -98,7 +99,7 @@ export default function Header() {
                 </Button>
               </nav>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

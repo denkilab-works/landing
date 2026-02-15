@@ -3,8 +3,8 @@
     "title": "We Build",
     "digitalProducts": "Digital Products",
     "lightningSpeed": "At Lightning Speed",
-    "description": "A small team of passionate developers creating cutting-edge mobile and web applications. We bring your ideas to life quickly and efficiently.",
-    "chip": "Fast & Innovative Solutions",
+    "description": "From mobile apps to cloud-native backends, we turn your ideas into polished, production-ready software — fast.",
+    "chip": "Ship Faster. Scale Smarter.",
     "cta": "Get Started",
     "viewOurWork": "View Our Work",
     "rapidDelivery": "Rapid Delivery"
@@ -17,70 +17,69 @@
     "cta": "Get In Touch"
   },
   "partners": {
-    "title": "Trusted by innovatives companies"
+    "title": "Trusted by innovative companies"
   },
   "services": {
     "title": "Our Services",
-    "description": "We offer a comprehensive range of software development services to help your business thrive in the digital landscape.",
+    "description": "End-to-end development — from pixel-perfect frontends to bulletproof backends. Everything you need to launch, grow, and scale.",
     "mobile": {
       "title": "Mobile Development",
-      "description": "Fast, beautiful Flutter apps for iOS and Android with seamless user experiences and native performance."
+      "description": "Cross-platform Flutter apps for iOS and Android — native feel, single codebase, faster time to market."
     },
     "web": {
       "title": "Web Development",
-      "description": "Modern web applications using React, Next.js, and Angular with responsive designs and optimized performance."
+      "description": "High-performance web apps with React, Next.js, and Angular. SEO-optimized, responsive, and built to convert."
     },
     "uiux": {
       "title": "UI/UX Design",
-      "description": "User-centered design that creates intuitive, engaging, and accessible digital experiences."
+      "description": "Interfaces people actually enjoy using. Research-driven design that boosts engagement and reduces friction."
     },
     "backend": {
       "title": "Backend Development",
-      "description": "Powerful backend solutions using Rust, Python, Go, and Node.js for high-performance applications."
+      "description": "Rock-solid APIs and services in Rust, Python, Go, and Node.js — built for speed, reliability, and scale."
     },
     "cloud": {
-      "title": "Cloud Services",
-      "description": "Cloud infrastructure setup and management on AWS, Azure, and Google Cloud Platform."
+      "title": "Cloud Native",
+      "description": "Dockerized deployments, Kubernetes orchestration, and microservices architecture for systems that scale on demand."
     },
-    "database": {
-      "title": "Database Solutions",
-      "description": "Scalable database architecture with SQL and NoSQL solutions optimized for performance."
+    "embedded": {
+      "title": "Embedded Systems",
+      "description": "Firmware and embedded software in C for microcontrollers, IoT devices, and real-time systems."
     },
     "analytics": {
       "title": "Analytics & AI",
-      "description": "Data analytics solutions and AI integration to drive business intelligence and automation."
+      "description": "Turn raw data into actionable insights. Custom AI integrations and dashboards that drive smarter decisions."
     },
-    "rapid": {
-      "title": "Rapid Development",
-      "description": "Agile processes and efficient workflows that deliver high-quality products in record time."
+    "gamedev": {
+      "title": "Indie Game Dev",
+      "description": "2D and 3D indie games built with Godot — from concept and prototyping to publish-ready builds."
     }
   },
   "about": {
     "title": "About",
-    "description1": " We're a small team of passionate developers who do what we love — creating exceptional digital products with speed and precision. Our name 'DenkiLab' combines the Japanese word for electricity (Denki) with 'Lab' to represent our fast, energetic approach to development.",
-    "description2": "Being a compact team allows us to move quickly, communicate effectively, and deliver results without the overhead of larger agencies. We specialize in Flutter for mobile, modern web frameworks, and powerful backend solutions.",
-
+    "description1": "We're a small, focused team that does one thing really well — shipping great software, fast. 'DenkiLab' combines the Japanese word for electricity (Denki) with 'Lab' because we move with energy and love to experiment.",
+    "description2": "No layers of management, no bloated timelines. You talk directly to the people writing the code. We specialize in Flutter, modern web frameworks, and high-performance backends.",
     "benefits": {
       "small": "Small, agile team of 3 developers",
-      "fast": "Fast turnaround times",
-      "quality": "Focused on quality code",
-      "communication": "Direct communication with developers",
-      "delivery": "Continuous delivery approach",
-      "passion": "Passion for new technologies"
+      "fast": "Fast turnaround — weeks, not months",
+      "quality": "Clean, maintainable code",
+      "communication": "Direct access to your developers",
+      "delivery": "Continuous delivery from day one",
+      "passion": "Always exploring new tech"
     }
   },
   "portfolio": {
     "title": "Our",
-    "description": "Explore our recent projects and see how we've helped businesses transform their digital presence."
+    "description": "Real projects, real results. See how we've helped businesses build and ship digital products."
   },
   "blog": {
     "title": "Our",
-    "description": "Insights and tutorials from our development team. We share what we're learning and building.",
+    "description": "Lessons from the trenches. We share what we learn, build, and break along the way.",
     "cta": "View All Posts"
   },
   "testimonials": {
     "title": "Client Testimonials",
-    "description": "Don't just take our word for it. Here's what our clients have to say about working with us.",
+    "description": "Don't just take our word for it — hear from the teams we've worked with.",
     "testimonials": [
       {
         "content": "ByteForge transformed our business with a custom e-commerce platform that increased our online sales by 200% in just six months.",
@@ -117,24 +116,24 @@
     ]
   },
   "cta": {
-    "title": "Ready to transform your digital presence?",
-    "description": "Let's discuss how our software development expertise can help your business grow. Schedule a free consultation today.",
+    "title": "Ready to build something great?",
+    "description": "Tell us about your project and get a free consultation. No commitments, no fluff — just a clear plan to move forward.",
     "cta": "Get in Touch",
     "explore": "Explore Services"
   },
   "contact": {
     "title": "Get in Touch",
-    "description": "Have a project in mind? Let's discuss how we can help bring your ideas to life.",
+    "description": "Got an idea? A deadline? Both? Let's talk and figure out the fastest path to launch.",
     "information": {
       "title": "Contact Information",
-      "description": "Fill out the form or contact us directly using the information below.",
+      "description": "Reach out directly — we usually reply within a few hours.",
       "email": "Email",
       "phone": "Telegram",
       "office": "Where we are"
     },
     "form": {
       "title": "Send a Message",
-      "description": "We'd love to hear from you. Fill out the form below.",
+      "description": "Tell us what you're working on. The more detail, the better.",
       "name": "Name",
       "subject": "Subject",
       "email": "Email",
@@ -147,13 +146,13 @@
         "message": "Tell us about your project!"
       },
       "messageSent": "Message Sent!",
-      "thankYou": "Thank you for reaching out. We'll get back to you as soon as possible.",
+      "thankYou": "Thanks for reaching out! We'll get back to you within 24 hours.",
       "sendAnother": "Send Another Message"
     }
   },
   "footer": {
     "title": "DenkiLab",
-    "description": "We build cutting-edge web and mobile applications using the latest technologies.",
+    "description": "Fast, reliable software development — from mobile apps to cloud infrastructure.",
     "links": {
       "title": "Quick Links",
       "services": "Services",
@@ -161,7 +160,7 @@
       "contact": "Contact",
       "blog": "Blog"
     },
-    "copyright": "© 2025 DenkiLab. All rights reserved.",
+    "copyright": "All rights reserved.",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service"
   }
