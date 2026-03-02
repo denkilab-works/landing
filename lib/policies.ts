@@ -3,6 +3,7 @@ import { compileMDX } from "next-mdx-remote/rsc"
 import fs from "fs"
 import path from "path"
 import matter from "gray-matter"
+import remarkGfm from "remark-gfm"
 import { defaultLocale } from "@/i18n/config"
 
 export type Policy = {
@@ -53,7 +54,10 @@ export async function getPolicyByApp(app: string, locale: string = defaultLocale
     const { data, content } = matter(fileContent)
     const { content: compiled } = await compileMDX({
       source: content,
-      options: { parseFrontmatter: true },
+      options: {
+        parseFrontmatter: true,
+        mdxOptions: { remarkPlugins: [remarkGfm] },
+      },
     })
 
     return buildPolicy(app, data, compiled, locale)
