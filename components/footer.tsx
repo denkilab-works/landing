@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { SiLinkedin } from "react-icons/si";
 import { useTranslations } from "next-intl";
+import PortfolioPrivacyLink from "@/components/portfolio-privacy-link";
 
 const footerLinks: { key: string; href: string; label?: string }[] = [
   { key: "services", href: "/#services" },
@@ -57,12 +58,7 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} DenkiLab. {t("copyright")}
           </p>
           <div className="flex space-x-4 mt-4 md:mt-0">
-            <Link
-              href="#"
-              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              {t("privacy")}
-            </Link>
+            <PortfolioPrivacyLink />
             <Link
               href="#"
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
