@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Badge } from "@/components/ui/badge";
 import { BackLink } from "@/components/content/back-link";
 import { LocaleSwitcher } from "@/components/content/locale-switcher";
@@ -54,6 +54,9 @@ export default async function PortfolioDetailPage({
 }: PortfolioPageProps) {
   const { locale: rawLocale, slug } = await params;
   const locale = toLocale(rawLocale);
+
+  // Vedi blog/page.tsx: senza, la pagina scivola nel rendering dinamico.
+  setRequestLocale(locale);
 
   const project = await getProject(slug, locale);
   if (!project) notFound();

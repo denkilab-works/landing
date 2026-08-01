@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { HiCalendar, HiClock, HiTag } from "react-icons/hi2";
 import { Badge } from "@/components/ui/badge";
 import { BackLink } from "@/components/content/back-link";
@@ -57,6 +57,9 @@ export async function generateStaticParams() {
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { locale: rawLocale, slug } = await params;
   const locale = toLocale(rawLocale);
+
+  // Vedi blog/page.tsx: senza, la pagina scivola nel rendering dinamico.
+  setRequestLocale(locale);
 
   const post = await getPost(slug, locale);
   if (!post) notFound();

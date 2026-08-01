@@ -1,3 +1,4 @@
+import { setRequestLocale } from "next-intl/server";
 import { About } from "@/components/about";
 import { BlogPreview } from "@/components/blog-preview";
 import { Contact } from "@/components/contact";
@@ -38,6 +39,10 @@ function toLocale(raw: string): Locale {
 export default async function Home({ params }: HomeProps) {
   const { locale: rawLocale } = await params;
   const locale = toLocale(rawLocale);
+
+  // Vedi blog/page.tsx: senza, la home scivola nel rendering dinamico.
+  setRequestLocale(locale);
+
   const posts = await getLatestPosts(locale);
 
   return (

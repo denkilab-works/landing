@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ProjectCard } from "@/components/content/project-card";
 import { GradientTitle } from "@/components/ui/gradient-title";
 import { LOCALES, isLocale, type Locale } from "@/core/content/entities";
@@ -44,6 +44,9 @@ export function generateStaticParams() {
 export default async function PortfolioPage({ params }: PortfolioPageProps) {
   const { locale: rawLocale } = await params;
   const locale = toLocale(rawLocale);
+
+  // Vedi blog/page.tsx: senza, la pagina scivola nel rendering dinamico.
+  setRequestLocale(locale);
 
   const [projects, t] = await Promise.all([
     getAllProjects(locale),

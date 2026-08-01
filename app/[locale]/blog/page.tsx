@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PostCard } from "@/components/content/post-card";
 import { GradientTitle } from "@/components/ui/gradient-title";
 import { LOCALES, isLocale, type Locale } from "@/core/content/entities";
@@ -39,6 +39,10 @@ export function generateStaticParams() {
 export default async function BlogPage({ params }: BlogPageProps) {
   const { locale: rawLocale } = await params;
   const locale = toLocale(rawLocale);
+
+  // Senza questo `getTranslations()` legge il locale dalla richiesta, il che
+  // rende la pagina dinamica e vanifica generateStaticParams.
+  setRequestLocale(locale);
 
   const [posts, t] = await Promise.all([
     getAllPosts(locale),

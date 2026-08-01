@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { BackLink } from "@/components/content/back-link";
 import { LocaleSwitcher } from "@/components/content/locale-switcher";
 import { LOCALES, isLocale, type Locale } from "@/core/content/entities";
@@ -44,6 +44,9 @@ export async function generateStaticParams() {
 export default async function PrivacyPolicyPage({ params }: PrivacyPageProps) {
   const { locale: rawLocale, app } = await params;
   const locale = toLocale(rawLocale);
+
+  // Vedi blog/page.tsx: senza, la pagina scivola nel rendering dinamico.
+  setRequestLocale(locale);
 
   const policy = await getPolicy(app, locale);
   if (!policy) notFound();
