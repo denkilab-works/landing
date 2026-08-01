@@ -1,31 +1,38 @@
 ---
 title: "ZYME"
 category: "mobile"
-description: "A cross-platform mobile app built with Flutter for seamless everyday use."
-image: "/covers/zyme.svg"
+description: "A mobile app for nutrition and training: food diary, workout plans, and a searchable food database in one experience."
+image: "/zyme-cover.png"
 tags: ["Flutter", "Dart", "Firebase"]
 ---
 
 ## Overview
 
-ZYME is a cross-platform mobile application built with Flutter, designed to deliver a smooth, native-feeling experience on both iOS and Android from a single codebase.
+ZYME is a cross-platform mobile application built with Flutter that brings together two tools that usually live in separate apps: the food diary and the workout plan. People working on body recomposition stop bouncing between a macro tracker and a gym logger — diet and training share one place and one calendar.
 
 ## The Challenge
 
-The client needed a performant, polished mobile app that could launch on both platforms simultaneously — without doubling the development effort. Speed to market was a top priority.
+Tracking apps ask a lot of their users: every meal and every set is data entered by hand, often one-handed at the gym or in front of a plate that is going cold. If logging is slow, people stop tracking within a week.
+
+There was also a structural constraint. Real diets and training programs are not the same every day: they rotate through cycles — day A, B, C — that do not line up with the days of the week. The data model had to handle that rotation without making users reconfigure everything each cycle.
 
 ## Our Approach
 
-We chose Flutter for its excellent cross-platform capabilities and near-native performance. Firebase handles the backend — authentication, real-time database, and push notifications — keeping the architecture lean and scalable.
+Flutter to ship iOS and Android from a single codebase, with smooth animations even in long lists. Firebase for authentication, sync, and offline persistence: gyms are famously bad for signal, and tracking cannot stop when the connection drops.
+
+The interface is built around fast entry: checkboxes instead of forms, values prefilled from the plan, and navigation that keeps the diary and the workout one tap apart through a contextual button linking to the other half of the app.
 
 ### Key Features
 
-- **Cross-Platform** — One codebase, two platforms, zero compromises on UX.
-- **Real-Time Sync** — Data stays consistent across devices instantly via Firebase.
-- **Push Notifications** — Timely, targeted notifications to keep users engaged.
-- **Offline Support** — Core features work without an internet connection.
-- **Clean Architecture** — Modular, testable codebase built for long-term maintainability.
+- **Calorie diary with macro rings** — One glance shows calories consumed against the daily target, plus the split across fat, carbs, and protein, each with its own goal.
+- **Structured meals** — Breakfast, lunch, and dinner group individual foods with portion size and calories, and every meal exposes its own macro totals without manual math.
+- **Cycling diet days** — Plans rotate through day types independent of the weekly calendar, the way real diets actually work.
+- **Multi-day workout plans** — Programs split by day, with exercises, muscle group, set count, rep ranges, RIR, and rest time.
+- **Set-by-set logging** — During a session each set is checked off and accepts the weight used, so progression stays on record session after session.
+- **Searchable food database** — Food archive with per-100g values, search, filters, and barcode scanning to add a product without typing its name.
+- **Offline support** — Meals and sets can be logged without a connection, syncing once the network returns.
+- **Clean architecture** — Modular, testable codebase built for long-term maintainability.
 
 ## Results
 
-Delivered in under 8 weeks. Available on both App Store and Google Play with a smooth, consistent experience across platforms.
+Delivered in under 12 weeks and available on both the App Store and Google Play. Nutrition and training share the same calendar and the same data model: logging a full day — meals and a gym session — takes a handful of taps, which is what makes tracking last.

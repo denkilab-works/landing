@@ -1,31 +1,38 @@
 ---
 title: "ZYME"
 category: "mobile"
-description: "Un'app mobile cross-platform costruita con Flutter per un uso quotidiano fluido."
-image: "/covers/zyme.svg"
+description: "App mobile per nutrizione e allenamento: diario alimentare, schede di allenamento e archivio cibi in un'unica esperienza."
+image: "/zyme-cover.png"
 tags: ["Flutter", "Dart", "Firebase"]
 ---
 
 ## Panoramica
 
-ZYME è un'applicazione mobile cross-platform costruita con Flutter, progettata per offrire un'esperienza fluida e nativa su iOS e Android da un'unica codebase.
+ZYME è un'applicazione mobile cross-platform costruita con Flutter che unisce due strumenti che di solito vivono in app separate: il diario alimentare e la scheda di allenamento. Chi segue un percorso di ricomposizione corporea smette di rimbalzare tra un'app per i macro e una per la palestra — dieta e allenamento stanno nello stesso posto, sullo stesso calendario.
 
 ## La Sfida
 
-Il cliente aveva bisogno di un'app mobile performante e curata, da lanciare su entrambe le piattaforme contemporaneamente — senza raddoppiare lo sforzo di sviluppo. La velocità di lancio era la priorità assoluta.
+Le app di tracking chiedono molto all'utente: ogni pasto e ogni serie sono dati da inserire a mano, spesso in palestra con una mano sola o davanti al piatto che si sta raffreddando. Se l'inserimento è lento, l'utente smette di tracciare nel giro di una settimana.
+
+C'era poi un vincolo strutturale. Diete e schede reali non sono uguali ogni giorno: ruotano su cicli — giorno A, B, C — che non si allineano ai giorni della settimana. Il modello dati doveva reggere questa rotazione senza costringere l'utente a riconfigurare tutto a ogni ciclo.
 
 ## Il Nostro Approccio
 
-Abbiamo scelto Flutter per le sue eccellenti capacità cross-platform e le prestazioni quasi native. Firebase gestisce il backend — autenticazione, database in tempo reale e notifiche push — mantenendo l'architettura snella e scalabile.
+Flutter per avere iOS e Android da un'unica codebase, con animazioni fluide anche nelle liste lunghe. Firebase per autenticazione, sincronizzazione e persistenza offline: la palestra è notoriamente un posto con poco segnale, e il tracking non può fermarsi quando cade la linea.
+
+L'interfaccia è costruita attorno alla registrazione veloce: checkbox invece di form, valori precompilati dalla scheda, e una navigazione che tiene diario e allenamento a un tocco di distanza tramite un pulsante contestuale che rimanda all'altra metà dell'app.
 
 ### Funzionalità Principali
 
-- **Cross-Platform** — Una codebase, due piattaforme, zero compromessi sulla UX.
-- **Sync in Tempo Reale** — I dati restano consistenti su tutti i dispositivi istantaneamente via Firebase.
-- **Notifiche Push** — Notifiche mirate e tempestive per mantenere gli utenti coinvolti.
-- **Supporto Offline** — Le funzionalità core funzionano senza connessione internet.
-- **Architettura Pulita** — Codebase modulare e testabile, costruita per la manutenibilità a lungo termine.
+- **Diario calorico con anelli macro** — Un colpo d'occhio mostra calorie consumate sul totale giornaliero e la ripartizione tra grassi, carboidrati e proteine, ognuno con il proprio obiettivo.
+- **Pasti strutturati** — Colazione, pranzo e cena raccolgono i singoli alimenti con grammatura e calorie, e ogni pasto espone il proprio totale di macro senza calcoli manuali.
+- **Giorni dieta ciclici** — I piani ruotano su giorni tipo indipendenti dal calendario settimanale, come funzionano le diete vere.
+- **Schede di allenamento multi-giorno** — Programmi divisi per giornata, con esercizi, gruppo muscolare, numero di serie, range di ripetizioni, RIR e tempo di recupero.
+- **Tracking delle serie** — Durante l'allenamento ogni serie si spunta e accoglie il peso usato, così la progressione resta registrata sessione dopo sessione.
+- **Archivio cibi ricercabile** — Database alimentare con valori per 100g, ricerca, filtri e scansione del codice a barre per aggiungere un prodotto senza digitarne il nome.
+- **Supporto offline** — Registrazione di pasti e serie anche senza connessione, con sincronizzazione al ritorno della rete.
+- **Architettura pulita** — Codebase modulare e testabile, costruita per la manutenibilità a lungo termine.
 
 ## Risultati
 
-Consegnata in meno di 8 settimane. Disponibile su App Store e Google Play con un'esperienza fluida e consistente su entrambe le piattaforme.
+Consegnata in meno di 12 settimane, disponibile su App Store e Google Play. Nutrizione e allenamento condividono lo stesso calendario e lo stesso modello di dati: registrare una giornata completa — pasti e sessione in palestra — richiede pochi tocchi, ed è la condizione perché il tracking duri nel tempo.

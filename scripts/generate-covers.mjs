@@ -15,11 +15,14 @@ const AMBER = "#e7b008";
 const BG = "#101014";
 const GRID = "rgba(231,176,8,0.07)";
 
-/** Un progetto: iniziali e angolo della traccia, per distinguerli a colpo d'occhio. */
-const PROJECTS = [
-  { slug: "zyme", label: "ZYME", seed: 0 },
-  { slug: "outbin", label: "OUTBIN", seed: 1 },
-];
+/**
+ * Un progetto: iniziali e angolo della traccia, per distinguerli a colpo d'occhio.
+ *
+ * ZYME non e' piu' qui: ha una cover reale in public/zyme-cover.png. Lasciarcelo
+ * significherebbe rigenerare il segnaposto a ogni build e — dato che il
+ * frontmatter punta all'immagine vera — tenere in giro un file morto.
+ */
+const PROJECTS = [];
 
 const W = 600;
 const H = 400;
