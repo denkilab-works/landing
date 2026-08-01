@@ -149,7 +149,12 @@
     "readingTime": "{minutes} min de lecture",
     "by": "Par {author}",
     "tags": "Tags",
-    "lastUpdated": "Derniere mise a jour : {date}"
+    "lastUpdated": "Derniere mise a jour : {date}",
+    "openScreenshot": "Ouvrir la capture",
+    "closeScreenshot": "Fermer",
+    "previousScreenshot": "Capture précédente",
+    "nextScreenshot": "Capture suivante",
+    "screenshotCounter": "{current} / {total}"
   },
   "blogIndex": {
     "title": "Le Blog DenkiLab",

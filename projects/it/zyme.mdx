@@ -3,7 +3,7 @@ title: "ZYME"
 category: "mobile"
 description: "App mobile per nutrizione e allenamento: diario alimentare, schede di allenamento e archivio cibi in un'unica esperienza."
 image: "/zyme-cover.png"
-tags: ["Flutter", "Dart", "Firebase"]
+tags: ["Flutter", "Dart", "SQLite"]
 ---
 
 ## Panoramica
@@ -18,7 +18,7 @@ C'era poi un vincolo strutturale. Diete e schede reali non sono uguali ogni gior
 
 ## Il Nostro Approccio
 
-Flutter per avere iOS e Android da un'unica codebase, con animazioni fluide anche nelle liste lunghe. Firebase per autenticazione, sincronizzazione e persistenza offline: la palestra è notoriamente un posto con poco segnale, e il tracking non può fermarsi quando cade la linea.
+Flutter per avere iOS e Android da un'unica codebase, con animazioni fluide anche nelle liste lunghe. SQLite come archivio locale: i dati vivono sul dispositivo, quindi l'app funziona per intero senza rete — la palestra è notoriamente un posto con poco segnale, e il tracking non può fermarsi quando cade la linea.
 
 L'interfaccia è costruita attorno alla registrazione veloce: checkbox invece di form, valori precompilati dalla scheda, e una navigazione che tiene diario e allenamento a un tocco di distanza tramite un pulsante contestuale che rimanda all'altra metà dell'app.
 
@@ -30,15 +30,15 @@ L'interfaccia è costruita attorno alla registrazione veloce: checkbox invece di
 - **Schede di allenamento multi-giorno** — Programmi divisi per giornata, con esercizi, gruppo muscolare, numero di serie, range di ripetizioni, RIR e tempo di recupero.
 - **Tracking delle serie** — Durante l'allenamento ogni serie si spunta e accoglie il peso usato, così la progressione resta registrata sessione dopo sessione.
 - **Archivio cibi ricercabile** — Database alimentare con valori per 100g, ricerca, filtri e scansione del codice a barre per aggiungere un prodotto senza digitarne il nome.
-- **Supporto offline** — Registrazione di pasti e serie anche senza connessione, con sincronizzazione al ritorno della rete.
+- **Offline per costruzione** — Pasti, serie e archivio cibi stanno in un database locale: l'app non ha bisogno di rete per funzionare, e le query restano immediate anche con anni di storico.
 - **Architettura pulita** — Codebase modulare e testabile, costruita per la manutenibilità a lungo termine.
 
-<div className="screenshots">
-  ![Diario calorico con anelli macro e pasti della giornata](/zyme/food-diary.avif)
-  ![Scheda di allenamento con esercizi, serie e RIR](/zyme/workout-plan.avif)
-  ![Tracking delle serie con peso usato durante la sessione](/zyme/set-tracking.avif)
-  ![Archivio cibi ricercabile con valori per 100g](/zyme/food-database.avif)
-</div>
+<Screenshots items={[
+  { src: "/zyme/food-diary.avif", alt: "Diario calorico con anelli macro e pasti della giornata" },
+  { src: "/zyme/workout-plan.avif", alt: "Scheda di allenamento con esercizi, serie e RIR" },
+  { src: "/zyme/set-tracking.avif", alt: "Tracking delle serie con peso usato durante la sessione" },
+  { src: "/zyme/food-database.avif", alt: "Archivio cibi ricercabile con valori per 100g" },
+]} />
 
 ## Risultati
 

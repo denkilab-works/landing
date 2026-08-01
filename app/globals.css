@@ -481,16 +481,81 @@
 }
 
 /*
- * Galleria di screenshot: quattro schermate di telefono impilate nella colonna
- * di testo diventerebbero una pagina alta il quadruplo del necessario. In
- * griglia stanno affiancate su desktop e a coppie su mobile, e la cornice le
- * stacca dal fondo scuro — senza bordo, gli screenshot dark-theme delle app si
- * fondono con la pagina e sembrano ritagli senza confini.
+ * Galleria di screenshot: una riga sola che scorre in orizzontale.
+ *
+ * Gli screenshot di un telefono sono stretti e altissimi. In colonna
+ * allungherebbero la pagina a dismisura, in griglia su quattro colonne
+ * diventerebbero francobolli illeggibili: restano quindi affiancati a
+ * larghezza fissa, e quando non ci stanno si scorre invece di andare a capo.
+ *
+ * Il bordo li stacca dal fondo: senza, gli screenshot dark-theme si fondono
+ * con la pagina e sembrano ritagli senza confini.
  */
-.mdx-content .screenshots {
-  @apply grid grid-cols-2 md:grid-cols-4 gap-4 my-8;
+.mdx-content .screenshot-strip {
+  @apply flex gap-4 overflow-x-auto my-8 ml-0 p-4 list-none;
+  /* Lo scatto a fine scorrimento fa fermare la striscia su uno screenshot
+     intero, invece che a meta' di uno. */
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
 }
 
-.mdx-content .screenshots img {
-  @apply my-0 w-full rounded-lg border border-border;
+.mdx-content .screenshot-strip > li {
+  @apply shrink-0;
+  scroll-snap-align: start;
+}
+
+.mdx-content .screenshot-thumb {
+  @apply block w-40 md:w-48 rounded-lg overflow-hidden border border-border
+         transition-transform duration-200 hover:scale-[1.03]
+         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary
+         focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+}
+
+.mdx-content .screenshot-thumb img {
+  @apply my-0 w-full block;
+}
+
+/* ── Lightbox a carosello ──────────────────────────────────────────────── */
+
+.screenshot-lightbox {
+  @apply fixed inset-0 z-50 flex items-center justify-center gap-2 md:gap-6
+         p-4 bg-background/95 backdrop-blur-sm;
+}
+
+.screenshot-stage {
+  @apply flex flex-col items-center gap-3 min-h-0 max-h-full;
+}
+
+/*
+ * L'immagine e' alta quanto lo spazio le concede, mai piu': `min-h-0` sul
+ * contenitore flex e' la meta' che manca, senza il quale un figlio flex si
+ * rifiuta di rimpicciolirsi sotto la propria altezza naturale e la didascalia
+ * finirebbe fuori schermo sui monitor bassi.
+ */
+.screenshot-stage img {
+  @apply min-h-0 max-h-full w-auto object-contain rounded-lg border border-border shadow-2xl;
+}
+
+.screenshot-stage figcaption {
+  @apply flex items-center gap-3 text-sm text-muted-foreground text-center shrink-0;
+}
+
+.screenshot-counter {
+  @apply tabular-nums text-xs text-muted-foreground/70;
+}
+
+.screenshot-arrow,
+.screenshot-close {
+  @apply flex items-center justify-center rounded-full border border-border
+         bg-secondary/80 text-foreground shrink-0
+         hover:bg-secondary hover:text-primary transition-colors
+         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary;
+}
+
+.screenshot-arrow {
+  @apply h-11 w-11 text-2xl;
+}
+
+.screenshot-close {
+  @apply absolute top-4 right-4 h-10 w-10 text-xl;
 }

@@ -26,6 +26,7 @@ import {
   toPostMeta,
   toProjectMeta,
 } from "@/core/content/frontmatter";
+import { mdxComponents } from "@/components/content/mdx-components";
 import {
   allIdsFor,
   availableLocalesFor,
@@ -96,7 +97,7 @@ export const getProject = cache(
     if (!doc) return null;
     return {
       meta: toProjectMeta(doc.id, doc.locale, doc.data),
-      content: await compileBody(doc.body),
+      content: await compileBody(doc.body, mdxComponents),
     };
   },
 );

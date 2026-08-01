@@ -3,7 +3,7 @@ title: "ZYME"
 category: "mobile"
 description: "App mobile de nutrition et d'entraînement : journal alimentaire, programmes de séances et base de données d'aliments réunis."
 image: "/zyme-cover.png"
-tags: ["Flutter", "Dart", "Firebase"]
+tags: ["Flutter", "Dart", "SQLite"]
 ---
 
 ## Aperçu
@@ -18,7 +18,7 @@ Il y avait aussi une contrainte structurelle. Les vrais régimes et programmes n
 
 ## Notre Approche
 
-Flutter pour livrer iOS et Android depuis une seule codebase, avec des animations fluides même dans les longues listes. Firebase pour l'authentification, la synchronisation et la persistance hors-ligne : les salles de sport captent notoirement mal, et le suivi ne peut pas s'arrêter quand la connexion tombe.
+Flutter pour livrer iOS et Android depuis une seule codebase, avec des animations fluides même dans les longues listes. SQLite comme stockage local : les données vivent sur l'appareil, donc l'app fonctionne entièrement sans réseau — les salles de sport captent notoirement mal, et le suivi ne peut pas s'arrêter quand la connexion tombe.
 
 L'interface est construite autour de la saisie rapide : des cases à cocher plutôt que des formulaires, des valeurs préremplies depuis le programme, et une navigation qui garde le journal et la séance à un geste l'un de l'autre grâce à un bouton contextuel renvoyant à l'autre moitié de l'app.
 
@@ -30,15 +30,15 @@ L'interface est construite autour de la saisie rapide : des cases à cocher plut
 - **Programmes d'entraînement multi-jours** — Séances réparties par journée, avec exercices, groupe musculaire, nombre de séries, fourchettes de répétitions, RIR et temps de récupération.
 - **Suivi série par série** — Pendant la séance, chaque série se coche et accueille la charge utilisée, gardant la progression enregistrée séance après séance.
 - **Base d'aliments consultable** — Archive alimentaire avec valeurs pour 100g, recherche, filtres et scan de code-barres pour ajouter un produit sans taper son nom.
-- **Support hors-ligne** — Repas et séries s'enregistrent sans connexion, avec synchronisation au retour du réseau.
+- **Hors-ligne par conception** — Repas, séries et archive alimentaire vivent dans une base locale : l'app n'a besoin d'aucun réseau pour fonctionner, et les requêtes restent instantanées même avec des années d'historique.
 - **Architecture propre** — Codebase modulaire et testable, construite pour la maintenabilité à long terme.
 
-<div className="screenshots">
-  ![Journal calorique avec anneaux de macros et repas de la journée](/zyme/food-diary.avif)
-  ![Programme d'entraînement avec exercices, séries et RIR](/zyme/workout-plan.avif)
-  ![Suivi série par série avec la charge utilisée pendant la séance](/zyme/set-tracking.avif)
-  ![Base d'aliments consultable avec valeurs pour 100g](/zyme/food-database.avif)
-</div>
+<Screenshots items={[
+  { src: "/zyme/food-diary.avif", alt: "Journal calorique avec anneaux de macros et repas de la journée" },
+  { src: "/zyme/workout-plan.avif", alt: "Programme d'entraînement avec exercices, séries et RIR" },
+  { src: "/zyme/set-tracking.avif", alt: "Suivi série par série avec la charge utilisée pendant la séance" },
+  { src: "/zyme/food-database.avif", alt: "Base d'aliments consultable avec valeurs pour 100g" },
+]} />
 
 ## Résultats
 

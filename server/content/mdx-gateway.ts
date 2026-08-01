@@ -17,6 +17,7 @@ import path from "node:path";
 import type React from "react";
 import matter from "gray-matter";
 import { compileMDX } from "next-mdx-remote/rsc";
+import type { MDXComponents } from "mdx/types";
 import remarkGfm from "remark-gfm";
 import type { Locale } from "@/core/content/entities";
 import { keepSupportedLocales, resolveLocale } from "@/core/content/locale-resolution";
@@ -184,10 +185,17 @@ export function readAllDocuments(
  * privacy policy, quindi tabelle e task list funzionavano li' ma fallivano
  * silenziosamente nei post del blog — una divergenza non documentata fra copie
  * dello stesso codice.
+ *
+ * La mappa dei componenti arriva dal chiamante: senza, un `<Screenshots />` nel
+ * markup verrebbe compilato come tag HTML sconosciuto e sparirebbe in silenzio.
  */
-export async function compileBody(body: string): Promise<React.ReactNode> {
+export async function compileBody(
+  body: string,
+  components: MDXComponents = {},
+): Promise<React.ReactNode> {
   const { content } = await compileMDX({
     source: body,
+    components,
     options: {
       parseFrontmatter: false,
       mdxOptions: { remarkPlugins: [remarkGfm] },

@@ -3,7 +3,7 @@ title: "ZYME"
 category: "mobile"
 description: "A mobile app for nutrition and training: food diary, workout plans, and a searchable food database in one experience."
 image: "/zyme-cover.png"
-tags: ["Flutter", "Dart", "Firebase"]
+tags: ["Flutter", "Dart", "SQLite"]
 ---
 
 ## Overview
@@ -18,7 +18,7 @@ There was also a structural constraint. Real diets and training programs are not
 
 ## Our Approach
 
-Flutter to ship iOS and Android from a single codebase, with smooth animations even in long lists. Firebase for authentication, sync, and offline persistence: gyms are famously bad for signal, and tracking cannot stop when the connection drops.
+Flutter to ship iOS and Android from a single codebase, with smooth animations even in long lists. SQLite as the local store: the data lives on the device, so the app works in full without a network — gyms are famously bad for signal, and tracking cannot stop when the connection drops.
 
 The interface is built around fast entry: checkboxes instead of forms, values prefilled from the plan, and navigation that keeps the diary and the workout one tap apart through a contextual button linking to the other half of the app.
 
@@ -30,15 +30,15 @@ The interface is built around fast entry: checkboxes instead of forms, values pr
 - **Multi-day workout plans** — Programs split by day, with exercises, muscle group, set count, rep ranges, RIR, and rest time.
 - **Set-by-set logging** — During a session each set is checked off and accepts the weight used, so progression stays on record session after session.
 - **Searchable food database** — Food archive with per-100g values, search, filters, and barcode scanning to add a product without typing its name.
-- **Offline support** — Meals and sets can be logged without a connection, syncing once the network returns.
+- **Offline by design** — Meals, sets, and the food archive live in a local database: the app needs no network to work, and queries stay instant even with years of history.
 - **Clean architecture** — Modular, testable codebase built for long-term maintainability.
 
-<div className="screenshots">
-  ![Calorie diary with macro rings and the day's meals](/zyme/food-diary.avif)
-  ![Workout plan with exercises, sets, and RIR](/zyme/workout-plan.avif)
-  ![Set-by-set logging with the weight used during a session](/zyme/set-tracking.avif)
-  ![Searchable food database with per-100g values](/zyme/food-database.avif)
-</div>
+<Screenshots items={[
+  { src: "/zyme/food-diary.avif", alt: "Calorie diary with macro rings and the day's meals" },
+  { src: "/zyme/workout-plan.avif", alt: "Workout plan with exercises, sets, and RIR" },
+  { src: "/zyme/set-tracking.avif", alt: "Set-by-set logging with the weight used during a session" },
+  { src: "/zyme/food-database.avif", alt: "Searchable food database with per-100g values" },
+]} />
 
 ## Results
 
