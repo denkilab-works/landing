@@ -31,3 +31,6 @@ next-env.d.ts
 
 # Configurazione locale dell'agente
 /.claude/
+
+# Cover generate a build time da scripts/generate-covers.mjs
+/public/covers/

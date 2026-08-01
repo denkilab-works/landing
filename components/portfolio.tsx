@@ -41,7 +41,7 @@ export async function Portfolio({ locale }: { readonly locale: Locale }) {
                   href={`/${locale}/portfolio/${project.id}`}
                   className="block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <Card className="overflow-hidden bg-card/50 border-border/50 hover:border-primary/50 transition-colors">
+                  <Card className="overflow-hidden bg-card border-border/60 hover:border-primary/50 transition-colors">
                     {project.image && (
                       <div className="relative aspect-video overflow-hidden">
                         <Image

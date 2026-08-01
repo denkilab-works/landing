@@ -36,7 +36,7 @@ export async function PostCard({ post, showReadingTime = false }: PostCardProps)
   ]);
 
   return (
-    <Card className="h-full overflow-hidden bg-card/50 border-border/50 hover:border-primary/50 transition-colors">
+    <Card className="h-full overflow-hidden bg-card border-border/60 hover:border-primary/50 transition-colors">
       <Link
         href={`/${post.locale}/blog/${post.id}`}
         className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"

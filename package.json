@@ -4,14 +4,15 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run generate:map && next build",
+    "build": "npm run generate:map && npm run generate:covers && next build",
     "generate:map": "node scripts/generate-map.mjs",
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "generate:covers": "node scripts/generate-covers.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

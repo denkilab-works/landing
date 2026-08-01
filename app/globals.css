@@ -7,7 +7,14 @@
     --background: 240 10% 3.9%;
     --foreground: 0 0% 98%;
 
-    --card: 240 10% 3.9%;
+    /* Le card devono staccarsi dallo sfondo della sezione, non da quello
+       della pagina: services e portfolio usano bg-secondary/20, che composita
+       a rgb(15,15,17). Prima --card era identico a --background (rgb(9,9,11)),
+       quindi le card erano piu' SCURE della sezione che le contiene — ed e' il
+       motivo per cui qualcuno ci aveva messo sopra un backdrop-blur sperando
+       di vederle. A 11% il delta e' di 11-13 livelli: percepibile, e il testo
+       resta a 16.6:1 (normale), 6.8:1 (muted), 8.8:1 (ambra). */
+    --card: 240 8% 11%;
     --card-foreground: 0 0% 98%;
 
     --popover: 240 10% 3.9%;
@@ -101,6 +108,96 @@
 .mobile-menu[data-open] {
   grid-template-rows: 1fr;
   opacity: 1;
+}
+
+/* ===== Emblema della sezione "chi siamo" =====
+   Sostituisce una foto stock placeholder. Tre orbite per i tre sviluppatori,
+   attorno a un nucleo. Solo transform e opacity: nessun filtro, nessun
+   backdrop-filter. */
+.about-emblem {
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      hsl(45 93% 47% / 0.09),
+      transparent 62%
+    ),
+    hsl(240 8% 7%);
+  border: 1px solid hsl(240 3.7% 16%);
+}
+
+.about-emblem-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, hsl(45 93% 47% / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(45 93% 47% / 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 72%);
+  mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 72%);
+}
+
+.about-emblem-core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: hsl(240 6% 12%);
+  border: 1px solid hsl(45 93% 47% / 0.35);
+}
+
+.about-emblem-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1px solid hsl(45 93% 47% / 0.22);
+  /* Il puntino luminoso che corre sull'orbita: un box-shadow STATICO su uno
+     pseudo-elemento che viene ruotato. Il blur non e' animato, quindi la
+     convoluzione si rasterizza una volta sola. */
+  animation: about-orbit linear infinite;
+}
+
+.about-emblem-ring::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: hsl(45 93% 55%);
+  box-shadow: 0 0 8px 2px hsl(45 93% 47% / 0.55);
+}
+
+@keyframes about-orbit {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.about-emblem-ring-1 {
+  width: 48%;
+  aspect-ratio: 1;
+  animation-duration: 14s;
+}
+
+.about-emblem-ring-2 {
+  width: 68%;
+  aspect-ratio: 1;
+  animation-duration: 22s;
+  animation-direction: reverse;
+}
+
+.about-emblem-ring-3 {
+  width: 88%;
+  aspect-ratio: 1;
+  animation-duration: 30s;
 }
 
 /* ===== Mappa delle sedi =====

@@ -38,7 +38,7 @@ export async function Contact() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           <Reveal>
-            <Card className="h-full bg-card/50 border-border/50">
+            <Card className="h-full bg-card border-border/60">
               <CardContent className="p-6 space-y-6">
                 <div className="space-y-2">
                   <h3 className="text-2xl font-bold font-heading">
@@ -120,7 +120,7 @@ export async function Contact() {
           </Reveal>
 
           <Reveal index={1}>
-            <Card className="h-full bg-card/50 border-border/50">
+            <Card className="h-full bg-card border-border/60">
               <CardContent className="p-6">
                 <ContactForm />
               </CardContent>

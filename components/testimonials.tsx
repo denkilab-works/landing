@@ -43,7 +43,7 @@ export async function Testimonials() {
           {entries.map((entry, index) => (
             <li key={`${entry.author}-${index}`}>
               <Reveal index={index} className="h-full">
-                <Card className="h-full bg-card/50 border-border/50">
+                <Card className="h-full bg-card border-border/60">
                   <CardContent className="p-6">
                     <FaQuoteLeft
                       className="h-8 w-8 text-primary mb-4 opacity-70"

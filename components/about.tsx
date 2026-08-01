@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { HiBolt } from "react-icons/hi2";
 import { GradientTitle } from "@/components/ui/gradient-title";
@@ -27,16 +26,23 @@ export async function About() {
       <div className="container px-4 md:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <Reveal>
-            <div className="relative aspect-square w-full max-w-md mx-auto lg:mx-0 overflow-hidden rounded-lg">
-              <Image
-                src="/placeholder.svg"
-                alt=""
-                width={600}
-                height={600}
-                sizes="(max-width: 1024px) 100vw, 448px"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
+            {/* Qui c'era una foto stock placeholder che fingeva di ritrarre il
+                team: un rettangolo #EAEAEA con l'icona generica, per giunta
+                chiarissimo su un sito a tema scuro. Al suo posto un elemento
+                grafico che non finge di essere una fotografia e che riprende
+                il linguaggio elettrico del brand: un nucleo pulsante con le
+                tre orbite dei tre sviluppatori. */}
+            <div
+              className="about-emblem relative aspect-square w-full max-w-md mx-auto lg:mx-0"
+              aria-hidden="true"
+            >
+              <div className="about-emblem-grid" />
+              <div className="about-emblem-core">
+                <HiBolt className="size-16 text-primary" />
+              </div>
+              <div className="about-emblem-ring about-emblem-ring-1" />
+              <div className="about-emblem-ring about-emblem-ring-2" />
+              <div className="about-emblem-ring about-emblem-ring-3" />
             </div>
           </Reveal>
 

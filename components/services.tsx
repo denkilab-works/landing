@@ -62,7 +62,7 @@ export async function Services() {
           {SERVICES.map(({ key, Icon }, index) => (
             <li key={key}>
               <Reveal index={index} className="h-full">
-                <Card className="h-full bg-card/50 border-border/50 hover:border-primary/50 transition-colors">
+                <Card className="h-full bg-card border-border/60 hover:border-primary/50 transition-colors">
                   <CardHeader>
                     <Icon
                       className="h-10 w-10 text-primary mb-4"
