@@ -479,3 +479,18 @@
 .mdx-content img {
   @apply rounded-md my-6 mx-auto;
 }
+
+/*
+ * Galleria di screenshot: quattro schermate di telefono impilate nella colonna
+ * di testo diventerebbero una pagina alta il quadruplo del necessario. In
+ * griglia stanno affiancate su desktop e a coppie su mobile, e la cornice le
+ * stacca dal fondo scuro — senza bordo, gli screenshot dark-theme delle app si
+ * fondono con la pagina e sembrano ritagli senza confini.
+ */
+.mdx-content .screenshots {
+  @apply grid grid-cols-2 md:grid-cols-4 gap-4 my-8;
+}
+
+.mdx-content .screenshots img {
+  @apply my-0 w-full rounded-lg border border-border;
+}
