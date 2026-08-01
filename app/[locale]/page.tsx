@@ -1,17 +1,43 @@
-import dynamic from "next/dynamic"
-import Hero from "@/components/hero"
-import Services from "@/components/services"
-import About from "@/components/about"
-import { getLatestPosts } from "@/lib/blog"
+import { About } from "@/components/about";
+import { BlogPreview } from "@/components/blog-preview";
+import { Contact } from "@/components/contact";
+import { CTA } from "@/components/cta";
+import Hero from "@/components/hero";
+import { Portfolio } from "@/components/portfolio";
+import { Services } from "@/components/services";
+import { LOCALES, isLocale, type Locale } from "@/core/content/entities";
+import { getLatestPosts } from "@/server/content/queries";
 
-const Portfolio = dynamic(() => import("@/components/portfolio"))
-const BlogPreview = dynamic(() => import("@/components/blog-preview"))
-const Testimonials = dynamic(() => import("@/components/testimonials"))
-const CTA = dynamic(() => import("@/components/cta"))
-const Contact = dynamic(() => import("@/components/contact"))
+type HomeProps = {
+  params: Promise<{ locale: string }>;
+};
 
-export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
+/**
+ * Prerenderizza le tre home localizzate.
+ *
+ * Senza questo la rotta era l'unica pagina di contenuto renderizzata su
+ * richiesta invece che staticamente, pur non avendo nulla di dinamico.
+ */
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }));
+}
+
+function toLocale(raw: string): Locale {
+  return isLocale(raw) ? raw : "en";
+}
+
+/**
+ * Frameworks & Drivers — composition root della home.
+ *
+ * E' il "Main" di questa pagina: raccoglie i dati dagli Use Cases e li passa
+ * alle sezioni, che non sanno da dove arrivino.
+ *
+ * La sezione Testimonials e' sganciata finche' non ci saranno testimonianze
+ * reali: le precedenti erano fabbricate e attribuite a un'altra azienda.
+ */
+export default async function Home({ params }: HomeProps) {
+  const { locale: rawLocale } = await params;
+  const locale = toLocale(rawLocale);
   const posts = await getLatestPosts(locale);
 
   return (
@@ -19,11 +45,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Hero />
       <Services />
       <About />
-      <Portfolio />
-      <BlogPreview posts={posts} />
-      <Testimonials />
+      <Portfolio locale={locale} />
+      <BlogPreview posts={posts} locale={locale} />
       <CTA />
       <Contact />
     </main>
-  )
+  );
 }

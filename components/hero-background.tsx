@@ -1,64 +1,69 @@
-"use client";
-
-import { m } from "framer-motion";
-
-const GRID_NODES = [
-  { top: "15%", left: "20%", delay: 0 },
-  { top: "25%", left: "50%", delay: 1.2 },
-  { top: "35%", left: "75%", delay: 0.6 },
-  { top: "55%", left: "30%", delay: 1.8 },
-  { top: "65%", left: "60%", delay: 0.3 },
-  { top: "45%", left: "85%", delay: 2.1 },
-  { top: "75%", left: "15%", delay: 1.5 },
-  { top: "20%", left: "90%", delay: 0.9 },
-];
-
-const ENERGY_LINES = [
-  { type: "h" as const, top: "25%", left: "10%", delay: 0 },
-  { type: "h" as const, top: "55%", left: "30%", delay: 2.5 },
-  { type: "h" as const, top: "75%", left: "5%", delay: 5 },
-  { type: "v" as const, top: "5%", left: "30%", delay: 1.5 },
-  { type: "v" as const, top: "10%", left: "70%", delay: 3.5 },
-  { type: "v" as const, top: "20%", left: "50%", delay: 6 },
-];
-
+/**
+ * Frameworks & Drivers — sfondo decorativo della hero.
+ *
+ * Riscritto per costo di rendering. La versione precedente aveva:
+ *
+ *  - due `m.div` con `filter: blur(64px)` di 256x256 e 384x384 px animati in
+ *    `scale` con `repeat: Infinity`. Animare la scala sotto blur gaussiano
+ *    costringe a ri-rasterizzare la convoluzione a ogni frame (~36-48 MB di
+ *    superfici GPU), e framer-motion non delega queste keyframe alla Web
+ *    Animations API: era un `requestAnimationFrame` sul main thread attivo
+ *    per sempre, anche a hero fuori schermo. L'effetto risultante aveva alpha
+ *    0.10-0.15 su un'area sfocata: praticamente invisibile.
+ *
+ *  - `.hero-aurora`, un layer 200%x200% riempito di conic-gradient a 7 stop
+ *    in rotazione perpetua, con alpha 0.04-0.08.
+ *
+ *  - 8 nodi e 6 linee di energia, ciascuno un layer composito animato
+ *    all'infinito, per 14 layer complessivi.
+ *
+ * Al loro posto: gradienti radiali statici (nessuna animazione, nessun blur
+ * filter) e due archi elettrici SVG animati in `stroke-dashoffset`, che e' una
+ * proprieta' compositabile. L'identita' "Denki" resta, il costo scende.
+ *
+ * Non e' piu' un Client Component: e' markup puro.
+ */
 export function HeroBackground() {
   return (
     <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-background to-background/80" />
+      {/* Bagliori statici: stesso effetto dei blob sfocati, senza filter e
+          senza animazione. Un radial-gradient e' gia' sfumato per costruzione. */}
+      <div className="hero-glow" />
 
+      {/* Griglia elettrica, mascherata al centro. */}
       <div className="absolute inset-0 hero-grid hero-grid-mask" />
 
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="hero-aurora" />
-      </div>
+      {/* Archi elettrici: due path animati in stroke-dashoffset, che il
+          compositor gestisce senza ripassare da layout e paint. Sostituiscono
+          14 layer fra nodi pulsanti e linee di energia. */}
+      <svg
+        className="hero-arcs"
+        viewBox="0 0 400 300"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <defs>
+          <linearGradient id="arc-glow" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="hsl(45 93% 47%)" stopOpacity="0" />
+            <stop offset="50%" stopColor="hsl(45 93% 47%)" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="hsl(45 93% 47%)" stopOpacity="0" />
+          </linearGradient>
+        </defs>
 
-      {GRID_NODES.map((node, i) => (
-        <div
-          key={`node-${i}`}
-          className="hero-grid-node"
-          style={{ top: node.top, left: node.left, animationDelay: `${node.delay}s` }}
+        <path
+          className="hero-arc hero-arc-1"
+          d="M -20 90 L 90 90 L 130 50 L 250 50 L 290 96 L 420 96"
+          fill="none"
+          stroke="url(#arc-glow)"
+          strokeWidth="1.2"
         />
-      ))}
-
-      {ENERGY_LINES.map((line, i) => (
-        <div
-          key={`line-${i}`}
-          className={line.type === "h" ? "hero-energy-line-h" : "hero-energy-line-v"}
-          style={{ top: line.top, left: line.left, animationDelay: `${line.delay}s` }}
+        <path
+          className="hero-arc hero-arc-2"
+          d="M 420 210 L 300 210 L 262 250 L 140 250 L 100 206 L -20 206"
+          fill="none"
+          stroke="url(#arc-glow)"
+          strokeWidth="1.2"
         />
-      ))}
-
-      <m.div
-        animate={{ scale: [1, 1.1, 1], opacity: [0.1, 0.15, 0.1] }}
-        transition={{ repeat: Infinity, duration: 8, ease: "easeInOut" }}
-        className="absolute top-1/4 left-1/4 w-64 h-64 bg-primary/10 rounded-full blur-3xl"
-      />
-      <m.div
-        animate={{ scale: [1, 1.15, 1], opacity: [0.1, 0.12, 0.1] }}
-        transition={{ repeat: Infinity, duration: 10, ease: "easeInOut", delay: 2 }}
-        className="absolute bottom-1/3 right-1/4 w-96 h-96 bg-accent/10 rounded-full blur-3xl"
-      />
+      </svg>
     </div>
   );
 }

@@ -1,144 +1,141 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { getPostBySlug, getAllPosts, getPostLocales } from "@/lib/blog";
+import { getFormatter, getTranslations } from "next-intl/server";
+import { HiCalendar, HiClock, HiTag } from "react-icons/hi2";
 import { Badge } from "@/components/ui/badge";
-import { HiCalendar, HiClock, HiArrowLeft, HiTag, HiLanguage } from "react-icons/hi2";
-import { locales } from "@/i18n/config";
+import { BackLink } from "@/components/content/back-link";
+import { LocaleSwitcher } from "@/components/content/locale-switcher";
+import { LOCALES, isLocale, type Locale } from "@/core/content/entities";
+import { getAllPostIds, getPost, getPostLocales } from "@/server/content/queries";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string; locale: string }>;
 };
 
+/** Restringe il parametro di rotta grezzo a un locale supportato. */
+function toLocale(raw: string): Locale {
+  return isLocale(raw) ? raw : "en";
+}
+
 export async function generateMetadata({
   params,
 }: BlogPostPageProps): Promise<Metadata> {
   const { locale, slug } = await params;
-  const post = await getPostBySlug(slug, locale);
+  const post = await getPost(slug, toLocale(locale));
 
-  if (!post) {
-    return { title: "Post Not Found | DenkiLab" };
-  }
+  if (!post) return { title: "Post Not Found | DenkiLab" };
+
+  const { meta } = post;
 
   return {
-    title: `${post.title} | DenkiLab Blog`,
-    description: post.excerpt,
+    title: `${meta.title} | DenkiLab Blog`,
+    description: meta.excerpt,
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
+      title: meta.title,
+      description: meta.excerpt,
       type: "article",
-      authors: [post.author],
-      publishedTime: post.date,
-      images: post.image ? [{ url: post.image }] : [],
+      authors: [meta.author],
+      publishedTime: meta.date,
+      images: meta.image ? [{ url: meta.image }] : [],
     },
   };
 }
 
+/**
+ * Enumera ogni combinazione slug/locale da prerenderizzare.
+ *
+ * Prima questa funzione partiva da `getAllPosts()` senza argomenti, quindi dal
+ * solo locale di default: un post esistente unicamente in it/ o fr/ non veniva
+ * mai generato staticamente. Ora parte dagli id di tutta la collezione.
+ */
 export async function generateStaticParams() {
-  const posts = await getAllPosts();
-
-  return posts.flatMap((post) =>
-    locales.map((locale) => ({
-      slug: post.slug,
-      locale,
-    }))
-  );
+  const ids = await getAllPostIds();
+  return ids.flatMap((slug) => LOCALES.map((locale) => ({ slug, locale })));
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
-  const { locale, slug } = await params;
-  const post = await getPostBySlug(slug, locale);
-  const availableLocales = await getPostLocales(slug);
+  const { locale: rawLocale, slug } = await params;
+  const locale = toLocale(rawLocale);
 
-  if (!post) {
-    notFound();
-  }
+  const post = await getPost(slug, locale);
+  if (!post) notFound();
+
+  const { meta, content } = post;
+  const [availableLocales, t, format] = await Promise.all([
+    getPostLocales(slug),
+    getTranslations("content"),
+    getFormatter(),
+  ]);
 
   return (
     <div className="container py-24 md:py-32 max-w-4xl">
-      <div className="mb-8">
-        <Link
-          href={`/${locale}/blog`}
-          className="flex items-center text-muted-foreground hover:text-foreground mb-8"
-        >
-          <HiArrowLeft className="mr-2 h-4 w-4" />
-          Back to all posts
-        </Link>
+      <BackLink href={`/${locale}/blog`} label={t("backToBlog")} />
 
+      <header className="mb-8">
         <Badge variant="outline" className="bg-primary/10 text-primary mb-4">
-          {post.category}
+          {meta.category}
         </Badge>
 
         <h1 className="text-3xl md:text-5xl font-bold font-heading tracking-tight mb-4">
-          {post.title}
+          {meta.title}
         </h1>
 
-        <div className="flex flex-wrap items-center text-sm text-muted-foreground mb-8 gap-x-6 gap-y-2">
-          <div className="flex items-center">
-            <HiCalendar className="mr-1 h-4 w-4" />
-            <span>{post.date}</span>
+        <div className="flex flex-wrap items-center text-sm text-muted-foreground gap-x-6 gap-y-2">
+          <div className="flex items-center gap-1">
+            <HiCalendar className="h-4 w-4" aria-hidden="true" />
+            {/* Data formattata secondo il locale, non piu' la stringa grezza
+                del frontmatter. */}
+            <time dateTime={meta.date}>
+              {format.dateTime(new Date(meta.date), {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })}
+            </time>
           </div>
-          <div className="flex items-center">
-            <HiClock className="mr-1 h-4 w-4" />
-            <span>{post.readingTime} min read</span>
+          <div className="flex items-center gap-1">
+            <HiClock className="h-4 w-4" aria-hidden="true" />
+            <span>{t("readingTime", { minutes: meta.readingTimeMinutes })}</span>
           </div>
-          {availableLocales.length > 1 && (
-            <div className="flex space-x-2 items-center">
-              <HiLanguage className="h-4 w-4 text-muted-foreground" />
-              <div className="text-sm text-muted-foreground">
-                {availableLocales.map((availLocale, i) => (
-                  <span key={availLocale} className="inline-block">
-                    {i > 0 && ", "}
-                    <Link
-                      href={`/${availLocale}/blog/${slug}`}
-                      className={`hover:text-primary ${
-                        availLocale === locale ? "font-medium" : ""
-                      }`}
-                    >
-                      {availLocale.toUpperCase()}
-                    </Link>
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-          <div>
-            By <span className="font-medium">{post.author}</span>
-          </div>
+          <span>{t("by", { author: meta.author })}</span>
+          <LocaleSwitcher
+            current={locale}
+            available={availableLocales}
+            hrefFor={(l) => `/${l}/blog/${slug}`}
+          />
         </div>
+      </header>
 
-        {post.image && (
-          <div className="relative h-[300px] md:h-[400px] w-full overflow-hidden rounded-lg mb-8">
-            <Image
-              src={post.image}
-              alt={post.title}
-              fill
-              className="object-cover"
-            />
-          </div>
-        )}
-      </div>
+      {meta.image && (
+        <div className="relative h-[300px] md:h-[400px] w-full overflow-hidden rounded-lg mb-8">
+          <Image
+            src={meta.image}
+            alt=""
+            fill
+            sizes="(max-width: 896px) 100vw, 896px"
+            className="object-cover"
+            priority
+          />
+        </div>
+      )}
 
       <article className="prose prose-invert max-w-none mdx-content">
-        {post.content}
+        {content}
       </article>
 
-      {post.tags.length > 0 && (
-        <div className="mt-12 pt-8 border-t border-border">
-          <div className="flex items-center space-x-2">
-            <HiTag className="h-4 w-4 text-muted-foreground" />
-            <div className="text-sm text-muted-foreground">
-              Tags:{" "}
-              {post.tags.map((tag, i) => (
-                <span key={tag} className="inline-block">
-                  {i > 0 && ", "}
-                  <span className="hover:text-primary">{tag}</span>
-                </span>
+      {meta.tags.length > 0 && (
+        <footer className="mt-12 pt-8 border-t border-border">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <HiTag className="h-4 w-4" aria-hidden="true" />
+            <span>{t("tags")}:</span>
+            <ul className="flex flex-wrap gap-2">
+              {meta.tags.map((tag) => (
+                <li key={tag}>{tag}</li>
               ))}
-            </div>
+            </ul>
           </div>
-        </div>
+        </footer>
       )}
     </div>
   );

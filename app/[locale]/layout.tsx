@@ -1,115 +1,133 @@
-import type { Metadata } from "next"
-import { Inter, Poppins } from "next/font/google"
-import "./../globals.css"
-import Header from "@/components/header"
-import Footer from "@/components/footer"
-import { ThemeProvider } from "@/components/theme-provider"
-import { MotionProvider } from "@/components/motion-provider"
-import { hasLocale, NextIntlClientProvider } from "next-intl"
-import { routing } from "@/i18n/routing"
-import { notFound } from "next/navigation"
+import type { Metadata } from "next";
+import { Inter, Poppins } from "next/font/google";
+import { notFound } from "next/navigation";
+import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { getMessages, getTranslations } from "next-intl/server";
+import "./../globals.css";
+import Header from "@/components/header";
+import { Footer } from "@/components/footer";
+import { LOCALES } from "@/core/content/entities";
+import { routing } from "@/i18n/routing";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
-})
+});
 
 const poppins = Poppins({
   weight: ["400", "600", "700"],
   subsets: ["latin"],
   variable: "--font-poppins",
   display: "swap",
-})
+});
 
-export const metadata: Metadata = {
-  title: {
-    default: "DenkiLab - Software Development, Mobile Apps & Cloud Native Solutions",
-    template: "%s | DenkiLab",
-  },
-  description:
-    "From Flutter apps to cloud-native backends, we ship production-ready software fast. Mobile development, web apps, Kubernetes, embedded systems, and indie game dev with Godot.",
-  keywords: [
-    "software development",
-    "Flutter development",
-    "React Next.js Angular",
-    "mobile app development",
-    "cloud native Kubernetes Docker",
-    "embedded systems IoT",
-    "backend Rust Python Go Node.js",
-    "indie game development Godot",
-    "UI UX design",
-    "AI analytics",
-  ],
-  authors: [{ name: "DenkiLab" }],
-  creator: "DenkiLab",
-  publisher: "DenkiLab",
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
-  metadataBase: new URL("https://denkilab.com"),
-  alternates: {
-    canonical: "/",
-    languages: { en: "/en", fr: "/fr", it: "/it" },
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    alternateLocale: "fr_FR",
-    url: "https://denkilab.com",
-    title: "DenkiLab - Ship Software Fast",
-    description:
-      "Flutter apps, cloud-native backends, embedded systems, and indie games. A small team that delivers production-ready software at lightning speed.",
-    siteName: "DenkiLab",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "DenkiLab - Ship Software Fast",
-    description:
-      "Flutter apps, cloud-native backends, embedded systems, and indie games. A small team that delivers production-ready software at lightning speed.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+const SITE_URL = "https://denkilab.com";
+
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }));
 }
 
-export default async function RootLayout({
+/**
+ * I metadata erano statici e in inglese per tutte e tre le lingue, e il
+ * canonical puntava sempre alla homepage. Ora titolo e descrizione seguono il
+ * locale, e gli hreflang puntano alla home di ciascuna lingua.
+ */
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "site" });
+
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: t("title"),
+      template: "%s | DenkiLab",
+    },
+    description: t("description"),
+    authors: [{ name: "DenkiLab" }],
+    creator: "DenkiLab",
+    publisher: "DenkiLab",
+    formatDetection: { email: false, address: false, telephone: false },
+    alternates: {
+      canonical: `/${locale}`,
+      languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}`])),
+    },
+    openGraph: {
+      type: "website",
+      locale,
+      url: `${SITE_URL}/${locale}`,
+      title: t("title"),
+      description: t("description"),
+      siteName: "DenkiLab",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("title"),
+      description: t("description"),
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
+  };
+}
+
+/**
+ * Frameworks & Drivers — shell dell'applicazione.
+ *
+ * Il ThemeProvider e' stato rimosso: il sito ha un solo tema, definito in
+ * `:root` di globals.css. next-themes aggiungeva uno script di blocco, un
+ * Client Component alla radice e la gestione di un tema chiaro che non
+ * esisteva in CSS.
+ *
+ * Anche MotionProvider non serve piu': nessun componente usa framer-motion.
+ */
+export default async function LocaleLayout({
   children,
   params,
 }: {
-  children: React.ReactNode
-  params: Promise<{ locale: string }>
+  children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params
-  if (!hasLocale(routing.locales, locale)) {
-    notFound()
-  }
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+
+  /**
+   * Al client vanno solo i namespace che i due Client Component rimasti
+   * leggono davvero: Header usa "navbar", ContactForm usa "contact.form".
+   * Tutto il resto e' tradotto sul server, quindi spedirlo nel payload
+   * significherebbe pagare due volte le stesse stringhe.
+   */
+  const messages = await getMessages();
+  const clientMessages = {
+    navbar: messages.navbar,
+    contact: { form: (messages.contact as Record<string, unknown>).form },
+  };
 
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <body className={`${inter.variable} ${poppins.variable} font-sans antialiased`}>
-        <NextIntlClientProvider>
-          <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-            <MotionProvider>
-              <div className="relative min-h-screen bg-background">
-                <Header />
-                {children}
-                <Footer />
-              </div>
-            </MotionProvider>
-          </ThemeProvider>
+    <html lang={locale} className="dark">
+      <body
+        className={`${inter.variable} ${poppins.variable} font-sans antialiased`}
+      >
+        <NextIntlClientProvider messages={clientMessages}>
+          <div className="relative min-h-screen bg-background">
+            <Header />
+            {children}
+            <Footer />
+          </div>
         </NextIntlClientProvider>
       </body>
     </html>
-  )
+  );
 }

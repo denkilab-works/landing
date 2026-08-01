@@ -48,7 +48,108 @@
   }
 }
 
-/* ===== Hero Electric Grid Effect ===== */
+/* ===== Reveal on scroll =====
+   Sostituisce sei istanze di framer-motion useInView. Si animano solo opacity
+   e transform: il compositor le gestisce senza ripassare da layout e paint. */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+  /* Lo sfasamento a cascata nella griglia, senza delay calcolati in JS. */
+  transition-delay: calc(var(--reveal-index, 0) * 80ms);
+}
+
+.reveal[data-revealed] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== Rispetto delle preferenze di movimento =====
+   Prima non esisteva una sola regola prefers-reduced-motion in tutta la
+   codebase: le animazioni infinite giravano comunque. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== Menu mobile =====
+   Transizione su grid-template-rows invece che su height:auto animata da JS:
+   il browser interpola senza misurare il contenuto a ogni frame. */
+.mobile-menu {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.28s ease,
+    opacity 0.28s ease;
+}
+
+.mobile-menu[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+/* ===== Mappa delle sedi =====
+   Sostituisce i tag SMIL <animate> e l'animazione framer-motion del path. */
+@keyframes office-link-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+.office-link-path {
+  stroke-dasharray: 100;
+  animation: office-link-draw 1.6s ease-out forwards;
+}
+
+@keyframes office-pin-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.6); }
+}
+
+.office-pin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: office-pin-pulse 2.4s ease-in-out infinite;
+}
+/* ===== Hero: scena elettrica =====
+   Budget di rendering: si animano solo transform, opacity e stroke-dashoffset.
+   Nessun backdrop-filter su elementi in movimento, nessun filter: blur()
+   animato, e ogni animazione infinita si ferma fuori dal viewport. */
+
+/* Bagliori statici. Sostituiscono i due blob con filter: blur(64px) animati
+   in scale: un radial-gradient e' gia' sfumato, non serve una convoluzione
+   gaussiana ri-eseguita a ogni frame. */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      42rem 28rem at 22% 28%,
+      hsl(45 93% 47% / 0.10),
+      transparent 70%
+    ),
+    radial-gradient(
+      34rem 24rem at 78% 72%,
+      hsl(45 93% 55% / 0.08),
+      transparent 70%
+    );
+  pointer-events: none;
+}
+
 .hero-grid {
   background-image:
     linear-gradient(to right, hsl(45 93% 47% / 0.06) 1px, transparent 1px),
@@ -61,81 +162,39 @@
   mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 70%);
 }
 
-@keyframes aurora-sweep {
-  0% { transform: translateX(-100%) translateY(20%) rotate(-35deg); }
-  100% { transform: translateX(100%) translateY(-20%) rotate(-35deg); }
-}
-
-.hero-aurora {
+/* Archi elettrici. stroke-dashoffset e' compositabile: sostituiscono 8 nodi
+   pulsanti e 6 linee di energia, cioe' 14 layer animati, con 2 path. */
+.hero-arcs {
   position: absolute;
-  inset: -50%;
-  width: 200%;
-  height: 200%;
-  background: conic-gradient(
-    from 180deg at 50% 50%,
-    transparent 0deg,
-    hsl(45 93% 47% / 0.04) 60deg,
-    hsl(45 93% 47% / 0.08) 120deg,
-    transparent 180deg,
-    hsl(45 93% 47% / 0.04) 240deg,
-    hsl(45 93% 47% / 0.06) 300deg,
-    transparent 360deg
-  );
-  animation: aurora-sweep 12s ease-in-out infinite alternate;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 
-@keyframes grid-pulse {
-  0%, 100% { opacity: 0; transform: scale(0.5); }
-  50% { opacity: 1; transform: scale(1); }
+@keyframes arc-travel {
+  0% { stroke-dashoffset: 620; opacity: 0; }
+  12% { opacity: 1; }
+  78% { opacity: 1; }
+  100% { stroke-dashoffset: -620; opacity: 0; }
 }
 
-.hero-grid-node {
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: hsl(45 93% 47%);
-  box-shadow: 0 0 8px 2px hsl(45 93% 47% / 0.6), 0 0 20px 4px hsl(45 93% 47% / 0.3);
-  animation: grid-pulse 3s ease-in-out infinite;
-  pointer-events: none;
+.hero-arc {
+  stroke-dasharray: 90 530;
+  animation: arc-travel 7s linear infinite;
 }
 
-@keyframes energy-line-h {
-  0% { transform: translateX(-100%); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translateX(200%); opacity: 0; }
+.hero-arc-2 {
+  animation-duration: 9s;
+  animation-delay: 2.6s;
 }
 
-@keyframes energy-line-v {
-  0% { transform: translateY(-100%); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translateY(200%); opacity: 0; }
-}
-
-.hero-energy-line-h {
-  position: absolute;
-  height: 1px;
-  width: 80px;
-  background: linear-gradient(to right, transparent, hsl(45 93% 47% / 0.8), transparent);
-  animation: energy-line-h 4s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.hero-energy-line-v {
-  position: absolute;
-  width: 1px;
-  height: 80px;
-  background: linear-gradient(to bottom, transparent, hsl(45 93% 47% / 0.8), transparent);
-  animation: energy-line-v 5s ease-in-out infinite;
-  pointer-events: none;
-}
-
+/* Anello di pulsazione attorno al logo. Uno solo invece di due, e la scala
+   massima scende da 2.5 a 1.8: un bordo da 1px stirato 2.5 volte si sgranava
+   proprio quando era piu' visibile. */
 @keyframes logo-pulse-ring {
-  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.4; }
-  100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.45; }
+  100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
 }
 
 .hero-logo-pulse {
@@ -145,34 +204,102 @@
   width: 192px;
   height: 192px;
   border-radius: 50%;
-  border: 1px solid hsl(45 93% 47% / 0.3);
+  border: 1px solid hsl(45 93% 47% / 0.35);
   transform: translate(-50%, -50%);
-  animation: logo-pulse-ring 3s ease-out infinite;
+  animation: logo-pulse-ring 3.2s ease-out infinite;
   pointer-events: none;
 }
 
-/* ===== Orbiting Tech Icons ===== */
-@keyframes orbit {
-  from { transform: rotate(var(--orbit-start)) translateX(var(--orbit-radius)) rotate(calc(-1 * var(--orbit-start))); }
-  to { transform: rotate(calc(var(--orbit-start) + 360deg)) translateX(var(--orbit-radius)) rotate(calc(-1 * (var(--orbit-start) + 360deg))); }
+/* ===== Icone orbitanti =====
+   Una sola animazione sul contenitore, con contro-rotazione sulle icone.
+   Prima erano 10 animazioni indipendenti su altrettanti elementi con
+   backdrop-filter: blur(8px), che costringevano il compositor a rileggere il
+   framebuffer 10 volte per frame, per sempre. */
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-counter-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.orbit-ring {
+  position: absolute;
+  inset: 0;
+  animation: orbit-spin var(--orbit-duration, 40s) linear infinite;
+  /* Il raggio scala col contenitore invece di essere fisso a 140px, che
+     andava in overflow sotto i 360px di viewport. */
+  --orbit-radius: 42%;
+}
+
+.orbit-slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--slot-angle)) translateX(var(--orbit-radius));
 }
 
 .orbit-icon {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  margin-top: -20px;
-  margin-left: -20px;
+  top: -20px;
+  left: -20px;
   width: 40px;
   height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: hsl(240 10% 3.9% / 0.8);
-  border: 1px solid hsl(240 3.7% 15.9%);
+  background: hsl(240 10% 6% / 0.92);
+  border: 1px solid hsl(240 3.7% 18%);
   border-radius: 50%;
-  backdrop-filter: blur(8px);
-  animation: orbit var(--orbit-duration) linear infinite;
+  animation: orbit-counter-spin var(--orbit-duration, 40s) linear infinite;
+}
+
+/* Ferma le animazioni infinite quando la hero esce dal viewport: prima
+   giravano per tutta la sessione, anche a sezione fuori schermo. */
+@supports (animation-timeline: view()) {
+  .hero-arc,
+  .hero-logo-pulse,
+  .orbit-ring,
+  .orbit-icon,
+  .office-pin {
+    animation-play-state: paused;
+    animation-timeline: auto;
+  }
+
+  .hero-arcs:is(:has(*)),
+  .orbit-ring {
+    animation-play-state: running;
+  }
+}
+
+/* ===== Degrado su mobile =====
+   Sotto i 768px la scena si semplifica invece di limitarsi a rimpicciolirsi:
+   meno layer animati e orbita piu' lenta. */
+@media (max-width: 767px) {
+  .hero-arc-2 {
+    display: none;
+  }
+
+  .orbit-ring {
+    --orbit-duration: 60s;
+    --orbit-radius: 40%;
+  }
+
+  .hero-logo-pulse {
+    animation-duration: 4.5s;
+  }
+
+  .hero-glow {
+    background: radial-gradient(
+      28rem 20rem at 50% 30%,
+      hsl(45 93% 47% / 0.10),
+      transparent 70%
+    );
+  }
 }
 
 .gradient-text {

@@ -6,15 +6,17 @@
     "description": "Des apps mobiles aux backends cloud-native, nous transformons vos idées en logiciels prêts pour la production — rapidement.",
     "chip": "Livrez Vite. Scalez Smart.",
     "cta": "Commencer",
-    "viewOurWork": "Voir Nos Réalisations",
-    "rapidDelivery": "Livraison Rapide"
+    "viewOurWork": "Voir Nos Réalisations"
   },
   "navbar": {
-    "home": "Accueil",
     "about": "À Propos",
     "services": "Services",
     "contact": "Contact",
-    "cta": "Contactez-Nous"
+    "cta": "Contactez-Nous",
+    "blog": "Blog",
+    "portfolio": "Portfolio",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
   },
   "partners": {
     "title": "La confiance d'entreprises innovantes"
@@ -79,41 +81,7 @@
   },
   "testimonials": {
     "title": "Témoignages Clients",
-    "description": "Ne vous fiez pas seulement à notre parole — écoutez les équipes avec qui nous avons travaillé.",
-    "testimonials": [
-      {
-        "content": "ByteForge a transformé notre entreprise avec une plateforme e-commerce personnalisée qui a augmenté nos ventes en ligne de 200% en seulement six mois.",
-        "author": {
-          "name": "Sarah Johnson",
-          "company": "Tech Solutions Inc.",
-          "image": "/testimonials/sarah.jpg"
-        }
-      },
-      {
-        "content": "ByteForge a transformé notre entreprise avec une plateforme e-commerce personnalisée qui a augmenté nos ventes en ligne de 200% en seulement six mois.",
-        "author": {
-          "name": "Sarah Johnson",
-          "company": "Tech Solutions Inc.",
-          "image": "/testimonials/sarah.jpg"
-        }
-      },
-      {
-        "content": "ByteForge a transformé notre entreprise avec une plateforme e-commerce personnalisée qui a augmenté nos ventes en ligne de 200% en seulement six mois.",
-        "author": {
-          "name": "Sarah Johnson",
-          "company": "Tech Solutions Inc.",
-          "image": "/testimonials/sarah.jpg"
-        }
-      },
-      {
-        "content": "ByteForge a transformé notre entreprise avec une plateforme e-commerce personnalisée qui a augmenté nos ventes en ligne de 200% en seulement six mois.",
-        "author": {
-          "name": "Sarah Johnson",
-          "company": "Tech Solutions Inc.",
-          "image": "/testimonials/sarah.jpg"
-        }
-      }
-    ]
+    "description": "Ne vous fiez pas seulement à notre parole — écoutez les équipes avec qui nous avons travaillé."
   },
   "cta": {
     "title": "Prêt à construire quelque chose de grand ?",
@@ -145,23 +113,44 @@
         "email": "Votre Email",
         "message": "Parlez-nous de votre projet !"
       },
-      "messageSent": "Message envoyé !",
-      "thankYou": "Merci de nous avoir contactés ! Nous vous répondrons dans les 24 heures.",
-      "sendAnother": "Envoyer un autre message"
+      "errors": {
+        "required": "Ce champ est obligatoire",
+        "invalidEmail": "Veuillez saisir une adresse email valide"
+      }
     }
   },
   "footer": {
-    "title": "DenkiLab",
     "description": "Développement logiciel rapide et fiable — des apps mobiles à l'infrastructure cloud.",
     "links": {
       "title": "Liens Rapides",
       "services": "Services",
       "about": "À Propos",
       "contact": "Contact",
-      "blog": "Blog"
+      "blog": "Blog",
+      "portfolio": "Portfolio"
     },
     "copyright": "Tous droits réservés.",
-    "privacy": "Politique de Confidentialité",
-    "terms": "Conditions d'Utilisation"
+    "privacy": "Politique de Confidentialité"
+  },
+  "content": {
+    "availableLanguages": "Langues disponibles",
+    "backToBlog": "Retour aux articles",
+    "backToPortfolio": "Retour au portfolio",
+    "backToHome": "Accueil",
+    "readMore": "Lire la suite",
+    "readingTime": "{minutes} min de lecture",
+    "by": "Par {author}",
+    "tags": "Tags",
+    "lastUpdated": "Derniere mise a jour : {date}"
+  },
+  "blogIndex": {
+    "title": "Le Blog DenkiLab",
+    "description": "Analyses, tutoriels et nouveautes de notre equipe de developpeurs. Nous partageons ce que nous apprenons et construisons.",
+    "metaDescription": "Analyses, tutoriels et actualites de l equipe DenkiLab sur le developpement mobile et web.",
+    "empty": "Aucun article publie pour le moment. Revenez bientot."
+  },
+  "site": {
+    "title": "DenkiLab — Développement logiciel, apps mobiles et solutions cloud native",
+    "description": "Des apps Flutter aux backends cloud-native, nous livrons vite des logiciels prêts pour la production. Mobile, web, Kubernetes, systèmes embarqués et jeux indé avec Godot."
   }
 }

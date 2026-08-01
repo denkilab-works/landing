@@ -6,15 +6,17 @@
     "description": "From mobile apps to cloud-native backends, we turn your ideas into polished, production-ready software — fast.",
     "chip": "Ship Faster. Scale Smarter.",
     "cta": "Get Started",
-    "viewOurWork": "View Our Work",
-    "rapidDelivery": "Rapid Delivery"
+    "viewOurWork": "View Our Work"
   },
   "navbar": {
-    "home": "Home",
     "about": "About",
     "services": "Services",
     "contact": "Contact",
-    "cta": "Get In Touch"
+    "cta": "Get In Touch",
+    "blog": "Blog",
+    "portfolio": "Portfolio",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "partners": {
     "title": "Trusted by innovative companies"
@@ -79,41 +81,7 @@
   },
   "testimonials": {
     "title": "Client Testimonials",
-    "description": "Don't just take our word for it — hear from the teams we've worked with.",
-    "testimonials": [
-      {
-        "content": "ByteForge transformed our business with a custom e-commerce platform that increased our online sales by 200% in just six months.",
-        "author": {
-          "name": "Sarah Johnson",
-          "company": "Tech Solutions Inc.",
-          "image": "/testimonials/sarah.jpg"
-        }
-      },
-      {
-        "content": "ByteForge transformed our business with a custom e-commerce platform that increased our online sales by 200% in just six months.",
-        "author": {
-          "name": "Sarah Johnson",
-          "company": "Tech Solutions Inc.",
-          "image": "/testimonials/sarah.jpg"
-        }
-      },
-      {
-        "content": "ByteForge transformed our business with a custom e-commerce platform that increased our online sales by 200% in just six months.",
-        "author": {
-          "name": "Sarah Johnson",
-          "company": "Tech Solutions Inc.",
-          "image": "/testimonials/sarah.jpg"
-        }
-      },
-      {
-        "content": "ByteForge transformed our business with a custom e-commerce platform that increased our online sales by 200% in just six months.",
-        "author": {
-          "name": "Sarah Johnson",
-          "company": "Tech Solutions Inc.",
-          "image": "/testimonials/sarah.jpg"
-        }
-      }
-    ]
+    "description": "Don't just take our word for it — hear from the teams we've worked with."
   },
   "cta": {
     "title": "Ready to build something great?",
@@ -145,23 +113,44 @@
         "email": "Your Email",
         "message": "Tell us about your project!"
       },
-      "messageSent": "Message Sent!",
-      "thankYou": "Thanks for reaching out! We'll get back to you within 24 hours.",
-      "sendAnother": "Send Another Message"
+      "errors": {
+        "required": "This field is required",
+        "invalidEmail": "Please enter a valid email address"
+      }
     }
   },
   "footer": {
-    "title": "DenkiLab",
     "description": "Fast, reliable software development — from mobile apps to cloud infrastructure.",
     "links": {
       "title": "Quick Links",
       "services": "Services",
       "about": "About",
       "contact": "Contact",
-      "blog": "Blog"
+      "blog": "Blog",
+      "portfolio": "Portfolio"
     },
     "copyright": "All rights reserved.",
-    "privacy": "Privacy Policy",
-    "terms": "Terms of Service"
+    "privacy": "Privacy Policy"
+  },
+  "content": {
+    "availableLanguages": "Available languages",
+    "backToBlog": "Back to all posts",
+    "backToPortfolio": "Back to portfolio",
+    "backToHome": "Home",
+    "readMore": "Read more",
+    "readingTime": "{minutes} min read",
+    "by": "By {author}",
+    "tags": "Tags",
+    "lastUpdated": "Last updated: {date}"
+  },
+  "blogIndex": {
+    "title": "The DenkiLab Blog",
+    "description": "Insights, tutorials, and updates from our team of developers. We share what we are learning and building.",
+    "metaDescription": "Insights, tutorials, and news from the DenkiLab team on mobile and web development.",
+    "empty": "No posts published yet. Come back soon."
+  },
+  "site": {
+    "title": "DenkiLab — Software Development, Mobile Apps & Cloud Native Solutions",
+    "description": "From Flutter apps to cloud-native backends, we ship production-ready software fast. Mobile, web, Kubernetes, embedded systems, and indie game dev with Godot."
   }
 }

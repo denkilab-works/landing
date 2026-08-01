@@ -22,3 +22,12 @@ npm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Asset generato a build time da scripts/generate-map.mjs
+/public/offices-map.svg
+/core/offices-map.json
+
+# Report di coverage
+/coverage
+
+# Configurazione locale dell'agente
+/.claude/
