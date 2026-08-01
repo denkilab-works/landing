@@ -55,7 +55,8 @@
     "gamedev": {
       "title": "Indie Game Dev",
       "description": "Jeux indé 2D et 3D développés avec Godot — du concept au prototype jusqu'au build prêt à publier."
-    }
+    },
+    "techTitle": "Technologies que nous utilisons"
   },
   "about": {
     "title": "À Propos de",
@@ -72,7 +73,14 @@
   },
   "portfolio": {
     "title": "Notre",
-    "description": "Projets réels, résultats concrets. Découvrez comment nous avons aidé des entreprises à construire et lancer des produits numériques."
+    "description": "Projets réels, résultats concrets. Découvrez comment nous avons aidé des entreprises à construire et lancer des produits numériques.",
+    "cta": "Voir tous les projets"
+  },
+  "portfolioIndex": {
+    "title": "Notre Portfolio",
+    "description": "Projets réels, résultats concrets. Découvrez comment nous avons aidé des entreprises à construire et lancer des produits numériques.",
+    "metaDescription": "Projets sélectionnés de l'équipe DenkiLab, des apps mobiles à l'infrastructure cloud.",
+    "empty": "Aucun projet publié pour le moment. Revenez bientôt."
   },
   "blog": {
     "title": "Notre",

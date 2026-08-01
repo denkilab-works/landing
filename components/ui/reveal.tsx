@@ -26,26 +26,34 @@ type RevealProps = {
  */
 export function Reveal({ children, index = 0, className }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [revealed, setRevealed] = useState(false);
+  const [pending, setPending] = useState(false);
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
 
-    // Chi ha chiesto meno movimento vede il contenuto subito, senza
-    // transizione e senza observer.
+    // Chi ha chiesto meno movimento, e chi ha un browser senza
+    // IntersectionObserver, vede il contenuto subito: non lo nascondiamo
+    // nemmeno, cosi' non serve nulla per rivelarlo.
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    if (prefersReducedMotion) {
-      setRevealed(true);
+    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
       return;
     }
+
+    // Se il contenuto e' gia' nel viewport al momento dell'idratazione,
+    // nasconderlo per poi rivelarlo produrrebbe un lampeggio: lo lasciamo
+    // visibile e non animiamo.
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) return;
+
+    setPending(true);
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setRevealed(true);
+          setPending(false);
           observer.disconnect();
         }
       },
@@ -59,7 +67,7 @@ export function Reveal({ children, index = 0, className }: RevealProps) {
   return (
     <div
       ref={ref}
-      data-revealed={revealed ? "" : undefined}
+      data-reveal-pending={pending ? "" : undefined}
       style={{ "--reveal-index": index } as React.CSSProperties}
       className={cn("reveal", className)}
     >

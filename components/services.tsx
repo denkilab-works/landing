@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/card";
 import { GradientTitle } from "@/components/ui/gradient-title";
 import { Reveal } from "@/components/ui/reveal";
+import { TECH_ICONS } from "@/core/tech-stack";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 /**
@@ -82,6 +83,26 @@ export async function Services() {
             </li>
           ))}
         </ul>
+
+        {/* Le tecnologie in coda ai servizi: le stesse che orbitano attorno al
+            logo nell'hero, qui in una riga sobria che le rende leggibili anche
+            a chi non aspetta un giro d'orbita per vederle passare. */}
+        <Reveal className="mt-14 md:mt-16">
+          <h3 className="text-center text-xs uppercase tracking-widest text-muted-foreground mb-6">
+            {t("techTitle")}
+          </h3>
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4 md:gap-x-8">
+            {TECH_ICONS.map(({ Icon, color, label }) => (
+              <li
+                key={label}
+                className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <Icon className="size-5 shrink-0" style={{ color }} aria-hidden="true" />
+                <span className="text-xs font-medium">{label}</span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

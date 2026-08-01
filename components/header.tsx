@@ -7,11 +7,17 @@ import { useLocale, useTranslations } from "next-intl";
 import { HiBars3, HiXMark } from "react-icons/hi2";
 import { Button } from "@/components/ui/button";
 
+/**
+ * `path` sono rotte vere, `hash` ancore nella home.
+ *
+ * Portfolio era un'ancora pur avendo dei contenuti propri: da ogni pagina
+ * interna il link riportava alla home invece che ai progetti.
+ */
 const NAV_ITEMS = [
-  { key: "services", href: "#services" },
-  { key: "about", href: "#about" },
-  { key: "portfolio", href: "#portfolio" },
-  { key: "contact", href: "#contact" },
+  { key: "services", hash: "#services" },
+  { key: "about", hash: "#about" },
+  { key: "portfolio", path: "/portfolio" },
+  { key: "contact", hash: "#contact" },
 ] as const;
 
 export default function Header() {
@@ -24,6 +30,9 @@ export default function Header() {
   /** Gli href includono il prefisso di locale: senza, ogni click passava da
    *  un redirect del middleware. */
   const hrefFor = (hash: string) => `/${locale}${hash}`;
+
+  const navHref = (item: (typeof NAV_ITEMS)[number]) =>
+    "path" in item ? `/${locale}${item.path}` : hrefFor(item.hash);
 
   return (
     <header className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md shadow-md">
@@ -46,13 +55,13 @@ export default function Header() {
           </Link>
 
           <nav className="hidden md:flex items-center gap-8">
-            {NAV_ITEMS.map(({ key, href }) => (
+            {NAV_ITEMS.map((item) => (
               <Link
-                key={key}
-                href={hrefFor(href)}
+                key={item.key}
+                href={navHref(item)}
                 className="text-sm font-medium hover:text-primary transition-colors"
               >
-                {t(key)}
+                {t(item.key)}
               </Link>
             ))}
             <Link
@@ -94,14 +103,14 @@ export default function Header() {
       >
         <div className="overflow-hidden">
           <nav className="container mx-auto px-4 py-4 flex flex-col gap-4">
-            {NAV_ITEMS.map(({ key, href }) => (
+            {NAV_ITEMS.map((item) => (
               <Link
-                key={key}
-                href={hrefFor(href)}
+                key={item.key}
+                href={navHref(item)}
                 className="text-sm font-medium py-2 hover:text-primary transition-colors"
                 onClick={closeMenu}
               >
-                {t(key)}
+                {t(item.key)}
               </Link>
             ))}
             <Link

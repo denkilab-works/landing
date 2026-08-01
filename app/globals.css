@@ -58,9 +58,14 @@
 /* ===== Reveal on scroll =====
    Sostituisce sei istanze di framer-motion useInView. Si animano solo opacity
    e transform: il compositor le gestisce senza ripassare da layout e paint. */
+/* Progressive enhancement: il contenuto e' visibile di default, e solo il
+   componente Reveal — una volta idratato — lo nasconde per poi rivelarlo.
+
+   Prima `.reveal` partiva da `opacity: 0` nel CSS: se l'idratazione tardava,
+   falliva o l'IntersectionObserver non scattava, intere sezioni (portfolio,
+   blog, servizi) restavano invisibili per sempre pur essendo nel DOM. Ora il
+   caso peggiore e' un fade-in mancato, non contenuto irraggiungibile. */
 .reveal {
-  opacity: 0;
-  transform: translateY(16px);
   transition:
     opacity 0.5s ease-out,
     transform 0.5s ease-out;
@@ -68,16 +73,17 @@
   transition-delay: calc(var(--reveal-index, 0) * 80ms);
 }
 
-.reveal[data-revealed] {
-  opacity: 1;
-  transform: none;
+.reveal[data-reveal-pending] {
+  opacity: 0;
+  transform: translateY(16px);
 }
 
 /* ===== Rispetto delle preferenze di movimento =====
    Prima non esisteva una sola regola prefers-reduced-motion in tutta la
    codebase: le animazioni infinite giravano comunque. */
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .reveal,
+  .reveal[data-reveal-pending] {
     opacity: 1;
     transform: none;
     transition: none;

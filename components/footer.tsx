@@ -11,7 +11,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 const FOOTER_LINK_KEYS = [
   { key: "services", hash: "#services" },
   { key: "about", hash: "#about" },
-  { key: "portfolio", hash: "#portfolio" },
+  { key: "portfolio", path: "/portfolio" },
   { key: "contact", hash: "#contact" },
 ] as const;
 
@@ -42,13 +42,17 @@ export async function Footer() {
           <nav className="space-y-4" aria-label={t("links.title")}>
             <h2 className="font-medium text-lg">{t("links.title")}</h2>
             <ul className="flex flex-col space-y-2">
-              {FOOTER_LINK_KEYS.map(({ key, hash }) => (
-                <li key={key}>
+              {FOOTER_LINK_KEYS.map((item) => (
+                <li key={item.key}>
                   <Link
-                    href={`/${locale}${hash}`}
+                    href={
+                      "path" in item
+                        ? `/${locale}${item.path}`
+                        : `/${locale}${item.hash}`
+                    }
                     className="text-muted-foreground hover:text-foreground transition-colors"
                   >
-                    {t(`links.${key}`)}
+                    {t(`links.${item.key}`)}
                   </Link>
                 </li>
               ))}

@@ -2,36 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { HiArrowRight } from "react-icons/hi2";
-import {
-  SiAngular,
-  SiDocker,
-  SiFlutter,
-  SiGo,
-  SiGodotengine,
-  SiKubernetes,
-  SiNodedotjs,
-  SiPython,
-  SiReact,
-  SiRust,
-} from "react-icons/si";
-import type { IconType } from "react-icons";
 import { Button } from "@/components/ui/button";
 import { HeroBackground } from "@/components/hero-background";
+import { TECH_ICONS } from "@/core/tech-stack";
 
 const PARTNERS = ["Braintex"] as const;
-
-const TECH_ICONS: readonly { Icon: IconType; color: string; label: string }[] = [
-  { Icon: SiFlutter, color: "#027DFD", label: "Flutter" },
-  { Icon: SiReact, color: "#61DAFB", label: "React" },
-  { Icon: SiGodotengine, color: "#478CBF", label: "Godot" },
-  { Icon: SiAngular, color: "#DD0031", label: "Angular" },
-  { Icon: SiRust, color: "#DEA584", label: "Rust" },
-  { Icon: SiPython, color: "#3776AB", label: "Python" },
-  { Icon: SiGo, color: "#00ADD8", label: "Go" },
-  { Icon: SiNodedotjs, color: "#5FA04E", label: "Node.js" },
-  { Icon: SiDocker, color: "#2496ED", label: "Docker" },
-  { Icon: SiKubernetes, color: "#326CE5", label: "Kubernetes" },
-];
 
 /**
  * Interface Adapters — sezione di apertura.
