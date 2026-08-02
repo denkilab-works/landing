@@ -17,7 +17,6 @@ export type TelegramContact = {
 export const TELEGRAM_CONTACTS: readonly TelegramContact[] = [
   { handle: "@handgull", url: "https://t.me/handgull" },
   { handle: "@memory_realloc", url: "https://t.me/memory_realloc" },
-  { handle: "@NeaMitika", url: "https://t.me/NeaMitika" },
 ];
 
 export const OFFICES = ["Nice", "Milano"] as const;

@@ -292,6 +292,44 @@
   animation-delay: 2.6s;
 }
 
+/* Variante mobile degli archi. Il tracciato verticale e' piu' corto (~510
+   unita' di viewBox contro ~640), quindi dasharray e dashoffset scalano di
+   conseguenza: riusare i valori desktop lascerebbe il segmento fuori campo per
+   buona parte del ciclo. */
+@keyframes arc-travel-v {
+  0% { stroke-dashoffset: 500; opacity: 0; }
+  12% { opacity: 1; }
+  78% { opacity: 1; }
+  100% { stroke-dashoffset: -500; opacity: 0; }
+}
+
+.hero-arc-m1,
+.hero-arc-m2 {
+  stroke-dasharray: 76 430;
+  animation: arc-travel-v 7.5s linear infinite;
+}
+
+.hero-arc-m2 {
+  animation-duration: 9.5s;
+  animation-delay: 3.2s;
+}
+
+/* Una sola variante alla volta. Il breakpoint combacia con quello del blocco
+   "degrado su mobile" piu' sotto. */
+.hero-arcs-mobile {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .hero-arcs-desktop {
+    display: none;
+  }
+
+  .hero-arcs-mobile {
+    display: block;
+  }
+}
+
 /* Anello di pulsazione attorno al logo. Uno solo invece di due, e la scala
    massima scende da 2.5 a 1.8: un bordo da 1px stirato 2.5 volte si sgranava
    proprio quando era piu' visibile. */
@@ -383,7 +421,9 @@
    Sotto i 768px la scena si semplifica invece di limitarsi a rimpicciolirsi:
    meno layer animati e orbita piu' lenta. */
 @media (max-width: 767px) {
-  .hero-arc-2 {
+  /* Un solo path animato, come prima: qui il secondo e' quello della variante
+     verticale, dato che l'SVG desktop e' gia' fuori dal DOM renderizzato. */
+  .hero-arc-m2 {
     display: none;
   }
 
