@@ -72,7 +72,7 @@
     }
   },
   "portfolio": {
-    "title": "Notre",
+    "title": "Notre Portfolio",
     "description": "Projets réels, résultats concrets. Découvrez comment nous avons aidé des entreprises à construire et lancer des produits numériques.",
     "cta": "Voir tous les projets"
   },
@@ -83,7 +83,7 @@
     "empty": "Aucun projet publié pour le moment. Revenez bientôt."
   },
   "blog": {
-    "title": "Notre",
+    "title": "Notre Blog",
     "description": "Leçons du terrain. Nous partageons ce que nous apprenons, construisons et cassons en chemin.",
     "cta": "Voir Tous les Articles"
   },
