@@ -18,9 +18,13 @@ export async function CTA() {
     <section className="py-20 w-full bg-secondary/20">
       <div className="container px-4 md:px-6">
         <Reveal>
-          <div className="relative overflow-hidden rounded-lg p-8 md:p-12">
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-accent/20 rounded-lg" />
-
+          {/* `bg-gradient-to-r from-primary/20 to-accent/20` non era un
+              gradiente: --primary e --accent valgono entrambi 45 93% 47%, e
+              interpolare fra due tinte identiche da' una tinta unita. Il
+              pannello sembrava un rettangolo ambra opaco. Ora la luce arriva
+              da un angolo e si spegne attraversando il blocco, con la trama a
+              griglia del brand sotto. */}
+          <div className="cta-panel relative overflow-hidden rounded-lg p-8 md:p-12">
             <div className="relative z-10 flex flex-col items-center text-center space-y-6">
               <h2 className="text-3xl md:text-4xl font-bold font-heading tracking-tight max-w-3xl">
                 {t("title")}

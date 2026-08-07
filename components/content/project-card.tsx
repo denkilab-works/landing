@@ -22,7 +22,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       href={`/${project.locale}/portfolio/${project.id}`}
       className="block h-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <Card className="h-full overflow-hidden bg-card border-border/60 hover:border-primary/50 transition-colors">
+      <Card className="surface h-full overflow-hidden bg-card border-border/60">
         {project.image && (
           <div className="relative aspect-video overflow-hidden">
             <Image
@@ -30,7 +30,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               alt=""
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover transition-transform duration-500 hover:scale-105"
+              className="surface-media object-cover"
             />
           </div>
         )}

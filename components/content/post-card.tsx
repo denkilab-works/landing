@@ -36,7 +36,7 @@ export async function PostCard({ post, showReadingTime = false }: PostCardProps)
   ]);
 
   return (
-    <Card className="h-full overflow-hidden bg-card border-border/60 hover:border-primary/50 transition-colors">
+    <Card className="surface h-full overflow-hidden bg-card border-border/60">
       <Link
         href={`/${post.locale}/blog/${post.id}`}
         className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
@@ -48,7 +48,7 @@ export async function PostCard({ post, showReadingTime = false }: PostCardProps)
               alt=""
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover transition-transform duration-500 hover:scale-105"
+              className="surface-media object-cover"
             />
           </div>
         )}

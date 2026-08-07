@@ -445,6 +445,187 @@
   }
 }
 
+/* ===== Superficie interattiva delle card =====
+   Prima ogni card faceva `hover:border-primary/50 transition-colors` e nient'
+   altro: al passaggio del puntatore cambiava un bordo da 1px e l'elemento
+   restava fermo. Il feedback c'era ma non si sentiva, perche' un solo canale
+   percettivo — la tinta di una linea sottile — non basta a dire "questo e'
+   cliccabile".
+
+   Qui i canali diventano quattro e si muovono insieme: la card si solleva,
+   l'ombra si apre come se la fonte di luce fosse ferma, il bordo si accende e
+   un alone ambra affiora dall'alto. Nessuno dei quattro costa un layout: si
+   animano solo transform, box-shadow, border-color e l'opacita' di uno
+   pseudo-elemento gia' dipinto.
+
+   La curva non e' `ease`: e' una cubic-bezier che parte decisa e si posa,
+   quella con cui si muovono gli oggetti che hanno una massa. L'uscita e' piu'
+   lenta dell'entrata (260ms contro 180ms) perche' un ritorno istantaneo
+   sembra uno scatto, mentre un ritiro morbido sembra una superficie che si
+   rilassa. */
+.surface {
+  position: relative;
+  /* isolation crea uno stacking context: senza, l'alone ::before con z-index
+     negativo scivolerebbe dietro allo sfondo della sezione e sparirebbe. */
+  isolation: isolate;
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* L'alone. Statico e gia' rasterizzato: cambia solo `opacity`, quindi il
+   gradiente non viene ricalcolato a ogni frame. */
+.surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    120% 80% at 50% 0%,
+    hsl(45 93% 47% / 0.10),
+    transparent 68%
+  );
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+  pointer-events: none;
+}
+
+/* `:focus-within` accanto a `:hover`: chi naviga da tastiera riceve lo stesso
+   trattamento di chi usa il mouse, non solo l'anello di focus. */
+.surface:hover,
+.surface:focus-within {
+  transform: translateY(-3px);
+  border-color: hsl(45 93% 47% / 0.5);
+  box-shadow:
+    0 1px 2px hsl(240 10% 2% / 0.4),
+    0 12px 28px -8px hsl(240 10% 2% / 0.55),
+    0 0 0 1px hsl(45 93% 47% / 0.08);
+}
+
+.surface:hover::before,
+.surface:focus-within::before {
+  opacity: 1;
+}
+
+/* `@media (hover: hover)` da solo non basta: su un touchscreen `:hover` resta
+   attaccato dopo il tap finche' non si tocca altrove, e la card rimarrebbe
+   sollevata. Sotto, il blocco touch annulla del tutto lo stato. */
+@media (hover: none) {
+  .surface:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .surface:hover::before {
+    opacity: 0;
+  }
+}
+
+/* L'icona di una card servizio segue il sollevamento, ma di meno: muoversi
+   quanto il contenitore la farebbe sembrare incollata, muoversi un po' meno
+   le da' profondita'. */
+.surface-icon {
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 180ms ease-out;
+}
+
+.surface:hover .surface-icon,
+.surface:focus-within .surface-icon {
+  transform: translateY(-2px) scale(1.06);
+}
+
+/* La cover di un progetto o di un articolo: lo zoom parte dall'hover sulla
+   CARD, non sull'immagine.
+
+   Prima era `hover:scale-105` sull'<Image> stessa: lo zoom scattava solo col
+   puntatore sopra la foto, quindi passando dal titolo alla cover l'immagine
+   si ingrandiva a meta' strada, come se la card fosse due bersagli distinti
+   invece che uno. */
+.surface-media {
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.surface:hover .surface-media,
+.surface:focus-within .surface-media {
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface:hover,
+  .surface:focus-within {
+    transform: none;
+  }
+
+  .surface:hover .surface-icon,
+  .surface:focus-within .surface-icon,
+  .surface:hover .surface-media,
+  .surface:focus-within .surface-media {
+    transform: none;
+  }
+}
+
+/* ===== Pannello di invito all'azione =====
+   Il gradiente precedente andava da primary/20 a accent/20, che sono lo stesso
+   colore: un rettangolo ambra uniforme. Qui la luce entra da sinistra in alto
+   e si esaurisce prima del bordo opposto, cosi' il blocco ha un verso; sotto
+   corre la stessa griglia di hero e about, che lo lega al resto della pagina
+   invece di lasciarlo un riquadro colorato a se'. */
+.cta-panel {
+  background:
+    linear-gradient(
+      100deg,
+      hsl(45 93% 47% / 0.16) 0%,
+      hsl(45 93% 47% / 0.06) 42%,
+      transparent 72%
+    ),
+    hsl(240 8% 9%);
+  border: 1px solid hsl(45 93% 47% / 0.18);
+}
+
+.cta-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, hsl(45 93% 47% / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(45 93% 47% / 0.05) 1px, transparent 1px);
+  background-size: 52px 52px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 100% at 15% 0%, black, transparent 70%);
+  mask-image: radial-gradient(ellipse 80% 100% at 15% 0%, black, transparent 70%);
+  pointer-events: none;
+}
+
+/* ===== Riga delle tecnologie =====
+   Le voci avevano `hover:text-foreground`: il testo schiariva, l'icona no.
+   L'icona porta gia' il colore del proprio brand via `style`, quindi non si
+   puo' ricolorare — ma si puo' portare a piena opacita' da uno stato di
+   riposo leggermente smorzato. L'effetto e' che la voce puntata "si accende"
+   mentre le altre restano indietro. */
+.tech-item {
+  transition: color 160ms ease-out;
+}
+
+.tech-item svg {
+  opacity: 0.72;
+  transition:
+    opacity 160ms ease-out,
+    transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tech-item:hover svg {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-item:hover svg {
+    transform: none;
+  }
+}
+
 .gradient-text {
   @apply bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 to-amber-400;
 }

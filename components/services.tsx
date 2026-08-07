@@ -63,10 +63,10 @@ export async function Services() {
           {SERVICES.map(({ key, Icon }, index) => (
             <li key={key}>
               <Reveal index={index} className="h-full">
-                <Card className="h-full bg-card border-border/60 hover:border-primary/50 transition-colors">
+                <Card className="surface h-full bg-card border-border/60">
                   <CardHeader>
                     <Icon
-                      className="h-10 w-10 text-primary mb-4"
+                      className="surface-icon h-10 w-10 text-primary mb-4"
                       aria-hidden="true"
                     />
                     <CardTitle className="text-xl">
@@ -95,7 +95,7 @@ export async function Services() {
             {TECH_ICONS.map(({ Icon, color, label }) => (
               <li
                 key={label}
-                className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+                className="tech-item flex items-center gap-2 text-muted-foreground hover:text-foreground"
               >
                 <Icon className="size-5 shrink-0" style={{ color }} aria-hidden="true" />
                 <span className="text-xs font-medium">{label}</span>
