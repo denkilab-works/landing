@@ -1,18 +1,22 @@
 {
   "hero": {
-    "title": "We Build",
-    "digitalProducts": "Digital Products",
-    "lightningSpeed": "At Lightning Speed",
-    "description": "From mobile apps to cloud-native backends, we turn your ideas into polished, production-ready software — fast.",
-    "chip": "Ship Faster. Scale Smarter.",
-    "cta": "Get Started",
-    "viewOurWork": "View Our Work"
+    "title": "We build",
+    "digitalProducts": "apps, web & games",
+    "lightningSpeed": "at lightning speed",
+    "description": "From mobile apps to cloud-native backends, we turn your ideas into polished, production-ready software, fast.",
+    "cta": "Start your project",
+    "viewOurWork": "See our work",
+    "fact": "3 developers",
+    "offices": "Nice / Milano",
+    "weeks": "Weeks, not months",
+    "teamLabel": "Team",
+    "deliveryLabel": "Delivery"
   },
   "navbar": {
     "about": "About",
     "services": "Services",
     "contact": "Contact",
-    "cta": "Get In Touch",
+    "cta": "Start your project",
     "blog": "Blog",
     "portfolio": "Portfolio",
     "openMenu": "Open menu",
@@ -23,10 +27,10 @@
   },
   "services": {
     "title": "Our Services",
-    "description": "End-to-end development — from pixel-perfect frontends to bulletproof backends. Everything you need to launch, grow, and scale.",
+    "description": "End-to-end development: from pixel-perfect frontends to bulletproof backends. Everything you need to launch, grow, and scale.",
     "mobile": {
       "title": "Mobile Development",
-      "description": "Cross-platform Flutter apps for iOS and Android — native feel, single codebase, faster time to market."
+      "description": "Cross-platform Flutter apps for iOS and Android: native feel, single codebase, faster time to market."
     },
     "web": {
       "title": "Web Development",
@@ -38,7 +42,7 @@
     },
     "backend": {
       "title": "Backend Development",
-      "description": "Rock-solid APIs and services in Rust, Python, Go, and Node.js — built for speed, reliability, and scale."
+      "description": "Rock-solid APIs and services in Rust, Python, Go, and Node.js, built for speed, reliability, and scale."
     },
     "cloud": {
       "title": "Cloud Native",
@@ -54,22 +58,23 @@
     },
     "gamedev": {
       "title": "Indie Game Dev",
-      "description": "2D and 3D indie games built with Godot — from concept and prototyping to publish-ready builds."
+      "description": "2D and 3D indie games built with Godot, from concept and prototyping to publish-ready builds."
     },
     "techTitle": "Technologies we work with"
   },
   "about": {
     "title": "About",
-    "description1": "We're a small, focused team that does one thing really well — shipping great software, fast. 'DenkiLab' combines the Japanese word for electricity (Denki) with 'Lab' because we move with energy and love to experiment.",
+    "description1": "We're a small, focused team that does one thing really well: shipping great software, fast. 'DenkiLab' combines the Japanese word for electricity (Denki) with 'Lab' because we move with energy and love to experiment.",
     "description2": "No layers of management, no bloated timelines. You talk directly to the people writing the code. We specialize in Flutter, modern web frameworks, and high-performance backends.",
     "benefits": {
       "small": "Small, agile team of 3 developers",
-      "fast": "Fast turnaround — weeks, not months",
+      "fast": "Fast turnaround: weeks, not months",
       "quality": "Clean, maintainable code",
       "communication": "Direct access to your developers",
       "delivery": "Continuous delivery from day one",
       "passion": "Always exploring new tech"
-    }
+    },
+    "kanji": "Denki = electricity"
   },
   "portfolio": {
     "title": "Our",
@@ -93,16 +98,10 @@
   },
   "cta": {
     "title": "Ready to build something great?",
-    "description": "Tell us about your project and get a free consultation. No commitments, no fluff — just a clear plan to move forward.",
-    "cta": "Get in Touch",
-    "explore": "Explore Services"
+    "description": "Tell us about your project and get a free consultation. No commitments, no fluff: just a clear plan to move forward."
   },
   "contact": {
-    "title": "Get in Touch",
-    "description": "Got an idea? A deadline? Both? Let's talk and figure out the fastest path to launch.",
     "information": {
-      "title": "Contact Information",
-      "description": "Reach out directly — we usually reply within a few hours.",
       "email": "Email",
       "phone": "Telegram",
       "office": "Where we are"
@@ -128,7 +127,7 @@
     }
   },
   "footer": {
-    "description": "Fast, reliable software development — from mobile apps to cloud infrastructure.",
+    "description": "Fast, reliable software development: from mobile apps to cloud infrastructure.",
     "links": {
       "title": "Quick Links",
       "services": "Services",

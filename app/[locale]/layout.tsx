@@ -1,24 +1,23 @@
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getMessages, getTranslations } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import "./../globals.css";
 import Header from "@/components/header";
 import { Footer } from "@/components/footer";
 import { LOCALES } from "@/core/content/entities";
 import { routing } from "@/i18n/routing";
 
-const inter = Inter({
+/**
+ * Una sola famiglia variabile per tutto il sito: l'asse `wdth` da' sia la
+ * versione espansa dei titoli sia quella normale del testo, con un solo file
+ * per subset invece dei quattro di Inter + Poppins.
+ */
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const poppins = Poppins({
-  weight: ["400", "600", "700"],
-  subsets: ["latin"],
-  variable: "--font-poppins",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
@@ -103,6 +102,10 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
 
+  // Senza, next-intl legge il locale dagli header e ogni pagina diventa
+  // dinamica anche con generateStaticParams.
+  setRequestLocale(locale);
+
   /**
    * Al client vanno solo i namespace che i due Client Component rimasti
    * leggono davvero: Header usa "navbar", ContactForm usa "contact.form".
@@ -118,7 +121,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className="dark">
       <body
-        className={`${inter.variable} ${poppins.variable} font-sans antialiased`}
+        className={`${archivo.variable} font-sans antialiased`}
       >
         <NextIntlClientProvider messages={clientMessages}>
           <div className="relative min-h-screen bg-background">

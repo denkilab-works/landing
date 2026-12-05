@@ -3,55 +3,67 @@
 @tailwind utilities;
 
 @layer base {
+  /* Laboratorio ad alta tensione: nero carbone, il giallo del logo come
+     corrente, testo bianco sporco. Angoli quasi vivi, filetti sottili. */
   :root {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
+    --background: 60 4% 4%;
+    --foreground: 48 22% 94%;
 
-    /* Le card devono staccarsi dallo sfondo della sezione, non da quello
-       della pagina: services e portfolio usano bg-secondary/20, che composita
-       a rgb(15,15,17). Prima --card era identico a --background (rgb(9,9,11)),
-       quindi le card erano piu' SCURE della sezione che le contiene — ed e' il
-       motivo per cui qualcuno ci aveva messo sopra un backdrop-blur sperando
-       di vederle. A 11% il delta e' di 11-13 livelli: percepibile, e il testo
-       resta a 16.6:1 (normale), 6.8:1 (muted), 8.8:1 (ambra). */
-    --card: 240 8% 11%;
-    --card-foreground: 0 0% 98%;
+    --card: 60 3% 7.5%;
+    --card-foreground: 48 22% 94%;
 
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 60 4% 4%;
+    --popover-foreground: 48 22% 94%;
 
-    --primary: 45 93% 47%;
-    --primary-foreground: 240 10% 3.9%;
+    --primary: 51 100% 52%;
+    --primary-foreground: 60 4% 4%;
 
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 60 2% 12%;
+    --secondary-foreground: 48 22% 94%;
 
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
+    --muted: 60 2% 12%;
+    --muted-foreground: 50 6% 66%;
 
-    --accent: 45 93% 47%;
-    --accent-foreground: 240 10% 3.9%;
+    --accent: 51 100% 52%;
+    --accent-foreground: 60 4% 4%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 4 80% 62%;
+    --destructive-foreground: 60 4% 4%;
 
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 45 93% 47%;
+    --border: 60 3% 17%;
+    --input: 60 3% 20%;
+    --ring: 51 100% 52%;
 
-    --radius: 0.5rem;
+    --radius: 0.125rem;
+
+    /* Tipo espanso dei titoli: l'asse wdth di Archivo arriva a 125. */
+    --display-stretch: 125%;
   }
 }
-
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
+    scrollbar-color: hsl(var(--border)) hsl(var(--background));
   }
   * {
     @apply border-border;
   }
   body {
     @apply bg-background text-foreground;
+    caret-color: hsl(var(--primary));
+    accent-color: hsl(var(--primary));
+  }
+  ::selection {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+  .font-heading {
+    font-stretch: 112%;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline-color: hsl(var(--primary));
   }
 }
 
@@ -116,96 +128,6 @@
   opacity: 1;
 }
 
-/* ===== Emblema della sezione "chi siamo" =====
-   Sostituisce una foto stock placeholder. Tre orbite per i tre sviluppatori,
-   attorno a un nucleo. Solo transform e opacity: nessun filtro, nessun
-   backdrop-filter. */
-.about-emblem {
-  display: grid;
-  place-items: center;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background:
-    radial-gradient(
-      circle at 50% 50%,
-      hsl(45 93% 47% / 0.09),
-      transparent 62%
-    ),
-    hsl(240 8% 7%);
-  border: 1px solid hsl(240 3.7% 16%);
-}
-
-.about-emblem-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, hsl(45 93% 47% / 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, hsl(45 93% 47% / 0.07) 1px, transparent 1px);
-  background-size: 44px 44px;
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 72%);
-  mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 72%);
-}
-
-.about-emblem-core {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 30%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: hsl(240 6% 12%);
-  border: 1px solid hsl(45 93% 47% / 0.35);
-}
-
-.about-emblem-ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  border-radius: 50%;
-  border: 1px solid hsl(45 93% 47% / 0.22);
-  /* Il puntino luminoso che corre sull'orbita: un box-shadow STATICO su uno
-     pseudo-elemento che viene ruotato. Il blur non e' animato, quindi la
-     convoluzione si rasterizza una volta sola. */
-  animation: about-orbit linear infinite;
-}
-
-.about-emblem-ring::after {
-  content: "";
-  position: absolute;
-  top: -3px;
-  left: 50%;
-  width: 6px;
-  height: 6px;
-  margin-left: -3px;
-  border-radius: 50%;
-  background: hsl(45 93% 55%);
-  box-shadow: 0 0 8px 2px hsl(45 93% 47% / 0.55);
-}
-
-@keyframes about-orbit {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-.about-emblem-ring-1 {
-  width: 48%;
-  aspect-ratio: 1;
-  animation-duration: 14s;
-}
-
-.about-emblem-ring-2 {
-  width: 68%;
-  aspect-ratio: 1;
-  animation-duration: 22s;
-  animation-direction: reverse;
-}
-
-.about-emblem-ring-3 {
-  width: 88%;
-  aspect-ratio: 1;
-  animation-duration: 30s;
-}
-
 /* ===== Mappa delle sedi =====
    Sostituisce i tag SMIL <animate> e l'animazione framer-motion del path. */
 @keyframes office-link-draw {
@@ -228,223 +150,6 @@
   transform-origin: center;
   animation: office-pin-pulse 2.4s ease-in-out infinite;
 }
-/* ===== Hero: scena elettrica =====
-   Budget di rendering: si animano solo transform, opacity e stroke-dashoffset.
-   Nessun backdrop-filter su elementi in movimento, nessun filter: blur()
-   animato, e ogni animazione infinita si ferma fuori dal viewport. */
-
-/* Bagliori statici. Sostituiscono i due blob con filter: blur(64px) animati
-   in scale: un radial-gradient e' gia' sfumato, non serve una convoluzione
-   gaussiana ri-eseguita a ogni frame. */
-.hero-glow {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(
-      42rem 28rem at 22% 28%,
-      hsl(45 93% 47% / 0.10),
-      transparent 70%
-    ),
-    radial-gradient(
-      34rem 24rem at 78% 72%,
-      hsl(45 93% 55% / 0.08),
-      transparent 70%
-    );
-  pointer-events: none;
-}
-
-.hero-grid {
-  background-image:
-    linear-gradient(to right, hsl(45 93% 47% / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, hsl(45 93% 47% / 0.06) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-
-.hero-grid-mask {
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 70%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 30%, transparent 70%);
-}
-
-/* Archi elettrici. stroke-dashoffset e' compositabile: sostituiscono 8 nodi
-   pulsanti e 6 linee di energia, cioe' 14 layer animati, con 2 path. */
-.hero-arcs {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-@keyframes arc-travel {
-  0% { stroke-dashoffset: 620; opacity: 0; }
-  12% { opacity: 1; }
-  78% { opacity: 1; }
-  100% { stroke-dashoffset: -620; opacity: 0; }
-}
-
-.hero-arc {
-  stroke-dasharray: 90 530;
-  animation: arc-travel 7s linear infinite;
-}
-
-.hero-arc-2 {
-  animation-duration: 9s;
-  animation-delay: 2.6s;
-}
-
-/* Variante mobile degli archi. Il tracciato verticale e' piu' corto (~510
-   unita' di viewBox contro ~640), quindi dasharray e dashoffset scalano di
-   conseguenza: riusare i valori desktop lascerebbe il segmento fuori campo per
-   buona parte del ciclo. */
-@keyframes arc-travel-v {
-  0% { stroke-dashoffset: 500; opacity: 0; }
-  12% { opacity: 1; }
-  78% { opacity: 1; }
-  100% { stroke-dashoffset: -500; opacity: 0; }
-}
-
-.hero-arc-m1,
-.hero-arc-m2 {
-  stroke-dasharray: 76 430;
-  animation: arc-travel-v 7.5s linear infinite;
-}
-
-.hero-arc-m2 {
-  animation-duration: 9.5s;
-  animation-delay: 3.2s;
-}
-
-/* Una sola variante alla volta. Il breakpoint combacia con quello del blocco
-   "degrado su mobile" piu' sotto. */
-.hero-arcs-mobile {
-  display: none;
-}
-
-@media (max-width: 767px) {
-  .hero-arcs-desktop {
-    display: none;
-  }
-
-  .hero-arcs-mobile {
-    display: block;
-  }
-}
-
-/* Anello di pulsazione attorno al logo. Uno solo invece di due, e la scala
-   massima scende da 2.5 a 1.8: un bordo da 1px stirato 2.5 volte si sgranava
-   proprio quando era piu' visibile. */
-@keyframes logo-pulse-ring {
-  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.45; }
-  100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
-}
-
-.hero-logo-pulse {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 192px;
-  height: 192px;
-  border-radius: 50%;
-  border: 1px solid hsl(45 93% 47% / 0.35);
-  transform: translate(-50%, -50%);
-  animation: logo-pulse-ring 3.2s ease-out infinite;
-  pointer-events: none;
-}
-
-/* ===== Icone orbitanti =====
-   Una sola animazione sul contenitore, con contro-rotazione sulle icone.
-   Prima erano 10 animazioni indipendenti su altrettanti elementi con
-   backdrop-filter: blur(8px), che costringevano il compositor a rileggere il
-   framebuffer 10 volte per frame, per sempre. */
-@keyframes orbit-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes orbit-counter-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(-360deg); }
-}
-
-.orbit-ring {
-  position: absolute;
-  inset: 0;
-  animation: orbit-spin var(--orbit-duration, 40s) linear infinite;
-  /* Il raggio scala col contenitore invece di essere fisso a 140px, che
-     andava in overflow sotto i 360px di viewport. */
-  --orbit-radius: 42%;
-}
-
-.orbit-slot {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  transform: rotate(var(--slot-angle)) translateX(var(--orbit-radius));
-}
-
-.orbit-icon {
-  position: absolute;
-  top: -20px;
-  left: -20px;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: hsl(240 10% 6% / 0.92);
-  border: 1px solid hsl(240 3.7% 18%);
-  border-radius: 50%;
-  animation: orbit-counter-spin var(--orbit-duration, 40s) linear infinite;
-}
-
-/* Ferma le animazioni infinite quando la hero esce dal viewport: prima
-   giravano per tutta la sessione, anche a sezione fuori schermo. */
-@supports (animation-timeline: view()) {
-  .hero-arc,
-  .hero-logo-pulse,
-  .orbit-ring,
-  .orbit-icon,
-  .office-pin {
-    animation-play-state: paused;
-    animation-timeline: auto;
-  }
-
-  .hero-arcs:is(:has(*)),
-  .orbit-ring {
-    animation-play-state: running;
-  }
-}
-
-/* ===== Degrado su mobile =====
-   Sotto i 768px la scena si semplifica invece di limitarsi a rimpicciolirsi:
-   meno layer animati e orbita piu' lenta. */
-@media (max-width: 767px) {
-  /* Un solo path animato, come prima: qui il secondo e' quello della variante
-     verticale, dato che l'SVG desktop e' gia' fuori dal DOM renderizzato. */
-  .hero-arc-m2 {
-    display: none;
-  }
-
-  .orbit-ring {
-    --orbit-duration: 60s;
-    --orbit-radius: 40%;
-  }
-
-  .hero-logo-pulse {
-    animation-duration: 4.5s;
-  }
-
-  .hero-glow {
-    background: radial-gradient(
-      28rem 20rem at 50% 30%,
-      hsl(45 93% 47% / 0.10),
-      transparent 70%
-    );
-  }
-}
-
 /* ===== Superficie interattiva delle card =====
    Prima ogni card faceva `hover:border-primary/50 transition-colors` e nient'
    altro: al passaggio del puntatore cambiava un bordo da 1px e l'elemento
@@ -484,7 +189,7 @@
   border-radius: inherit;
   background: radial-gradient(
     120% 80% at 50% 0%,
-    hsl(45 93% 47% / 0.10),
+    hsl(var(--primary) / 0.10),
     transparent 68%
   );
   opacity: 0;
@@ -496,12 +201,12 @@
    trattamento di chi usa il mouse, non solo l'anello di focus. */
 .surface:hover,
 .surface:focus-within {
-  transform: translateY(-3px);
-  border-color: hsl(45 93% 47% / 0.5);
+  transform: translateY(-2px);
+  border-color: hsl(var(--primary) / 0.6);
   box-shadow:
-    0 1px 2px hsl(240 10% 2% / 0.4),
-    0 12px 28px -8px hsl(240 10% 2% / 0.55),
-    0 0 0 1px hsl(45 93% 47% / 0.08);
+    0 1px 2px hsl(60 4% 2% / 0.4),
+    0 12px 28px -8px hsl(60 4% 2% / 0.55),
+    0 0 0 1px hsl(var(--primary) / 0.08);
 }
 
 .surface:hover::before,
@@ -550,7 +255,7 @@
 
 .surface:hover .surface-media,
 .surface:focus-within .surface-media {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -565,37 +270,6 @@
   .surface:focus-within .surface-media {
     transform: none;
   }
-}
-
-/* ===== Pannello di invito all'azione =====
-   Il gradiente precedente andava da primary/20 a accent/20, che sono lo stesso
-   colore: un rettangolo ambra uniforme. Qui la luce entra da sinistra in alto
-   e si esaurisce prima del bordo opposto, cosi' il blocco ha un verso; sotto
-   corre la stessa griglia di hero e about, che lo lega al resto della pagina
-   invece di lasciarlo un riquadro colorato a se'. */
-.cta-panel {
-  background:
-    linear-gradient(
-      100deg,
-      hsl(45 93% 47% / 0.16) 0%,
-      hsl(45 93% 47% / 0.06) 42%,
-      transparent 72%
-    ),
-    hsl(240 8% 9%);
-  border: 1px solid hsl(45 93% 47% / 0.18);
-}
-
-.cta-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, hsl(45 93% 47% / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, hsl(45 93% 47% / 0.05) 1px, transparent 1px);
-  background-size: 52px 52px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 100% at 15% 0%, black, transparent 70%);
-  mask-image: radial-gradient(ellipse 80% 100% at 15% 0%, black, transparent 70%);
-  pointer-events: none;
 }
 
 /* ===== Riga delle tecnologie =====
@@ -624,27 +298,6 @@
   .tech-item:hover svg {
     transform: none;
   }
-}
-
-.gradient-text {
-  @apply bg-clip-text text-transparent bg-gradient-to-r from-yellow-500 to-amber-400;
-}
-
-.gradient-border {
-  position: relative;
-}
-
-.gradient-border::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius);
-  padding: 1px;
-  background: linear-gradient(to right, theme("colors.yellow.500"), theme("colors.amber.400"));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
 }
 
 /* Blog styling */
@@ -779,4 +432,679 @@
 
 .screenshot-close {
   @apply absolute top-4 right-4 h-10 w-10 text-xl;
+}
+
+/* ===================================================================
+   Laboratorio ad alta tensione
+   Budget: tutto statico tranne l'arco (WebGL solo desktop) e poche
+   transizioni su transform/opacity. Nessun backdrop-filter, nessun blur
+   animato, nessuna animazione infinita fuori dall'hero.
+   =================================================================== */
+
+@font-face {
+  font-family: "Denki Kanji";
+  src: url("/fonts/denki-kanji.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+6C17, U+96FB;
+}
+
+.display {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-stretch: var(--display-stretch);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+/* Etichetta da strumento: solo dove porta un dato. */
+.hv-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--muted-foreground));
+}
+
+/* Griglia della gabbia di Faraday: due gradienti statici, dipinti una volta. */
+.hv-cage {
+  background-image:
+    linear-gradient(to right, hsl(48 22% 94% / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(48 22% 94% / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center center;
+}
+
+/* Strisce di pericolo giallo-nere. */
+.hv-hazard {
+  height: 14px;
+  background: repeating-linear-gradient(
+    -45deg,
+    hsl(var(--primary)) 0 14px,
+    hsl(var(--background)) 14px 28px
+  );
+}
+
+/* Link con sottolineatura che si disegna. */
+.hv-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  padding-block: 0.5rem;
+}
+.hv-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.25rem;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0.25);
+  transform-origin: left;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hv-link:hover::after,
+.hv-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* ----- Hero ----- */
+.hv-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+  padding-top: 5rem;
+}
+.hv-hero__cage {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 46%, #000 25%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 46%, #000 25%, transparent 80%);
+}
+
+/* Banda dell'arco, ancorata al titolo: resta dietro le lettere a ogni
+   larghezza e in ogni lingua. Esce dal container fino ai bordi dello
+   schermo; l'overflow dell'hero taglia la barra di scorrimento. */
+.hv-stage {
+  position: relative;
+}
+.hv-arc-band {
+  position: absolute;
+  left: 50%;
+  width: 100vw;
+  top: var(--arc-at, 64%);
+  height: clamp(220px, 34vh, 340px);
+  transform: translate(-50%, -50%);
+  z-index: -1;
+  pointer-events: none;
+}
+.hv-arc-band > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* L'arco fermo va da terminale a terminale: il centro del cerchio sta al
+   91% della larghezza dell'elettrodo (182 su 200 nel suo viewBox). */
+.hv-arc-band > svg {
+  /* Un SVG in assoluto non si allarga fra left e right: la larghezza va
+     data esplicita. */
+  left: calc(var(--electrode-len, clamp(96px, 14vw, 230px)) * 0.91);
+  width: calc(100% - 2 * 0.91 * var(--electrode-len, clamp(96px, 14vw, 230px)));
+}
+/* Scena 3D (solo desktop): copre l'hero dietro il testo. Quando il primo
+   frame e' pronto sostituisce elettrodi e arco SVG, che restano nel DOM
+   perche' lo shader ne legge la posizione. */
+.hv-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms ease-out;
+}
+.hv-hero[data-live] .hv-scene {
+  opacity: 1;
+}
+.hv-hero[data-live] .hv-arc-still,
+.hv-hero[data-live] .hv-electrode {
+  opacity: 0;
+  animation: none;
+  transition: opacity 400ms ease-out;
+}
+
+/* Arco fermo (mobile, movimento ridotto, niente WebGL): un tremolio di
+   opacita', nient'altro. */
+.hv-arc-still {
+  animation: hv-flicker 3.4s steps(1, end) infinite;
+}
+.hv-arc-still__branches {
+  animation: hv-flicker 2.3s steps(1, end) -0.8s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hv-arc-still,
+  .hv-arc-still__branches {
+    animation: none;
+  }
+}
+@keyframes hv-flicker {
+  0%, 100% { opacity: 1; }
+  7% { opacity: 0.35; }
+  9% { opacity: 1; }
+  48% { opacity: 0.8; }
+  50% { opacity: 0.2; }
+  52% { opacity: 1; }
+  71% { opacity: 0.6; }
+}
+
+/* Elettrodi come parti di schema: filetti bianco sporco, terminale giallo
+   che si accende con l'arco. Nessun finto acciaio. */
+.hv-electrode {
+  position: absolute;
+  top: var(--arc-at, 64%);
+  width: var(--electrode-len, clamp(96px, 14vw, 230px));
+  height: auto;
+  aspect-ratio: 200 / 64;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+.hv-electrode--l { left: calc(50% - 50vw); }
+.hv-electrode--r { right: calc(50% - 50vw); transform: translateY(-50%) scaleX(-1); }
+.hv-electrode__insulator rect {
+  fill: hsl(var(--background));
+  stroke: hsl(var(--foreground) / 0.55);
+  stroke-width: 1.5;
+}
+.hv-electrode__rod {
+  fill: hsl(var(--background));
+  stroke: hsl(var(--foreground) / 0.7);
+  stroke-width: 1.5;
+}
+.hv-electrode__tip {
+  fill: hsl(var(--background));
+  stroke: hsl(var(--primary));
+  stroke-width: 2;
+}
+.hv-electrode__core {
+  fill: hsl(var(--primary));
+}
+
+/* Arco fermo a strati: alone, rami, corpo giallo, nucleo bianco. Tratti a
+   spessore costante sullo schermo qualunque sia la banda. */
+.hv-arc-still path {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.hv-arc-still__glow--3 { stroke: hsl(var(--primary) / 0.05); stroke-width: 26; }
+.hv-arc-still__glow--2 { stroke: hsl(var(--primary) / 0.09); stroke-width: 14; }
+.hv-arc-still__glow--1 { stroke: hsl(var(--primary) / 0.18); stroke-width: 7; }
+.hv-arc-still__branches path {
+  stroke: hsl(51 100% 78% / 0.75);
+  stroke-width: 1;
+}
+.hv-arc-still__body {
+  stroke: hsl(var(--primary));
+  stroke-width: 4;
+}
+.hv-arc-still__core {
+  stroke: #fffdf0;
+  stroke-width: 1.5;
+}
+
+.hv-hero__body {
+  align-self: center;
+  position: relative;
+  text-align: center;
+  padding-block: 2rem 3rem;
+}
+.hv-hero__title {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(2.35rem, 5.4vw, 5.25rem);
+  margin-inline: auto;
+  /* Lascia libere le due fasce degli elettrodi. */
+  max-width: min(100%, calc(100vw - 2 * var(--electrode-len, clamp(96px, 14vw, 230px)) - 2rem));
+}
+.hv-hero__title > span {
+  display: block;
+}
+.hv-hero__live {
+  color: hsl(var(--primary));
+  text-shadow: 0 0 42px hsl(var(--primary) / 0.35);
+}
+.hv-hero__sub {
+  margin: 1.75rem auto 0;
+  max-width: 46ch;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.55;
+  color: hsl(var(--muted-foreground));
+  text-wrap: pretty;
+}
+.hv-hero__actions {
+  margin-top: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem 2rem;
+}
+
+/* Bottone principale: piastra gialla, freccia che avanza, pressione. */
+.hv-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 0 hsl(var(--primary) / 0);
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms ease-out,
+    background-color 160ms ease-out;
+}
+.hv-button svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hv-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 34px -10px hsl(var(--primary) / 0.7);
+}
+.hv-button:hover svg {
+  transform: translateX(3px);
+}
+.hv-button:active {
+  transform: translateY(0) scale(0.98);
+}
+.hv-button:focus-visible {
+  outline: 2px solid hsl(var(--foreground));
+  outline-offset: 3px;
+}
+.hv-button--ink {
+  background: hsl(var(--primary-foreground));
+  color: hsl(var(--primary));
+}
+.hv-button--ink:hover {
+  box-shadow: 0 12px 30px -12px hsl(0 0% 0% / 0.6);
+}
+
+/* Riga dei fatti in fondo all'hero. */
+.hv-readout {
+  border-top: 1px solid hsl(var(--border));
+  background: hsl(var(--background) / 0.85);
+}
+.hv-readout__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.6fr);
+}
+.hv-readout__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 1px solid hsl(var(--border));
+}
+.hv-readout__cell:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.hv-readout__value {
+  font-stretch: 112%;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.hv-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  padding-top: 0.15rem;
+}
+.hv-stack li {
+  color: hsl(var(--foreground) / 0.72);
+  transition: color 160ms ease-out, transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hv-stack li:hover {
+  color: hsl(var(--primary));
+  transform: translateY(-2px);
+}
+.hv-stack svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+/* Accensione: la riga gialla si accende come un tubo, una volta. */
+@keyframes hv-power-on {
+  0% { opacity: 0.15; }
+  8% { opacity: 1; }
+  12% { opacity: 0.3; }
+  20% { opacity: 1; }
+  24% { opacity: 0.55; }
+  32%, 100% { opacity: 1; }
+}
+[data-enter] .hv-hero__live {
+  animation: hv-power-on 900ms linear 150ms both;
+}
+@keyframes hv-rise {
+  from { transform: translateY(14px); }
+  to { transform: none; }
+}
+[data-enter] .hv-hero__sub,
+[data-enter] .hv-hero__actions {
+  animation: hv-rise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+[data-enter] .hv-hero__actions {
+  animation-delay: 80ms;
+}
+
+@media (max-width: 767px) {
+  /* Su telefono l'arco corre sotto il titolo, fuori dalle lettere. */
+  .hv-hero {
+    --arc-at: calc(100% - 2.5rem);
+    --electrode-len: 72px;
+  }
+  .hv-stage { padding-bottom: 5rem; }
+  .hv-arc-band { height: 88px; }
+  .hv-arc-still__glow--3 { stroke-width: 14; }
+  .hv-arc-still__glow--2 { stroke-width: 8; }
+  .hv-arc-still__glow--1 { stroke-width: 4; }
+  .hv-arc-still__body { stroke-width: 2.5; }
+  .hv-arc-still__core { stroke-width: 1; }
+  .hv-hero__title { max-width: 100%; }
+  .hv-readout__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hv-readout__cell:nth-child(3) { border-left: 0; padding-left: 0; grid-column: 1 / -1; }
+  .hv-readout__cell:nth-child(n + 3) { border-top: 1px solid hsl(var(--border)); }
+  .hv-readout__cell--stack { grid-column: 1 / -1; border-left: 0; padding-left: 0; }
+  .hv-hero__actions > .hv-button { width: 100%; }
+}
+
+/* ----- Intestazione di sezione ----- */
+.hv-head {
+  display: grid;
+  gap: 1.25rem 3rem;
+  align-items: end;
+  padding-bottom: 2rem;
+  margin-bottom: 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+@media (min-width: 1024px) {
+  .hv-head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}
+.hv-head__title {
+  font-size: clamp(2rem, 4.4vw, 4rem);
+}
+.hv-head__desc {
+  color: hsl(var(--muted-foreground));
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  max-width: 48ch;
+}
+
+/* ----- Quadro dei servizi: otto interruttori in un pannello ----- */
+.hv-panel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: hsl(var(--border));
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.hv-mod {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.5rem 1.5rem 1.75rem;
+  background: hsl(var(--background));
+  transition: background-color 220ms ease-out;
+}
+.hv-mod::after {
+  /* La corrente che attraversa il modulo quando la leva scatta. */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: hsl(var(--primary));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hv-mod__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+/* Il corpo dell'interruttore: alloggiamento, marcature I/O, feritoia e
+   leva. A riposo la leva sta su O; al passaggio del puntatore scatta su I. */
+.hv-mod__toggle {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  width: 2.25rem;
+  height: 4rem;
+  padding: 0.2rem 0;
+  border: 1.5px solid hsl(var(--foreground) / 0.5);
+  border-radius: 3px;
+  font-size: 0.55rem;
+  font-weight: 700;
+  line-height: 1;
+  color: hsl(var(--foreground) / 0.6);
+}
+.hv-mod__slot {
+  position: relative;
+  width: 0.85rem;
+  margin: 0.2rem 0;
+  border: 1px solid hsl(var(--foreground) / 0.35);
+  border-radius: 2px;
+  background: hsl(var(--card));
+}
+.hv-mod__lever {
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  bottom: 1px;
+  height: 48%;
+  background: hsl(var(--foreground) / 0.7);
+  border-radius: 1px;
+  transition:
+    transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 180ms ease-out;
+}
+.hv-mod__pilot {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.2rem;
+  border-radius: 50%;
+  background: hsl(var(--primary) / 0.25);
+  box-shadow: inset 0 0 0 1px hsl(var(--primary) / 0.5);
+  transition: background-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+/* Targa: in fondo al modulo, come l'etichetta stampata sotto un
+   interruttore. */
+.hv-mod__rating {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px dashed hsl(var(--border));
+  color: hsl(var(--primary));
+}
+.hv-mod__title {
+  font-size: clamp(1.1rem, 1.35vw, 1.3rem);
+  font-weight: 800;
+  font-stretch: var(--display-stretch);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.hv-mod__desc {
+  color: hsl(var(--muted-foreground));
+  line-height: 1.55;
+  font-size: 0.9375rem;
+}
+@media (hover: hover) {
+  .hv-mod:hover { background: hsl(var(--card)); }
+  .hv-mod:hover::after { transform: scaleX(1); }
+  .hv-mod:hover .hv-mod__lever {
+    transform: translateY(calc(-100% - 2px));
+    background: hsl(var(--primary));
+  }
+  .hv-mod:hover .hv-mod__on { color: hsl(var(--primary)); }
+  .hv-mod:hover .hv-mod__pilot {
+    background: hsl(var(--primary));
+    box-shadow: 0 0 10px 2px hsl(var(--primary) / 0.6);
+  }
+}
+@media (max-width: 1023px) {
+  .hv-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .hv-panel { grid-template-columns: minmax(0, 1fr); }
+  .hv-mod { padding: 1.25rem; }
+}
+
+/* ----- Chi siamo: il nome scritto grande ----- */
+.hv-kanji {
+  font-family: "Denki Kanji", "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", sans-serif;
+  font-weight: 900;
+  line-height: 0.9;
+  font-size: clamp(7rem, 19vw, 17rem);
+  color: hsl(var(--primary));
+  letter-spacing: -0.04em;
+}
+.hv-specs {
+  display: grid;
+  border-top: 1px solid hsl(var(--border));
+}
+@media (min-width: 640px) {
+  .hv-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+}
+.hv-specs > li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.hv-specs svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.15rem;
+  color: hsl(var(--primary));
+  flex-shrink: 0;
+}
+
+/* ----- Banda gialla di chiusura ----- */
+.hv-band {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.hv-band__title {
+  font-size: clamp(2.25rem, 6vw, 5.5rem);
+  max-width: 16ch;
+}
+.hv-band__desc {
+  max-width: 50ch;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: hsl(60 4% 4% / 0.78);
+}
+.hv-link--quiet::after {
+  transform: scaleX(0);
+}
+
+/* Firma del footer: il nome a tutta larghezza, inciso nel fondo. */
+.hv-signature-wrap {
+  container-type: inline-size;
+}
+.hv-signature {
+  /* La parola e' larga 6.55em: 100cqi / 6.7 la fa stare nel contenitore a
+     ogni larghezza, con margine per lo sbalzo dell'ultima lettera. */
+  font-size: calc(100cqi / 6.7);
+  line-height: 0.8;
+  color: hsl(var(--secondary));
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* Contatti sulla banda gialla. */
+.hv-band .hv-label {
+  color: hsl(60 4% 4% / 0.7);
+}
+.hv-band__contacts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 9.5rem;
+  align-items: start;
+  gap: 1.5rem;
+  border-top: 1px solid hsl(60 4% 4% / 0.25);
+  padding-top: 1.5rem;
+}
+.hv-band__contacts dt {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+.hv-band__contacts dt svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+.hv-band__contacts a {
+  font-weight: 700;
+  font-stretch: 112%;
+}
+.hv-band__contacts .hv-link {
+  padding-block: 0.65rem;
+}
+.hv-map-ink > div {
+  background: transparent;
+}
+.hv-map-ink img {
+  /* Puntini neri sul giallo: un filtro statico, rasterizzato una volta. */
+  filter: brightness(0);
+  opacity: 0.9 !important;
+}
+/* La lastra nera che porta il form. */
+.hv-slab {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  box-shadow: 0 30px 60px -30px hsl(60 4% 4% / 0.55);
+}
+.hv-band__title--close {
+  font-size: clamp(2.25rem, 4.2vw, 4rem);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 639px) {
+  .hv-band__contacts { grid-template-columns: minmax(0, 1fr); }
+  .hv-map-ink { max-width: 18rem; }
 }

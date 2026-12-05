@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { HiPaperAirplane } from "react-icons/hi2";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { CONTACT_EMAIL } from "@/core/company";
@@ -56,7 +55,7 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6" noValidate>
       <div className="space-y-2">
-        <h3 className="text-2xl font-bold font-heading">{t("title")}</h3>
+        <h3 className="display text-2xl md:text-3xl">{t("title")}</h3>
         <p className="text-muted-foreground">{t("description")}</p>
       </div>
 
@@ -110,10 +109,10 @@ export function ContactForm() {
         )}
       </div>
 
-      <Button type="submit" className="w-full">
+      <button type="submit" className="hv-button w-full">
         {t("submit")}
-        <HiPaperAirplane className="ml-2 h-4 w-4" aria-hidden="true" />
-      </Button>
+        <HiPaperAirplane aria-hidden="true" />
+      </button>
     </form>
   );
 }

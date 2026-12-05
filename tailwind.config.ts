@@ -60,8 +60,8 @@ const config = {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        sans: ["var(--font-inter)"],
-        heading: ["var(--font-poppins)"],
+        sans: ["var(--font-archivo)", "system-ui", "sans-serif"],
+        heading: ["var(--font-archivo)", "system-ui", "sans-serif"],
       },
       keyframes: {
         "accordion-down": {

@@ -35,8 +35,8 @@ export default function Header() {
     "path" in item ? `/${locale}${item.path}` : hrefFor(item.hash);
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md shadow-md">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+    <header className="fixed top-0 w-full z-50 border-b border-border bg-background/90">
+      <div className="container">
         <div className="flex items-center justify-between h-16 md:h-20">
           <Link
             href={`/${locale}`}
@@ -51,7 +51,7 @@ export default function Header() {
               alt=""
               priority
             />
-            <span className="font-heading font-bold text-xl">DenkiLab</span>
+            <span className="display text-lg tracking-tight">DenkiLab</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-8">
@@ -59,20 +59,20 @@ export default function Header() {
               <Link
                 key={item.key}
                 href={navHref(item)}
-                className="text-sm font-medium hover:text-primary transition-colors"
+                className="hv-link hv-link--quiet text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
                 {t(item.key)}
               </Link>
             ))}
             <Link
               href={`/${locale}/blog`}
-              className="text-sm font-medium hover:text-primary transition-colors"
+              className="hv-link hv-link--quiet text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               {t("blog")}
             </Link>
-            <Button asChild>
-              <Link href={hrefFor("#contact")}>{t("cta")}</Link>
-            </Button>
+            <Link href={hrefFor("#contact")} className="hv-button min-h-10 px-4 text-xs">
+              {t("cta")}
+            </Link>
           </nav>
 
           <div className="flex md:hidden">
@@ -99,7 +99,7 @@ export default function Header() {
       <div
         id="mobile-menu"
         data-open={isOpen ? "" : undefined}
-        className="mobile-menu md:hidden bg-background/95 backdrop-blur-md"
+        className="mobile-menu md:hidden bg-background"
       >
         <div className="overflow-hidden">
           <nav className="container mx-auto px-4 py-4 flex flex-col gap-4">
@@ -107,7 +107,7 @@ export default function Header() {
               <Link
                 key={item.key}
                 href={navHref(item)}
-                className="text-sm font-medium py-2 hover:text-primary transition-colors"
+                className="display text-2xl py-3 border-b border-border hover:text-primary transition-colors"
                 onClick={closeMenu}
               >
                 {t(item.key)}
@@ -115,16 +115,18 @@ export default function Header() {
             ))}
             <Link
               href={`/${locale}/blog`}
-              className="text-sm font-medium py-2 hover:text-primary transition-colors"
+              className="display text-2xl py-3 border-b border-border hover:text-primary transition-colors"
               onClick={closeMenu}
             >
               {t("blog")}
             </Link>
-            <Button asChild className="mt-2">
-              <Link href={hrefFor("#contact")} onClick={closeMenu}>
-                {t("cta")}
-              </Link>
-            </Button>
+            <Link
+              href={hrefFor("#contact")}
+              onClick={closeMenu}
+              className="hv-button mt-2"
+            >
+              {t("cta")}
+            </Link>
           </nav>
         </div>
       </div>

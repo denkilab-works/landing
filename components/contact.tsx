@@ -1,14 +1,9 @@
 import dynamic from "next/dynamic";
 import { getTranslations } from "next-intl/server";
-import { HiEnvelope, HiMapPin, HiPhone } from "react-icons/hi2";
-import { Card, CardContent } from "@/components/ui/card";
-import { GradientTitle } from "@/components/ui/gradient-title";
-import { Reveal } from "@/components/ui/reveal";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { HiEnvelope, HiMapPin, HiPaperAirplane } from "react-icons/hi2";
 import { ContactForm } from "@/components/contact-form";
 import {
   CONTACT_EMAIL,
-  OFFICES,
   OFFICE_COORDINATES,
   TELEGRAM_CONTACTS,
 } from "@/core/company";
@@ -20,114 +15,96 @@ import {
 const WorldMap = dynamic(() => import("./ui/world-map"));
 
 /**
- * Interface Adapters — sezione contatti.
+ * Interface Adapters — chiusura della pagina: invito e contatti sulla banda
+ * gialla, fra due strisce di pericolo, con il form su una lastra nera.
  *
- * Da Client a Server Component: l'unica parte che ha davvero bisogno di
- * interattivita' e' il form, isolato in `ContactForm`.
+ * Prima l'invito (CTA) e i contatti erano due sezioni: la banda gialla
+ * rimandava a un form piu' in basso, dentro due card nere. Ora chi decide
+ * di scrivere lo fa nel punto stesso in cui l'invito glielo chiede.
  */
 export async function Contact() {
-  const t = await getTranslations("contact");
+  const [t, tc, th] = await Promise.all([
+    getTranslations("contact"),
+    getTranslations("cta"),
+    getTranslations("hero"),
+  ]);
 
   return (
-    <section id="contact" className="py-20 md:py-28 w-full">
-      <div className="container px-4 md:px-6">
-        <SectionHeading
-          title={<GradientTitle text={t("title")} />}
-          description={t("description")}
-        />
+    <section id="contact" className="w-full hv-band scroll-mt-16">
+      <div className="hv-hazard" aria-hidden="true" />
+      <div className="container py-20 md:py-28 grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-5 flex flex-col gap-8">
+          <h2 className="display hv-band__title hv-band__title--close">
+            {tc("title")}
+          </h2>
+          <p className="hv-band__desc">{tc("description")}</p>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <Reveal>
-            <Card className="h-full bg-card border-border/60">
-              <CardContent className="p-6 space-y-6">
-                <div className="space-y-2">
-                  <h3 className="text-2xl font-bold font-heading">
-                    {t("information.title")}
-                  </h3>
-                  <p className="text-muted-foreground">
-                    {t("information.description")}
-                  </p>
-                </div>
+          <div className="hv-band__contacts">
+            <dl className="grid content-start gap-5">
+              <div>
+                <dt className="hv-label">
+                  <HiEnvelope aria-hidden="true" />
+                  {t("information.email")}
+                </dt>
+                <dd>
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="hv-link hv-link--quiet"
+                  >
+                    {CONTACT_EMAIL}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="hv-label">
+                  <HiPaperAirplane aria-hidden="true" />
+                  {t("information.phone")}
+                </dt>
+                <dd className="flex flex-wrap gap-x-5">
+                  {TELEGRAM_CONTACTS.map(({ handle, url }) => (
+                    <a
+                      key={handle}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hv-link hv-link--quiet"
+                    >
+                      {handle}
+                    </a>
+                  ))}
+                </dd>
+              </div>
+              <div>
+                <dt className="hv-label">
+                  <HiMapPin aria-hidden="true" />
+                  {t("information.office")}
+                </dt>
+                <dd className="font-bold [font-stretch:112%]">
+                  {th("offices")}
+                </dd>
+              </div>
+            </dl>
+            <div className="hv-map-ink">
+              <WorldMap
+                lineColor="#0b0b0a"
+                connections={[
+                  {
+                    start: OFFICE_COORDINATES.nice,
+                    end: OFFICE_COORDINATES.milano,
+                  },
+                ]}
+              />
+            </div>
+          </div>
+        </div>
 
-                <dl className="space-y-4 pt-4">
-                  <div className="flex items-start gap-4">
-                    <HiEnvelope
-                      className="h-6 w-6 text-primary shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <dt className="font-medium">{t("information.email")}</dt>
-                      <dd className="text-muted-foreground">
-                        <a
-                          href={`mailto:${CONTACT_EMAIL}`}
-                          className="hover:text-primary transition-colors"
-                        >
-                          {CONTACT_EMAIL}
-                        </a>
-                      </dd>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4">
-                    <HiPhone
-                      className="h-6 w-6 text-primary shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <dt className="font-medium">{t("information.phone")}</dt>
-                      <dd className="text-muted-foreground flex flex-wrap gap-x-2">
-                        {TELEGRAM_CONTACTS.map(({ handle, url }) => (
-                          <a
-                            key={handle}
-                            href={url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="hover:text-primary transition-colors"
-                          >
-                            {handle}
-                          </a>
-                        ))}
-                      </dd>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4">
-                    <HiMapPin
-                      className="h-6 w-6 text-primary shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <dt className="font-medium">{t("information.office")}</dt>
-                      <dd className="text-muted-foreground">
-                        {OFFICES.join(" / ")}
-                      </dd>
-                    </div>
-                  </div>
-                </dl>
-
-                <div className="pt-6">
-                  <WorldMap
-                    connections={[
-                      {
-                        start: OFFICE_COORDINATES.nice,
-                        end: OFFICE_COORDINATES.milano,
-                      },
-                    ]}
-                  />
-                </div>
-              </CardContent>
-            </Card>
-          </Reveal>
-
-          <Reveal index={1}>
-            <Card className="h-full bg-card border-border/60">
-              <CardContent className="p-6">
-                <ContactForm />
-              </CardContent>
-            </Card>
-          </Reveal>
+        <div className="lg:col-span-7">
+          <div className="hv-slab">
+            <ContactForm />
+          </div>
         </div>
       </div>
+      <div className="hv-hazard" aria-hidden="true" />
     </section>
   );
 }

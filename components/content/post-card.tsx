@@ -2,14 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { HiCalendar, HiClock } from "react-icons/hi2";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import type { PostMeta } from "@/core/content/entities";
 
 type PostCardProps = {
@@ -36,57 +28,50 @@ export async function PostCard({ post, showReadingTime = false }: PostCardProps)
   ]);
 
   return (
-    <Card className="surface h-full overflow-hidden bg-card border-border/60">
-      <Link
-        href={`/${post.locale}/blog/${post.id}`}
-        className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg"
-      >
-        {post.image && (
-          <div className="relative h-48 w-full overflow-hidden">
-            <Image
-              src={post.image}
-              alt=""
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="surface-media object-cover"
-            />
-          </div>
-        )}
+    <Link
+      href={`/${post.locale}/blog/${post.id}`}
+      className="surface group flex h-full flex-col overflow-hidden rounded-sm border border-border bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      {post.image && (
+        <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-secondary">
+          <Image
+            src={post.image}
+            alt=""
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="surface-media object-cover"
+          />
+        </div>
+      )}
 
-        <CardHeader>
-          <Badge
-            variant="outline"
-            className="w-fit bg-primary/10 text-primary mb-2"
-          >
+      <div className="flex flex-1 flex-col gap-3 p-6">
+        <h3 className="text-xl font-bold leading-snug line-clamp-2 [font-stretch:112%]">
+          {post.title}
+        </h3>
+        <p className="text-muted-foreground line-clamp-2">{post.excerpt}</p>
+
+        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-3 text-xs text-muted-foreground">
+          <span className="font-semibold uppercase tracking-wider text-primary">
             {post.category}
-          </Badge>
-          <CardTitle className="text-xl line-clamp-2">{post.title}</CardTitle>
-          <CardDescription className="line-clamp-2">
-            {post.excerpt}
-          </CardDescription>
-        </CardHeader>
-
-        <CardContent>
-          <div className="flex items-center gap-4 text-xs text-muted-foreground">
+          </span>
+          <span className="flex items-center gap-1">
+            <HiCalendar className="h-3 w-3" aria-hidden="true" />
+            <time dateTime={post.date}>
+              {format.dateTime(new Date(post.date), {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+              })}
+            </time>
+          </span>
+          {showReadingTime && (
             <span className="flex items-center gap-1">
-              <HiCalendar className="h-3 w-3" aria-hidden="true" />
-              <time dateTime={post.date}>
-                {format.dateTime(new Date(post.date), {
-                  day: "numeric",
-                  month: "short",
-                  year: "numeric",
-                })}
-              </time>
+              <HiClock className="h-3 w-3" aria-hidden="true" />
+              {t("readingTime", { minutes: post.readingTimeMinutes })}
             </span>
-            {showReadingTime && (
-              <span className="flex items-center gap-1">
-                <HiClock className="h-3 w-3" aria-hidden="true" />
-                {t("readingTime", { minutes: post.readingTimeMinutes })}
-              </span>
-            )}
-          </div>
-        </CardContent>
-      </Link>
-    </Card>
+          )}
+        </div>
+      </div>
+    </Link>
   );
 }

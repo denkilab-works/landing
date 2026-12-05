@@ -1,18 +1,22 @@
 {
   "hero": {
-    "title": "Nous Créons des",
-    "digitalProducts": "Produits Numériques",
-    "lightningSpeed": "à Vitesse Éclair",
-    "description": "Des apps mobiles aux backends cloud-native, nous transformons vos idées en logiciels prêts pour la production — rapidement.",
-    "chip": "Livrez Vite. Scalez Smart.",
-    "cta": "Commencer",
-    "viewOurWork": "Voir Nos Réalisations"
+    "title": "Nous créons",
+    "digitalProducts": "apps, web et jeux",
+    "lightningSpeed": "à vitesse éclair",
+    "description": "Des apps mobiles aux backends cloud-native, nous transformons vos idées en logiciels prêts pour la production, rapidement.",
+    "cta": "Lancez votre projet",
+    "viewOurWork": "Voir nos projets",
+    "fact": "3 développeurs",
+    "offices": "Nice / Milan",
+    "weeks": "Des semaines, pas des mois",
+    "teamLabel": "Équipe",
+    "deliveryLabel": "Livraison"
   },
   "navbar": {
     "about": "À Propos",
     "services": "Services",
     "contact": "Contact",
-    "cta": "Contactez-Nous",
+    "cta": "Lancez votre projet",
     "blog": "Blog",
     "portfolio": "Portfolio",
     "openMenu": "Ouvrir le menu",
@@ -23,10 +27,10 @@
   },
   "services": {
     "title": "Nos Services",
-    "description": "Développement de bout en bout — des frontends pixel-perfect aux backends solides. Tout ce qu'il faut pour lancer, croître et scaler.",
+    "description": "Développement de bout en bout : des frontends pixel-perfect aux backends solides. Tout ce qu'il faut pour lancer, croître et scaler.",
     "mobile": {
       "title": "Développement Mobile",
-      "description": "Apps Flutter cross-platform pour iOS et Android — expérience native, codebase unique, mise sur le marché accélérée."
+      "description": "Apps Flutter cross-platform pour iOS et Android : expérience native, codebase unique, mise sur le marché accélérée."
     },
     "web": {
       "title": "Développement Web",
@@ -38,7 +42,7 @@
     },
     "backend": {
       "title": "Développement Backend",
-      "description": "APIs et services robustes en Rust, Python, Go et Node.js — conçus pour la vitesse, la fiabilité et le passage à l'échelle."
+      "description": "APIs et services robustes en Rust, Python, Go et Node.js, conçus pour la vitesse, la fiabilité et le passage à l'échelle."
     },
     "cloud": {
       "title": "Cloud Native",
@@ -54,22 +58,23 @@
     },
     "gamedev": {
       "title": "Indie Game Dev",
-      "description": "Jeux indé 2D et 3D développés avec Godot — du concept au prototype jusqu'au build prêt à publier."
+      "description": "Jeux indé 2D et 3D développés avec Godot, du concept au prototype jusqu'au build prêt à publier."
     },
     "techTitle": "Technologies que nous utilisons"
   },
   "about": {
     "title": "À Propos de",
-    "description1": "Nous sommes une petite équipe concentrée qui fait une chose vraiment bien — livrer d'excellents logiciels, vite. 'DenkiLab' combine le mot japonais pour électricité (Denki) avec 'Lab' car nous bougeons avec énergie et adorons expérimenter.",
+    "description1": "Nous sommes une petite équipe concentrée qui fait une chose vraiment bien : livrer d'excellents logiciels, vite. 'DenkiLab' combine le mot japonais pour électricité (Denki) avec 'Lab' car nous bougeons avec énergie et adorons expérimenter.",
     "description2": "Pas de couches de management, pas de timelines gonflées. Vous parlez directement aux personnes qui écrivent le code. Nous sommes spécialisés en Flutter, frameworks web modernes et backends haute performance.",
     "benefits": {
       "small": "Équipe agile de 3 développeurs",
-      "fast": "Livraison rapide — des semaines, pas des mois",
+      "fast": "Livraison rapide : des semaines, pas des mois",
       "quality": "Code propre et maintenable",
       "communication": "Accès direct à vos développeurs",
       "delivery": "Livraison continue dès le premier jour",
       "passion": "Toujours à l'affût des nouvelles technos"
-    }
+    },
+    "kanji": "Denki = électricité"
   },
   "portfolio": {
     "title": "Notre",
@@ -93,16 +98,10 @@
   },
   "cta": {
     "title": "Prêt à construire quelque chose de grand ?",
-    "description": "Parlez-nous de votre projet et obtenez une consultation gratuite. Sans engagement, sans blabla — juste un plan clair pour avancer.",
-    "cta": "Contactez-Nous",
-    "explore": "Explorer Nos Services"
+    "description": "Parlez-nous de votre projet et obtenez une consultation gratuite. Sans engagement, sans blabla : juste un plan clair pour avancer."
   },
   "contact": {
-    "title": "Contactez-Nous",
-    "description": "Une idée ? Un deadline ? Les deux ? Parlons-en et trouvons le chemin le plus rapide vers le lancement.",
     "information": {
-      "title": "Informations de Contact",
-      "description": "Contactez-nous directement — nous répondons généralement en quelques heures.",
       "email": "Email",
       "phone": "Telegram",
       "office": "Où nous sommes"
@@ -128,7 +127,7 @@
     }
   },
   "footer": {
-    "description": "Développement logiciel rapide et fiable — des apps mobiles à l'infrastructure cloud.",
+    "description": "Développement logiciel rapide et fiable : des apps mobiles à l'infrastructure cloud.",
     "links": {
       "title": "Liens Rapides",
       "services": "Services",

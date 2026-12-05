@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Card, CardContent } from "@/components/ui/card";
+import { HiArrowUpRight } from "react-icons/hi2";
 import type { ProjectMeta } from "@/core/content/entities";
 
 type ProjectCardProps = {
@@ -8,47 +8,48 @@ type ProjectCardProps = {
 };
 
 /**
- * Interface Adapters — card di un progetto.
+ * Interface Adapters — card di un progetto, condivisa fra home e indice.
  *
- * Estratta da components/portfolio.tsx quando e' nata la pagina indice: senza
- * di lei il markup della card sarebbe stato duplicato fra home e indice, la
- * stessa deriva che PostCard aveva gia' eliminato per gli articoli.
- *
- * E' un Server Component: la card e' statica, non serve JavaScript al client.
+ * Lo screenshot comanda: occupa la parte alta a filo dei bordi, il titolo
+ * espanso sotto. Server Component, nessun JavaScript al client.
  */
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <Link
       href={`/${project.locale}/portfolio/${project.id}`}
-      className="block h-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="surface group flex h-full flex-col overflow-hidden rounded-sm border border-border bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
-      <Card className="surface h-full overflow-hidden bg-card border-border/60">
-        {project.image && (
-          <div className="relative aspect-video overflow-hidden">
-            <Image
-              src={project.image}
-              alt=""
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="surface-media object-cover"
-            />
-          </div>
-        )}
-        <CardContent className="p-6">
-          <h3 className="text-xl font-bold mb-3">{project.title}</h3>
-          <p className="text-muted-foreground mb-4">{project.description}</p>
-          <ul className="flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <li
-                key={tag}
-                className="text-xs bg-secondary px-2 py-1 rounded-full"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-        </CardContent>
-      </Card>
+      {project.image && (
+        <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-secondary">
+          <Image
+            src={project.image}
+            alt=""
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="surface-media object-cover"
+          />
+        </div>
+      )}
+      <div className="flex flex-1 flex-col gap-4 p-6 md:p-8">
+        <div className="flex items-start justify-between gap-4">
+          <h3 className="display text-2xl md:text-3xl">{project.title}</h3>
+          <HiArrowUpRight
+            className="mt-1 size-6 shrink-0 text-muted-foreground transition-[color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+            aria-hidden="true"
+          />
+        </div>
+        <p className="text-muted-foreground leading-relaxed">{project.description}</p>
+        <ul className="mt-auto flex flex-wrap gap-2 pt-2">
+          {project.tags.map((tag) => (
+            <li
+              key={tag}
+              className="hv-label rounded-sm border border-border px-2 py-1"
+            >
+              {tag}
+            </li>
+          ))}
+        </ul>
+      </div>
     </Link>
   );
 }

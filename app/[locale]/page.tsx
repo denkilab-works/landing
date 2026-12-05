@@ -2,7 +2,6 @@ import { setRequestLocale } from "next-intl/server";
 import { About } from "@/components/about";
 import { BlogPreview } from "@/components/blog-preview";
 import { Contact } from "@/components/contact";
-import { CTA } from "@/components/cta";
 import Hero from "@/components/hero";
 import { Portfolio } from "@/components/portfolio";
 import { Services } from "@/components/services";
@@ -52,7 +51,6 @@ export default async function Home({ params }: HomeProps) {
       <About />
       <Portfolio locale={locale} />
       <BlogPreview posts={posts} locale={locale} />
-      <CTA />
       <Contact />
     </main>
   );

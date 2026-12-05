@@ -78,7 +78,7 @@ export default async function PortfolioDetailPage({
       <BackLink href={`/${locale}/#portfolio`} label={t("backToPortfolio")} />
 
       <header className="mb-8">
-        <h1 className="text-3xl md:text-5xl font-bold font-heading tracking-tight mb-4">
+        <h1 className="display text-3xl md:text-5xl leading-[0.95] mb-4">
           {meta.title}
         </h1>
 

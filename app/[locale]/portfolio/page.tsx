@@ -56,7 +56,7 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
   return (
     <div className="container py-24 md:py-32">
       <header className="flex flex-col items-center text-center mb-12 md:mb-16">
-        <h1 className="text-4xl md:text-5xl font-bold font-heading tracking-tight mb-4">
+        <h1 className="display text-4xl md:text-5xl leading-[0.95] mb-4">
           <GradientTitle text={t("title")} />
         </h1>
         <p className="text-lg text-muted-foreground max-w-3xl">

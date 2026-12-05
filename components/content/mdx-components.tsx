@@ -27,7 +27,7 @@ async function Screenshots({ items }: ScreenshotsProps) {
         close: t("closeScreenshot"),
         previous: t("previousScreenshot"),
         next: t("nextScreenshot"),
-        counter: t("screenshotCounter"),
+        counter: t.raw("screenshotCounter") as string,
       }}
     />
   );

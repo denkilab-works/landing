@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T00:00:00Z",
+  "title": "Design System: DenkiLab",
+  "extensions": {
+    "colorMeta": {
+      "current-yellow": {
+        "role": "primary",
+        "displayName": "Current Yellow",
+        "canonical": "hsl(51 100% 52%)",
+        "tonalRamp": [
+          "#3f380d",
+          "#706110",
+          "#ab930d",
+          "#ecc904",
+          "#f6d931",
+          "#f0dd75",
+          "#f0e7b2",
+          "#f9f7eb"
+        ]
+      },
+      "carbon-black": {
+        "role": "neutral",
+        "displayName": "Carbon Black",
+        "canonical": "hsl(60 4% 4%)",
+        "tonalRamp": [
+          "#272725",
+          "#42423e",
+          "#5f5f59",
+          "#7d7d73",
+          "#989890",
+          "#b5b5b0",
+          "#d2d2d0",
+          "#f3f3f2"
+        ]
+      },
+      "insulated-panel": {
+        "role": "neutral",
+        "displayName": "Insulated Panel",
+        "canonical": "hsl(60 3% 7.5%)",
+        "tonalRamp": [
+          "#272726",
+          "#41413e",
+          "#5e5e59",
+          "#7b7b74",
+          "#979791",
+          "#b4b4b1",
+          "#d2d2d0",
+          "#f2f2f2"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "hsl(60 2% 12%)",
+        "tonalRamp": [
+          "#272726",
+          "#41413f",
+          "#5d5d5a",
+          "#7a7a76",
+          "#969692",
+          "#b4b4b1",
+          "#d2d2d0",
+          "#f2f2f2"
+        ]
+      },
+      "bus-line": {
+        "role": "neutral",
+        "displayName": "Bus Line",
+        "canonical": "hsl(60 3% 17%)",
+        "tonalRamp": [
+          "#272726",
+          "#41413e",
+          "#5e5e59",
+          "#7b7b74",
+          "#979791",
+          "#b4b4b1",
+          "#d2d2d0",
+          "#f2f2f2"
+        ]
+      },
+      "input-line": {
+        "role": "neutral",
+        "displayName": "Input Line",
+        "canonical": "hsl(60 3% 20%)",
+        "tonalRamp": [
+          "#272726",
+          "#41413e",
+          "#5e5e59",
+          "#7b7b74",
+          "#979791",
+          "#b4b4b1",
+          "#d2d2d0",
+          "#f2f2f2"
+        ]
+      },
+      "off-white": {
+        "role": "neutral",
+        "displayName": "Off-White",
+        "canonical": "hsl(48 22% 94%)",
+        "tonalRamp": [
+          "#2c2a21",
+          "#4a4635",
+          "#6d664a",
+          "#91875e",
+          "#aaa17e",
+          "#c0bba5",
+          "#d8d5ca",
+          "#f4f3f1"
+        ]
+      },
+      "ash": {
+        "role": "neutral",
+        "displayName": "Ash",
+        "canonical": "hsl(50 6% 66%)",
+        "tonalRamp": [
+          "#282725",
+          "#43423d",
+          "#615f57",
+          "#7f7d71",
+          "#9a988e",
+          "#b6b5af",
+          "#d3d2cf",
+          "#f3f3f2"
+        ]
+      },
+      "arc-core": {
+        "role": "neutral",
+        "displayName": "Arc Core",
+        "canonical": "#fffdf0",
+        "tonalRamp": [
+          "#3f390d",
+          "#706410",
+          "#ab980d",
+          "#ecd104",
+          "#f6df31",
+          "#f0e175",
+          "#f0e9b2",
+          "#f9f8eb"
+        ]
+      },
+      "fault-red": {
+        "role": "error",
+        "displayName": "Fault Red",
+        "canonical": "hsl(4 80% 62%)",
+        "tonalRamp": [
+          "#3a1512",
+          "#661f19",
+          "#9b251d",
+          "#d5271b",
+          "#e35045",
+          "#e38882",
+          "#eabbb8",
+          "#f8eded"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero title only, centered between the electrodes."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles and the closing band title."
+      },
+      "title": {
+        "displayName": "Module Title",
+        "purpose": "Service module titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and paragraphs in Ash, 48-62ch."
+      },
+      "label": {
+        "displayName": "Equipment Label",
+        "purpose": "Uppercase tabular labels that name an adjacent value."
+      },
+      "kanji": {
+        "displayName": "Denki Kanji",
+        "purpose": "The 電気 mark in About only (2-glyph subset)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "button-charge",
+        "value": "0 10px 34px -10px hsl(51 100% 52% / 0.7)",
+        "purpose": "Primary button hover."
+      },
+      {
+        "name": "card-lift",
+        "value": "0 1px 2px hsl(60 4% 2% / 0.4), 0 12px 28px -8px hsl(60 4% 2% / 0.55), 0 0 0 1px hsl(51 100% 52% / 0.08)",
+        "purpose": "Card hover/focus with a 2px rise."
+      },
+      {
+        "name": "slab",
+        "value": "0 30px 60px -30px hsl(60 4% 4% / 0.55)",
+        "purpose": "Form slab resting on the yellow band."
+      },
+      {
+        "name": "pilot-glow",
+        "value": "0 0 10px 2px hsl(51 100% 52% / 0.6)",
+        "purpose": "Lit pilot light on a module."
+      },
+      {
+        "name": "live-text",
+        "value": "text-shadow: 0 0 42px hsl(51 100% 52% / 0.35)",
+        "purpose": "Glow on the yellow live phrase of the hero title."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-snap",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Buttons, drawn underlines, current line, hero rise."
+      },
+      {
+        "name": "ease-mass",
+        "value": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Card lift and media zoom."
+      },
+      {
+        "name": "ease-lever",
+        "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "purpose": "Breaker lever overshoot, 180ms."
+      },
+      {
+        "name": "power-on",
+        "value": "900ms linear, stepped opacity",
+        "purpose": "Hero live phrase lights once like a tube."
+      },
+      {
+        "name": "flicker",
+        "value": "3.4s steps(1,end) infinite",
+        "purpose": "Still SVG arc (3.4s) and its branches (2.3s, offset); disabled under reduced motion."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity + translateY(16px), 500ms ease-out, 80ms stagger",
+        "purpose": "Section entry."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "container-max",
+        "value": "1400px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Yellow plate for the one primary action per view; rises, charges and presses.",
+      "html": "<a href=\"#\" class=\"ds-btn\">Start your project <svg viewBox=\"0 0 20 20\" width=\"16\" height=\"16\" fill=\"currentColor\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" d=\"M3 10a.75.75 0 0 1 .75-.75h10.64l-4.22-4.22a.75.75 0 1 1 1.06-1.06l5.5 5.5a.75.75 0 0 1 0 1.06l-5.5 5.5a.75.75 0 1 1-1.06-1.06l4.22-4.22H3.75A.75.75 0 0 1 3 10Z\" clip-rule=\"evenodd\"/></svg></a>",
+      "css": ".ds-btn { font-family: Archivo, system-ui, sans-serif; display:inline-flex; align-items:center; gap:0.75rem; min-height:3.25rem; padding:0 1.5rem; font-weight:700; font-stretch:112%; letter-spacing:0.01em; text-transform:uppercase; font-size:0.875rem; background:#ffda0a; color:#0b0b0a; border-radius:2px; text-decoration:none; transition: transform 160ms cubic-bezier(0.16,1,0.3,1), box-shadow 260ms ease-out; } .ds-btn svg { transition: transform 220ms cubic-bezier(0.16,1,0.3,1); } .ds-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 34px -10px hsl(51 100% 52% / 0.7); } .ds-btn:hover svg { transform: translateX(3px); } .ds-btn:active { transform: scale(0.98); } .ds-btn:focus-visible { outline: 2px solid #f3f2ec; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Carbon plate with yellow text, for actions placed on the yellow band.",
+      "html": "<div class=\"ds-ink-wrap\"><a href=\"#\" class=\"ds-btn-ink\">Write to us <svg viewBox=\"0 0 20 20\" width=\"16\" height=\"16\" fill=\"currentColor\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" d=\"M3 10a.75.75 0 0 1 .75-.75h10.64l-4.22-4.22a.75.75 0 1 1 1.06-1.06l5.5 5.5a.75.75 0 0 1 0 1.06l-5.5 5.5a.75.75 0 1 1-1.06-1.06l4.22-4.22H3.75A.75.75 0 0 1 3 10Z\" clip-rule=\"evenodd\"/></svg></a></div>",
+      "css": ".ds-ink-wrap { background:#ffda0a; padding:24px; } .ds-btn-ink { font-family: Archivo, system-ui, sans-serif; display:inline-flex; align-items:center; gap:0.75rem; min-height:3.25rem; padding:0 1.5rem; font-weight:700; font-stretch:112%; text-transform:uppercase; font-size:0.875rem; background:#0b0b0a; color:#ffda0a; border-radius:2px; text-decoration:none; transition: transform 160ms cubic-bezier(0.16,1,0.3,1), box-shadow 260ms ease-out; } .ds-btn-ink:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -12px hsl(0 0% 0% / 0.6); } .ds-btn-ink:focus-visible { outline: 2px solid #0b0b0a; outline-offset: 3px; }"
+    },
+    {
+      "name": "Drawn Link",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Bold text link whose 2px underline draws from 25% to full width.",
+      "html": "<div class=\"ds-link-wrap\"><a href=\"#\" class=\"ds-link\">See our work <svg viewBox=\"0 0 20 20\" width=\"16\" height=\"16\" fill=\"currentColor\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" d=\"M3 10a.75.75 0 0 1 .75-.75h10.64l-4.22-4.22a.75.75 0 1 1 1.06-1.06l5.5 5.5a.75.75 0 0 1 0 1.06l-5.5 5.5a.75.75 0 1 1-1.06-1.06l4.22-4.22H3.75A.75.75 0 0 1 3 10Z\" clip-rule=\"evenodd\"/></svg></a></div>",
+      "css": ".ds-link-wrap { background:#0b0b0a; padding:24px; } .ds-link { font-family: Archivo, system-ui, sans-serif; position:relative; display:inline-flex; align-items:center; gap:0.5rem; font-weight:600; padding-block:0.5rem; color:#f3f2ec; text-decoration:none; } .ds-link::after { content:''; position:absolute; left:0; right:0; bottom:0.25rem; height:2px; background:currentColor; transform:scaleX(0.25); transform-origin:left; transition: transform 260ms cubic-bezier(0.16,1,0.3,1); } .ds-link:hover::after, .ds-link:focus-visible::after { transform: scaleX(1); } .ds-link:focus-visible { outline: 2px solid #ffda0a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Square field with a hairline stroke and a yellow focus ring.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-n\">Name</label><input id=\"ds-n\" class=\"ds-input\" placeholder=\"Your name\"></div>",
+      "css": ".ds-field { font-family: Archivo, system-ui, sans-serif; background:#0b0b0a; color:#f3f2ec; padding:24px; display:grid; gap:0.5rem; } .ds-field label { font-size:0.875rem; font-weight:500; } .ds-input { font-family: Archivo, system-ui, sans-serif; height:2.5rem; padding:0.5rem 0.75rem; background:#0b0b0a; color:#f3f2ec; border:1px solid #353532; border-radius:0; font-size:0.875rem; } .ds-input::placeholder { color:#aeaca3; } .ds-input:focus-visible { outline:none; box-shadow: 0 0 0 2px #0b0b0a, 0 0 0 4px #ffda0a; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Fixed carbon bar: display wordmark, quiet drawn links, compact primary button.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-brand\">DenkiLab</span><div class=\"ds-nav-links\"><a href=\"#\">Services</a><a href=\"#\">About</a><a href=\"#\">Portfolio</a><a href=\"#\" class=\"ds-nav-cta\">Contact us</a></div></nav>",
+      "css": ".ds-nav { font-family: Archivo, system-ui, sans-serif; display:flex; align-items:center; justify-content:space-between; height:5rem; padding:0 2rem; background:hsl(60 4% 4% / 0.9); border-bottom:1px solid #2d2d2a; color:#f3f2ec; } .ds-nav-brand { font-weight:800; font-stretch:125%; text-transform:uppercase; letter-spacing:-0.02em; font-size:1.125rem; } .ds-nav-links { display:flex; align-items:center; gap:2rem; } .ds-nav-links a { position:relative; font-size:0.875rem; font-weight:600; color:#aeaca3; text-decoration:none; padding-block:0.5rem; transition: color 150ms; } .ds-nav-links a:not(.ds-nav-cta)::after { content:''; position:absolute; left:0; right:0; bottom:0.25rem; height:2px; background:currentColor; transform:scaleX(0); transform-origin:left; transition: transform 260ms cubic-bezier(0.16,1,0.3,1); } .ds-nav-links a:hover { color:#f3f2ec; } .ds-nav-links a:hover::after { transform:scaleX(1); } .ds-nav-links a.ds-nav-cta { background:#ffda0a; color:#0b0b0a; min-height:2.5rem; padding:0 1rem; display:inline-flex; align-items:center; font-size:0.75rem; font-weight:700; font-stretch:112%; text-transform:uppercase; border-radius:2px; } .ds-nav-links a:focus-visible { outline:2px solid #ffda0a; outline-offset:2px; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "card-project",
+      "description": "Square card: flush media, expanded title, label tags; lifts and charges on hover.",
+      "html": "<a href=\"#\" class=\"ds-card\"><div class=\"ds-card-media\"></div><div class=\"ds-card-body\"><h3>Zyme</h3><p>Fitness and food tracking app built in Flutter.</p><ul><li>Flutter</li><li>Firebase</li></ul></div></a>",
+      "css": ".ds-card { font-family: Archivo, system-ui, sans-serif; position:relative; isolation:isolate; display:flex; flex-direction:column; overflow:hidden; background:#141413; color:#f3f2ec; border:1px solid #2d2d2a; border-radius:0; text-decoration:none; max-width:360px; transition: transform 180ms cubic-bezier(0.2,0.8,0.2,1), box-shadow 180ms cubic-bezier(0.2,0.8,0.2,1), border-color 180ms cubic-bezier(0.2,0.8,0.2,1); } .ds-card-media { aspect-ratio:16/10; background:#1f1f1e; border-bottom:1px solid #2d2d2a; } .ds-card-body { padding:2rem; display:grid; gap:1rem; } .ds-card h3 { margin:0; font-weight:800; font-stretch:125%; text-transform:uppercase; letter-spacing:-0.02em; line-height:0.92; font-size:1.875rem; } .ds-card p { margin:0; color:#aeaca3; line-height:1.6; } .ds-card ul { display:flex; gap:0.5rem; margin:0; padding:0; list-style:none; } .ds-card li { font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#aeaca3; border:1px solid #2d2d2a; padding:0.25rem 0.5rem; } .ds-card:hover, .ds-card:focus-visible { transform:translateY(-2px); border-color:hsl(51 100% 52% / 0.6); box-shadow: 0 1px 2px hsl(60 4% 2% / 0.4), 0 12px 28px -8px hsl(60 4% 2% / 0.55), 0 0 0 1px hsl(51 100% 52% / 0.08); outline:none; }"
+    },
+    {
+      "name": "Breaker Module",
+      "kind": "custom",
+      "refersTo": "panel-module",
+      "description": "Signature service module: toggle housing with I/O markings, slot and lever, pilot light, rating plate at the foot under a dashed rule; the breaker trips on hover.",
+      "html": "<div class=\"ds-panel\"><div class=\"ds-mod\"><div class=\"ds-mod-head\"><span class=\"ds-toggle\"><span class=\"ds-on\">I</span><span class=\"ds-slot\"><span class=\"ds-lever\"></span></span><span>O</span></span><span class=\"ds-pilot\"></span></div><h3>Backend</h3><p class=\"ds-desc\">APIs and services that hold under load.</p><p class=\"ds-rating\">Rust · Python · Go · Node</p></div><div class=\"ds-mod\"><div class=\"ds-mod-head\"><span class=\"ds-toggle\"><span class=\"ds-on\">I</span><span class=\"ds-slot\"><span class=\"ds-lever\"></span></span><span>O</span></span><span class=\"ds-pilot\"></span></div><h3>Mobile apps</h3><p class=\"ds-desc\">One codebase for iOS and Android.</p><p class=\"ds-rating\">Flutter</p></div></div>",
+      "css": ".ds-panel { font-family: Archivo, system-ui, sans-serif; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:#2d2d2a; border:1px solid #2d2d2a; border-radius:2px; overflow:hidden; color:#f3f2ec; } .ds-mod { position:relative; display:flex; flex-direction:column; gap:0.6rem; padding:1.5rem 1.5rem 1.75rem; background:#0b0b0a; transition: background-color 220ms ease-out; } .ds-mod::after { content:''; position:absolute; left:0; right:0; top:0; height:2px; background:#ffda0a; transform:scaleX(0); transform-origin:left; transition: transform 420ms cubic-bezier(0.16,1,0.3,1); } .ds-mod-head { display:flex; align-items:flex-start; gap:0.75rem; margin-bottom:0.75rem; } .ds-toggle { position:relative; display:grid; grid-template-rows:auto 1fr auto; justify-items:center; width:2.25rem; height:4rem; padding:0.2rem 0; box-sizing:border-box; border:1.5px solid hsl(48 22% 94% / 0.5); border-radius:3px; font-size:0.55rem; font-weight:700; line-height:1; color:hsl(48 22% 94% / 0.6); } .ds-slot { position:relative; width:0.85rem; margin:0.2rem 0; border:1px solid hsl(48 22% 94% / 0.35); border-radius:2px; background:#141413; } .ds-lever { position:absolute; left:1px; right:1px; bottom:1px; height:48%; background:hsl(48 22% 94% / 0.7); border-radius:1px; transition: transform 180ms cubic-bezier(0.34,1.56,0.64,1), background-color 180ms ease-out; } .ds-pilot { width:0.5rem; height:0.5rem; margin-top:0.2rem; border-radius:50%; background:hsl(51 100% 52% / 0.25); box-shadow: inset 0 0 0 1px hsl(51 100% 52% / 0.5); transition: background-color 180ms ease-out, box-shadow 180ms ease-out; } .ds-mod h3 { margin:0; font-size:1.25rem; font-weight:800; font-stretch:125%; text-transform:uppercase; letter-spacing:-0.01em; line-height:1.1; } .ds-desc { margin:0; color:#aeaca3; font-size:0.9375rem; line-height:1.55; } .ds-rating { margin:auto 0 0; padding-top:0.9rem; border-top:1px dashed #2d2d2a; font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; font-variant-numeric:tabular-nums; color:#ffda0a; } .ds-mod:hover { background:#141413; } .ds-mod:hover::after { transform:scaleX(1); } .ds-mod:hover .ds-lever { transform:translateY(calc(-100% - 2px)); background:#ffda0a; } .ds-mod:hover .ds-on { color:#ffda0a; } .ds-mod:hover .ds-pilot { background:#ffda0a; box-shadow: 0 0 10px 2px hsl(51 100% 52% / 0.6); }"
+    },
+    {
+      "name": "Closing Band",
+      "kind": "custom",
+      "refersTo": "band",
+      "description": "Drenched yellow band between hazard stripes: carbon headline, contact details beside the black-inked office map, form on a black slab.",
+      "html": "<section class=\"ds-band\"><div class=\"ds-hazard\"></div><div class=\"ds-band-body\"><h2>Let's build it</h2><p>Write to the developers directly.</p><div class=\"ds-contacts\"><dl><div><dt>Email</dt><dd><a href=\"#\">hello@studio.dev</a></dd></div><div><dt>Office</dt><dd>Nice · Milano</dd></div></dl><div class=\"ds-map\" aria-hidden=\"true\"></div></div><div class=\"ds-slab\">Form slab</div></div><div class=\"ds-hazard\"></div></section>",
+      "css": ".ds-band { font-family: Archivo, system-ui, sans-serif; background:#ffda0a; color:#0b0b0a; } .ds-hazard { height:14px; background: repeating-linear-gradient(-45deg, #ffda0a 0 14px, #0b0b0a 14px 28px); } .ds-band-body { padding:3rem 2rem; display:grid; gap:1.25rem; } .ds-band h2 { margin:0; font-weight:800; font-stretch:125%; text-transform:uppercase; letter-spacing:-0.02em; line-height:0.92; font-size:3rem; } .ds-band p { margin:0; color:hsl(60 4% 4% / 0.78); font-size:1.125rem; line-height:1.55; } .ds-contacts { display:grid; grid-template-columns:minmax(0,1fr) 9.5rem; align-items:start; gap:1.5rem; border-top:1px solid hsl(60 4% 4% / 0.25); padding-top:1.5rem; } .ds-contacts dl { margin:0; display:grid; gap:1.25rem; } .ds-contacts dt { font-size:0.75rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:hsl(60 4% 4% / 0.7); } .ds-contacts dd { margin:0; font-weight:700; font-stretch:112%; } .ds-contacts a { color:#0b0b0a; text-decoration:none; } .ds-map { aspect-ratio:2/1; opacity:0.9; background-image: radial-gradient(#0b0b0a 1px, transparent 1.2px); background-size:6px 6px; } @media (max-width:639px) { .ds-contacts { grid-template-columns:minmax(0,1fr); } .ds-map { max-width:18rem; } } .ds-slab { background:#0b0b0a; color:#f3f2ec; border-radius:2px; padding:2rem; box-shadow: 0 30px 60px -30px hsl(60 4% 4% / 0.55); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The High-Voltage Lab",
+    "overview": "The studio is shown as a lab under tension: a carbon-black bench, a faint Faraday-cage grid, and the logo's yellow used as live current. Yellow appears in two registers only: thin and charged (the arc, a terminal, a pilot light, a 2px current line), or as whole drenched bands where the page closes. Everything between is off-white type on carbon, with hairline rules doing the structural work that cards and shadows do elsewhere.\n\nType carries the voltage. One variable family, Archivo, spans the whole system on its width axis: expanded black uppercase for display and headings, normal width for reading text. Equipment labels (small, tracked, tabular) appear only where they carry a datum: a stack on a rating plate, a team size, an office. Surfaces read as schematic parts, not rendered objects: electrodes are line drawings with a yellow terminal, services are breaker modules with a lever and a pilot light. Corners are square or nearly so.\n\nMotion is compositor-only and sparse. The only continuous motion lives in the hero (the WebGL arc on desktop with a fine pointer, an opacity flicker on the still SVG arc elsewhere); everything else moves once on entry or responds to hover. Reduced motion stops all of it.",
+    "keyCharacteristics": [
+      "Carbon ground, off-white type, yellow as current.",
+      "Archivo on the wdth axis: 125 for display, 112 for emphasis, 100 for text.",
+      "Hairline borders (1px) and 1px-gap panels instead of card shadows.",
+      "Square to 2px corners everywhere; the pilot light is the only circle.",
+      "Hazard stripes as section dividers around the yellow band.",
+      "No glass, no gradient text, no infinite motion outside the hero."
+    ],
+    "rules": [
+      {
+        "name": "The Current Rule",
+        "body": "Yellow is either a thin live line or a whole drenched band. It is never a tinted card, a soft wash behind content, or a gradient.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-on-Yellow Rule",
+        "body": "On the yellow band, text is Carbon Black (secondary copy at 78%, labels at 70%, rules at 25%). Never off-white on yellow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Data-Plate Rule",
+        "body": "A label appears only where it names a value next to it (a stack, a team size, an office, a tag). Never as a decorative kicker above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The One-Family Rule",
+        "body": "Every Latin string is Archivo; voice changes through the wdth axis (125 / 112 / 100) and weight, never through a second typeface.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-At-Rest Rule",
+        "body": "Nothing casts a shadow at rest except the slab on yellow. Lift, glow and charge are hover or state responses.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use Current Yellow (#ffda0a) as a thin live element or as a whole band, nothing in between.",
+      "**Do** set display and headings in Archivo at wdth 125, weight 800, uppercase, line-height 0.92.",
+      "**Do** draw structure with 1px Bus Line (#2d2d2a) hairlines and 1px-gap panels.",
+      "**Do** keep corners at 0 or the 2px plate radius.",
+      "**Do** restrict equipment labels to places where they name a real value.",
+      "**Do** animate only transform and opacity, and stop everything under prefers-reduced-motion.",
+      "**Do** keep WebGL and continuous motion in the hero, desktop and fine pointer only."
+    ],
+    "donts": [
+      "**Don't** use glass, backdrop blur or gradient text.",
+      "**Don't** add rounded pills or large radii to new surfaces.",
+      "**Don't** put off-white text on the yellow band.",
+      "**Don't** add a second Latin typeface; vary the wdth axis instead.",
+      "**Don't** run infinite animations outside the hero arc.",
+      "**Don't** add 3D effects on mobile."
+    ]
+  }
+}

@@ -80,7 +80,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           {meta.category}
         </Badge>
 
-        <h1 className="text-3xl md:text-5xl font-bold font-heading tracking-tight mb-4">
+        <h1 className="display text-3xl md:text-5xl leading-[0.95] mb-4">
           {meta.title}
         </h1>
 

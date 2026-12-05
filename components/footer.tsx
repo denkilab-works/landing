@@ -22,8 +22,8 @@ export async function Footer() {
   ]);
 
   return (
-    <footer className="w-full border-t bg-card/50">
-      <div className="container px-4 md:px-6 py-12 md:py-16">
+    <footer className="w-full border-t border-border bg-background">
+      <div className="container hv-signature-wrap pt-16 md:pt-20">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12">
           <div className="md:col-span-2 space-y-4">
             <div className="flex items-center gap-2">
@@ -34,14 +34,14 @@ export async function Footer() {
                 className="size-8"
                 alt=""
               />
-              <span className="font-heading font-bold text-xl">DenkiLab</span>
+              <span className="display text-lg">DenkiLab</span>
             </div>
             <p className="text-muted-foreground max-w-xs">{t("description")}</p>
           </div>
 
           <nav className="space-y-4" aria-label={t("links.title")}>
-            <h2 className="font-medium text-lg">{t("links.title")}</h2>
-            <ul className="flex flex-col space-y-2">
+            <h2 className="hv-label">{t("links.title")}</h2>
+            <ul className="flex flex-col">
               {FOOTER_LINK_KEYS.map((item) => (
                 <li key={item.key}>
                   <Link
@@ -50,7 +50,7 @@ export async function Footer() {
                         ? `/${locale}${item.path}`
                         : `/${locale}${item.hash}`
                     }
-                    className="text-muted-foreground hover:text-foreground transition-colors"
+                    className="hv-link hv-link--quiet text-muted-foreground hover:text-foreground transition-colors"
                   >
                     {t(`links.${item.key}`)}
                   </Link>
@@ -59,7 +59,7 @@ export async function Footer() {
               <li>
                 <Link
                   href={`/${locale}/blog`}
-                  className="text-muted-foreground hover:text-foreground transition-colors"
+                  className="hv-link hv-link--quiet text-muted-foreground hover:text-foreground transition-colors"
                 >
                   {t("links.blog")}
                 </Link>
@@ -68,11 +68,15 @@ export async function Footer() {
           </nav>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-border/50">
-          <p className="text-sm text-muted-foreground text-center md:text-left">
+        <div className="mt-12 pt-8 border-t border-border">
+          <p className="text-sm text-muted-foreground">
             &copy; {new Date().getFullYear()} DenkiLab. {t("copyright")}
           </p>
         </div>
+
+        <p className="display hv-signature mt-10" aria-hidden="true">
+          DenkiLab
+        </p>
       </div>
     </footer>
   );

@@ -19,8 +19,6 @@ export const TELEGRAM_CONTACTS: readonly TelegramContact[] = [
   { handle: "@memory_realloc", url: "https://t.me/memory_realloc" },
 ];
 
-export const OFFICES = ["Nice", "Milano"] as const;
-
 /**
  * Coordinate reali delle sedi, usate dalla mappa nella sezione contatti.
  *
