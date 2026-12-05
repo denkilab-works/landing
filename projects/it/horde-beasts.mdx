@@ -1,0 +1,103 @@
+---
+title: "HordeBeasts"
+category: "mobile"
+description: "Un tower defence a due fronti per Android: evoca mostri per far crescere la tua rendita, costruisci torri per fermare l'orda nemica. Gioca contro un'IA adattiva o contro un amico sulla stessa Wi-Fi."
+tags: ["Godot", "GDScript", "LAN Multiplayer"]
+---
+
+## Panoramica
+
+HordeBeasts è un tower defence in cui entrambi i lati attaccano ed entrambi difendono. Due fortezze si fronteggiano ai capi di un'isola voxel sospesa nel cielo, unite da una strada a serpentina. Evochi mostri che marciano lungo la strada fino alla fortezza nemica e costruisci torri per fermare quelli che marciano verso la tua. Se perdi la fortezza, la partita è finita.
+
+È pensato per telefoni in orizzontale e si gioca contro un avversario controllato dal computer che si adatta al tuo livello, oppure contro un amico sulla stessa rete Wi-Fi. Un solo acquisto, niente pubblicità, niente account, nessun dato raccolto.
+
+## La Sfida
+
+Un tower defence classico è un rompicapo: le ondate sono fisse, trovi la disposizione che regge. Se le ondate arrivano da un altro giocatore ogni scelta prende un secondo significato — l'oro speso in una torre è oro non speso in un attacco, e dall'altra parte qualcuno sta facendo lo stesso calcolo nello stesso momento.
+
+La parte difficile è stata l'economia. Doveva premiare l'attacco senza rendere l'all-in l'unica strategia, e dare valore alla difesa senza trasformare le partite in due giocatori chiusi in casa a guardarsi.
+
+## Come Funziona l'Economia
+
+### Rendita ogni 10 secondi
+
+Entrambi i giocatori partono con **200 oro** e una fortezza di livello 1. Ogni **10 secondi** ciascun lato incassa:
+
+**rendita = 100 (base) + bonus fortezza + bonus truppe**
+
+La base non cambia mai. Le altre due voci sono quelle che fai crescere durante la partita.
+
+### Le truppe sono un investimento, non solo un attacco
+
+Ogni mostro evocato aggiunge **circa il 10% del suo costo alla tua rendita, per sempre** — a ogni incasso fino alla fine della partita, che il mostro arrivi alla fortezza nemica, muoia alla prima torre o stia ancora camminando.
+
+| Livello | Costo | Rendita aggiunta per incasso |
+|---------|-------|------------------------------|
+| 1 | 20 | +2 |
+| 2 | 40 | +4 |
+| 3 | 80 | +8 |
+| 5 | 320 | +32 |
+| 9 | 5.120 | +512 |
+| 14 | 50.000 | +5.000 |
+
+Un mostro quindi si ripaga in dieci incassi — 100 secondi — e continua a rendere anche dopo. È il cuore del gioco: **ogni attacco è anche una scommessa sulla tua economia**. I livelli più alti scambiano rendita per potenza pura: il livello 15 restituisce il 7,5% e il mostro finale non rende nulla, esiste solo per abbattere fortezze.
+
+### La taglia: i mostri che muoiono nutrono il nemico
+
+Quando una torre o una fortezza uccide un mostro, il suo proprietario guadagna **metà del costo di quel mostro**. Mandare truppe una alla volta contro una difesa solida fa comunque salire la tua rendita, ma paga anche l'avversario per costruire altre torri. Il tempismo conta: un'ondata che arriva compatta travolge le torri, uno stillicidio le ingrassa.
+
+### La fortezza: rendita, vita e sblocchi
+
+Potenziare la fortezza è l'altro modo per far crescere la rendita. Ogni livello costa il doppio del precedente (400, 800, 1.600 … fino a 100.000 per il livello 10) e aggiunge **il 10% del suo prezzo a ogni incasso**, la stessa percentuale delle truppe — ma senza regalare taglie al nemico. Ogni livello inoltre:
+
+- **raddoppia la vita della fortezza**, dando tempo contro un'offensiva;
+- **sblocca il livello successivo di mostri** e la **famiglia di torri successiva**;
+- rafforza il cannone della fortezza, che spara a ogni mostro che arriva al cancello.
+
+I livelli dall'11 al 15 non danno rendita: sono pura potenza, e sbloccano torri e mostri finali per la fase avanzata. I mostri più forti richiedono anche un **potenziamento del costruttore** separato (100.000 oro).
+
+### Le torri: l'unica difesa
+
+I mostri si ignorano a vicenda — due orde si incrociano sulla strada senza combattere. Tra un mostro e una fortezza ci sono solo le torri e il cannone della fortezza. Ogni lato ha **35 piazzole** lungo la strada:
+
+- **10 famiglie di torri**, dai cannoncini economici a raffica ai cannoni pesanti, ai tori con danno ad area e agli arcieri a lunga gittata, ciascuna con **3 livelli**;
+- potenziando una torre al massimo della sua famiglia **si salta direttamente al livello 2 della famiglia successiva**, pagando solo il prezzo di costruzione della nuova famiglia;
+- due **famiglie leggendarie** non si possono costruire: si raggiungono solo potenziando oltre l'ultima.
+
+Una torre non rende nulla. Ogni moneta in una torre è una moneta che non fa crescere la rendita — ma una torre che uccide mostri si ripaga con le taglie.
+
+### La scelta a tre vie
+
+A ogni incasso affronti la stessa decisione:
+
+- **Truppe**: rendita subito e pressione sul nemico, ma ogni mostro perso è un regalo all'avversario.
+- **Fortezza**: rendita sicura, più vita e gli sblocchi che ti serviranno dopo, ma zero pressione.
+- **Torri**: nessuna rendita, ma sopravvivenza — e le taglie di ogni mostro che fermano.
+
+Spendi troppo in truppe e un solo contrattacco ti prende la fortezza. Spendi troppo in torri e l'avversario ti supera in rendita finché nessuna difesa regge più. La partita si vince leggendo cosa fa l'altro e rispondendo con il giusto mix.
+
+## Il Nostro Approccio
+
+Realizzato in Godot 4 con GDScript. Tutto il bilanciamento — costi, rendite, vita, danni, gittate — vive in tre fogli di calcolo prodotti da un notebook di analisi statistica e letti dal gioco così come sono: ribilanciare significa rieseguire il notebook e ricopiare i fogli, senza nessun numero duplicato nel codice.
+
+Il multiplayer in LAN usa una simulazione **lockstep deterministica**. Entrambi i telefoni eseguono l'intera partita; in rete passa solo ciò che ha fatto ciascun giocatore — quale mostro ha evocato, quale torre ha costruito. Vita, posizioni e tesorerie non vengono mai inviate, perché entrambi i dispositivi calcolano lo stesso risultato. Un test dedicato gioca la stessa partita da entrambi i lati e fallisce se divergono anche di un solo bit.
+
+### Funzionalità Principali
+
+- **IA adattiva** — L'avversario prevede cosa farà ogni ondata a ciascuna fortezza e compra la difesa che riduce di più il danno previsto per ogni moneta spesa. La sua forza segue il tuo punteggio.
+- **Punteggio stile scacchi** — Le partite in singolo muovono un punteggio Elo con la formula FIDE. La scala di difficoltà è stata misurata facendo giocare l'IA contro sé stessa per centinaia di partite, come si fa con i motori scacchistici.
+- **LAN senza configurazione** — Nessun indirizzo IP da digitare: chi ospita mostra quattro simboli in pixel art, l'altro tocca l'host corrispondente nella lista.
+- **Isola voxel** — Mostri, torri, fortezze e alberi sono fatti di cubi, per un look pixel art in pieno 3D. La telecamera si sposta, zooma e ruota a 360 gradi.
+- **Editor di mappe** — Disegna la tua strada e giocaci sopra.
+- **Pensato per i pollici** — Ogni area toccabile rispetta le misure di accessibilità mobile, calcolate in millimetri reali su schermi reali.
+- **Offline e privato** — Niente server, niente pubblicità, niente analytics. Il gioco non si connette mai a internet.
+
+<Screenshots items={[
+  { src: "/horde-beasts/title-screen.avif", alt: "Schermata iniziale con il punteggio del giocatore, partita singola e sfida in LAN" },
+  { src: "/horde-beasts/island-overview.avif", alt: "L'isola voxel sospesa, con la strada a serpentina tra le due fortezze" },
+  { src: "/horde-beasts/tower-defence.avif", alt: "Torri potenziate che colpiscono un mostro nemico vicino alla fortezza, con il timer della rendita nell'HUD" },
+]} />
+
+## Risultati
+
+Una partita completa gira dall'inizio alla fine su telefoni di fascia media, con un'IA che batte sei strategie scriptate — compresa una "da umano": guarnigione al cancello e tutta la banca scaricata in un'unica ondata ogni 40 secondi — e una scala di difficoltà calcolata su 504 partite IA contro IA. Ogni meccanica descritta sopra è coperta da suite di test automatici che girano headless in CI.

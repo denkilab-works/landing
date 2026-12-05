@@ -1,0 +1,103 @@
+---
+title: "HordeBeasts"
+category: "mobile"
+description: "Un tower defence à deux fronts pour Android : invoquez des monstres pour faire grimper vos revenus, construisez des tours pour arrêter la horde ennemie. Jouez contre une IA adaptative ou contre un ami sur le même Wi-Fi."
+tags: ["Godot", "GDScript", "LAN Multiplayer"]
+---
+
+## Aperçu
+
+HordeBeasts est un tower defence où les deux camps attaquent et les deux camps défendent. Deux forteresses se font face aux extrémités d'une île en voxels flottant dans le ciel, reliées par une route sinueuse. Vous invoquez des monstres qui marchent jusqu'à la forteresse ennemie, et vous construisez des tours pour arrêter ceux qui marchent vers la vôtre. Si vous perdez votre forteresse, la partie est terminée.
+
+Il est conçu pour les téléphones tenus en paysage, et se joue contre un adversaire contrôlé par l'ordinateur qui s'adapte à votre niveau, ou contre un ami sur le même réseau Wi-Fi. Un seul achat, pas de publicité, pas de compte, aucune donnée collectée.
+
+## Le Défi
+
+Un tower defence classique est un casse-tête : les vagues sont fixes, on trouve la disposition qui tient. Si les vagues viennent d'un autre joueur, chaque choix prend un double sens — l'or dépensé dans une tour n'est pas dépensé dans une attaque, et en face quelqu'un fait le même calcul au même moment.
+
+La partie difficile, c'était l'économie. Elle devait récompenser l'attaque sans faire du rush tout-en-un la seule stratégie, et donner de la valeur à la défense sans transformer les parties en deux joueurs retranchés qui se regardent.
+
+## Comment Fonctionne l'Économie
+
+### Un revenu toutes les 10 secondes
+
+Les deux joueurs commencent avec **200 or** et une forteresse de niveau 1. Toutes les **10 secondes**, chaque camp touche :
+
+**revenu = 100 (base) + bonus forteresse + bonus troupes**
+
+La base ne change jamais. Les deux autres termes sont ceux que vous faites grandir pendant la partie.
+
+### Les troupes sont un investissement, pas seulement une attaque
+
+Chaque monstre invoqué ajoute **environ 10 % de son coût à votre revenu, définitivement** — à chaque versement jusqu'à la fin de la partie, que le monstre atteigne la forteresse ennemie, meure à la première tour ou soit encore en marche.
+
+| Niveau | Coût | Revenu ajouté par versement |
+|--------|------|-----------------------------|
+| 1 | 20 | +2 |
+| 2 | 40 | +4 |
+| 3 | 80 | +8 |
+| 5 | 320 | +32 |
+| 9 | 5 120 | +512 |
+| 14 | 50 000 | +5 000 |
+
+Un monstre se rembourse donc en dix versements — 100 secondes — et continue de rapporter ensuite. C'est le cœur du jeu : **chaque attaque est aussi un pari sur votre économie**. Les niveaux les plus élevés échangent le revenu contre la puissance brute : le niveau 15 rapporte 7,5 % et le monstre ultime ne rapporte rien, il n'existe que pour abattre des forteresses.
+
+### La prime : les monstres qui meurent nourrissent l'ennemi
+
+Quand une tour ou une forteresse tue un monstre, son propriétaire gagne **la moitié du coût de ce monstre**. Envoyer des troupes une par une contre une défense solide fait quand même monter votre revenu, mais paie aussi l'adversaire pour construire d'autres tours. Le timing compte : une vague groupée submerge les tours, un filet continu les engraisse.
+
+### La forteresse : revenu, vie et déblocages
+
+Améliorer la forteresse est l'autre façon d'augmenter son revenu. Chaque niveau coûte le double du précédent (400, 800, 1 600 … jusqu'à 100 000 pour le niveau 10) et ajoute **10 % de son prix à chaque versement**, le même taux que les troupes — mais sans offrir de prime à l'ennemi. Chaque niveau :
+
+- **double la vie de la forteresse**, ce qui donne du temps face à une offensive ;
+- **débloque le niveau de monstres suivant** et la **famille de tours suivante** ;
+- renforce le canon de la forteresse, qui tire sur tout monstre arrivé à la porte.
+
+Les niveaux 11 à 15 n'apportent aucun revenu : c'est de la puissance pure, qui débloque les tours et les monstres ultimes pour la fin de partie. Les monstres les plus puissants exigent aussi une **amélioration du bâtisseur** séparée (100 000 or).
+
+### Les tours : la seule défense
+
+Les monstres s'ignorent entre eux — deux hordes se croisent sur la route sans se battre. Entre un monstre et une forteresse, il n'y a que les tours et le canon de la forteresse. Chaque camp dispose de **35 emplacements** le long de la route :
+
+- **10 familles de tours**, des petits canons rapides et bon marché aux canons lourds, aux taureaux à dégâts de zone et aux archers à longue portée, chacune avec **3 niveaux** ;
+- améliorer une tour au sommet de sa famille **la fait passer directement au niveau 2 de la famille suivante**, en ne payant que le prix de construction de la nouvelle famille ;
+- deux **familles légendaires** ne peuvent pas être construites : on ne les atteint qu'en améliorant au-delà de la dernière.
+
+Une tour ne rapporte rien. Chaque pièce placée dans une tour ne fait pas grandir votre revenu — mais une tour qui tue des monstres se rembourse grâce aux primes.
+
+### Le choix à trois voies
+
+À chaque versement, la même décision se pose :
+
+- **Troupes** : du revenu tout de suite et de la pression sur l'ennemi, mais chaque monstre perdu est un cadeau pour l'adversaire.
+- **Forteresse** : un revenu sûr, plus de vie et les déblocages nécessaires plus tard, mais aucune pression.
+- **Tours** : aucun revenu, mais la survie — et les primes de chaque monstre arrêté.
+
+Dépensez trop en troupes et une seule contre-attaque emporte votre forteresse. Dépensez trop en tours et l'adversaire vous dépasse en revenu jusqu'à ce qu'aucune défense ne tienne. La partie se gagne en lisant ce que fait l'autre et en répondant avec le bon mélange.
+
+## Notre Approche
+
+Développé avec Godot 4 et GDScript. Tout l'équilibrage — coûts, revenus, vie, dégâts, portées — vit dans trois feuilles de calcul produites par un notebook d'analyse statistique et lues telles quelles par le jeu : rééquilibrer, c'est relancer le notebook et recopier les feuilles, sans aucun chiffre dupliqué dans le code.
+
+Le multijoueur en LAN repose sur une simulation **lockstep déterministe**. Les deux téléphones exécutent la partie entière ; seul ce que chaque joueur a fait transite par le réseau — quel monstre a été invoqué, quelle tour a été construite. La vie, les positions et les trésors ne sont jamais envoyés, car les deux appareils calculent le même résultat. Un test dédié joue la même partie depuis les deux côtés et échoue s'ils divergent d'un seul bit.
+
+### Fonctionnalités Clés
+
+- **IA adaptative** — L'adversaire prévoit ce que chaque vague fera à chaque forteresse et achète la défense qui réduit le plus les dégâts prévus par pièce d'or. Sa force suit votre classement.
+- **Classement façon échecs** — Les parties en solo font évoluer un classement Elo selon la formule FIDE. L'échelle de difficulté a été mesurée en faisant jouer l'IA contre elle-même sur des centaines de parties, comme on classe les moteurs d'échecs.
+- **LAN sans configuration** — Aucune adresse IP à saisir : l'hôte affiche quatre symboles en pixel art, l'autre joueur touche l'hôte correspondant dans la liste.
+- **Île en voxels** — Monstres, tours, forteresses et arbres sont faits de cubes, pour un rendu pixel art en vraie 3D. La caméra se déplace, zoome et tourne à 360 degrés.
+- **Éditeur de cartes** — Dessinez votre propre route et jouez dessus.
+- **Pensé pour les pouces** — Chaque zone tactile respecte les tailles d'accessibilité mobile, mesurées en vrais millimètres sur de vrais écrans.
+- **Hors ligne et privé** — Pas de serveur, pas de publicité, pas d'analytics. Le jeu ne se connecte jamais à internet.
+
+<Screenshots items={[
+  { src: "/horde-beasts/title-screen.avif", alt: "Écran titre avec le classement du joueur, partie solo et défi en LAN" },
+  { src: "/horde-beasts/island-overview.avif", alt: "L'île en voxels flottante, avec la route sinueuse entre les deux forteresses" },
+  { src: "/horde-beasts/tower-defence.avif", alt: "Des tours améliorées tirent sur un monstre ennemi près de la forteresse, avec le minuteur de revenu dans le HUD" },
+]} />
+
+## Résultats
+
+Une partie complète tourne du début à la fin sur des téléphones milieu de gamme, avec une IA qui bat six stratégies scriptées — dont une stratégie « humaine » : garnison à la porte et toute la banque lâchée en une seule vague toutes les 40 secondes — et une échelle de difficulté ajustée sur 504 parties IA contre IA mesurées. Chaque mécanique décrite ci-dessus est couverte par des suites de tests automatisés qui tournent sans interface en CI.

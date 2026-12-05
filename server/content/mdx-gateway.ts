@@ -65,7 +65,9 @@ export type RawDocument = {
 };
 
 function rootOf(config: CollectionConfig): string {
-  return path.join(process.cwd(), config.directory);
+  // Le cartelle di contenuto sono gia' tracciate da `outputFileTracingIncludes` in next.config.mjs:
+  // senza l'ignore Turbopack includerebbe l'intero progetto nel bundle server.
+  return path.join(/*turbopackIgnore: true*/ process.cwd(), config.directory);
 }
 
 function filePathFor(
@@ -198,6 +200,8 @@ export async function compileBody(
     components,
     options: {
       parseFrontmatter: false,
+      // Contenuti versionati nel repo, non input utente: le prop JS (`items={[...]}`) servono a <Screenshots />.
+      blockJS: false,
       mdxOptions: { remarkPlugins: [remarkGfm] },
     },
   });

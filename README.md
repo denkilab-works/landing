@@ -63,7 +63,7 @@ Supported locales: `en`, `it`, `fr`. Default: `en`.
 - Routes are prefixed with locale: `/en/blog`, `/it/blog`, etc.
 - Translations live in `i18n/messages/*.json`.
 - Use `useTranslations("namespace")` in client components.
-- Middleware in `middleware.ts` handles locale detection and redirects.
+- Proxy in `proxy.ts` handles locale detection and redirects.
 
 ## Blog
 
